@@ -13,6 +13,13 @@ const nextConfig = {
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920],
     minimumCacheTTL: 2678400,
   },
+  async rewrites() {
+    const upstream = (process.env.API_UPSTREAM ?? 'http://localhost:5000').replace(/\/$/, '')
+    return [
+      { source: '/api/:path*', destination: `${upstream}/api/:path*` },
+      { source: '/assets/:path*', destination: `${upstream}/assets/:path*` },
+    ]
+  },
   async redirects() {
     // Old WordPress URLs → new pages, so existing links and search results keep working.
     const map = [
