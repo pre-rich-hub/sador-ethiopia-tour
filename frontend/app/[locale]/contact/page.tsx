@@ -33,42 +33,42 @@ export default async function ContactPage({
       <PageHero image="travellers-lalibela" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.contact') }]} />
       <section className="container-x grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <Reveal className="space-y-5">
-          <div className="rounded-[2rem] bg-ink p-8 text-sand">
-            <p className="kicker text-sand/70">{t('reachUs')}</p>
+          <div className="rounded-[2rem] bg-night p-8 text-cream">
+            <p className="kicker text-cream/70">{t('reachUs')}</p>
             <ul className="mt-6 space-y-5">
               {site.phones.map((p) => (
                 <li key={p.href} className="flex gap-4">
-                  <Phone className="mt-1 size-5 shrink-0 text-sand/70" />
+                  <Phone className="mt-1 size-5 shrink-0 text-cream/70" />
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-sand/55">{t(`phone.${p.label.toLowerCase()}`)}</p>
-                    <a href={p.href} className="text-lg hover:text-sand">
+                    <p className="text-xs uppercase tracking-wider text-cream/55">{t(`phone.${p.label.toLowerCase()}`)}</p>
+                    <a href={p.href} className="text-lg hover:text-cream">
                       {p.display}
                     </a>
                   </div>
                 </li>
               ))}
               <li className="flex gap-4">
-                <Mail className="mt-1 size-5 shrink-0 text-sand/70" />
+                <Mail className="mt-1 size-5 shrink-0 text-cream/70" />
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-sand/55">{t('email')}</p>
-                  <a href={`mailto:${site.email}`} className="text-lg hover:text-sand">
+                  <p className="text-xs uppercase tracking-wider text-cream/55">{t('email')}</p>
+                  <a href={`mailto:${site.email}`} className="text-lg hover:text-cream">
                     {site.email}
                   </a>
                 </div>
               </li>
               <li className="flex gap-4">
-                <MessageCircle className="mt-1 size-5 shrink-0 text-sand/70" />
+                <MessageCircle className="mt-1 size-5 shrink-0 text-cream/70" />
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-sand/55">WhatsApp</p>
-                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-sand">
+                  <p className="text-xs uppercase tracking-wider text-cream/55">WhatsApp</p>
+                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-lg hover:text-cream">
                     {t('whatsapp')}
                   </a>
                 </div>
               </li>
               <li className="flex gap-4">
-                <MapPin className="mt-1 size-5 shrink-0 text-sand/70" />
+                <MapPin className="mt-1 size-5 shrink-0 text-cream/70" />
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-sand/55">{t('office')}</p>
+                  <p className="text-xs uppercase tracking-wider text-cream/55">{t('office')}</p>
                   <p className="text-lg">
                     {site.address.line1}
                     <br />

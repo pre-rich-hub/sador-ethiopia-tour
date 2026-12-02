@@ -76,8 +76,8 @@ export default async function AboutEthiopiaPage({ params }: { params: Promise<{ 
             </Reveal>
           ))}
         </ol>
-        <Reveal className="mt-10 rounded-[2rem] bg-ink p-8 text-sand sm:p-10">
-          <p className="kicker text-sand/70">{t('bestTime')}</p>
+        <Reveal className="mt-10 rounded-[2rem] bg-night p-8 text-cream sm:p-10">
+          <p className="kicker text-cream/70">{t('bestTime')}</p>
           <p className="mt-4 max-w-3xl font-serif text-xl leading-relaxed sm:text-2xl">{c.climate.best}</p>
         </Reveal>
       </section>

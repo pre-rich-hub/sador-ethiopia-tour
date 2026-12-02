@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* `dark:` utilities follow the visitor's chosen theme (see ThemeToggle), not the OS setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
   Sador Ethiopia Tours — design tokens
   Palette is drawn from the Sador logo: a sunset sun (orange → amber),
@@ -16,6 +19,9 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
+  /* Fixed in both themes: dark photo overlays and panels, and the light text on them. */
+  --color-night: var(--night);
+  --color-cream: var(--cream);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-sun: var(--sun);
@@ -44,6 +50,21 @@
   --clay: #9a4521;
   --acacia: #3d4a2c;
   --sun-gradient: linear-gradient(120deg, #e08452 0%, #eba062 45%, #f2c77e 100%);
+  --night: #1d1813;
+  --cream: #f7f1e7;
+}
+
+/* Dark theme: surfaces turn deep brown and text turns cream; `night`/`cream` stay put. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --sand: #15110d;
+  --sand-deep: #231c16;
+  --paper: #1c1712;
+  --ink: #f1e9dc;
+  --muted: #b3a593;
+  --line: #3a3027;
+  --clay: #e0946b;
+  --acacia: #a9bf86;
 }
 
 @layer base {

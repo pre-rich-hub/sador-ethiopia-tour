@@ -61,12 +61,12 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
           </Reveal>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {c.included.map((g) => (
-              <Reveal key={g.title} className="rounded-[1.75rem] bg-ink p-7 text-sand">
-                <h3 className="font-serif text-2xl text-sand/70">{g.title}</h3>
+              <Reveal key={g.title} className="rounded-[1.75rem] bg-night p-7 text-cream">
+                <h3 className="font-serif text-2xl text-cream/70">{g.title}</h3>
                 <ul className="mt-4 space-y-2.5">
                   {g.items.map((it) => (
-                    <li key={it} className="flex gap-3 text-sm leading-relaxed text-sand/80">
-                      <Check className="mt-0.5 size-4 shrink-0 text-sand/70" />
+                    <li key={it} className="flex gap-3 text-sm leading-relaxed text-cream/80">
+                      <Check className="mt-0.5 size-4 shrink-0 text-cream/70" />
                       {it}
                     </li>
                   ))}

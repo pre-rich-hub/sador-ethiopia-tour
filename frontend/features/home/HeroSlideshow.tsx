@@ -36,7 +36,7 @@ export function HeroSlideshow() {
 
   return (
     <section
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-sand"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night text-cream"
       aria-roledescription="carousel"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -57,14 +57,14 @@ export function HeroSlideshow() {
           />
         </div>
       ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/35 to-ink/50" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/35 to-night/50" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_60%,rgba(29,24,19,0.55),transparent_60%)]" />
 
       <div className="container-x flex flex-1 flex-col items-center justify-center pb-40 pt-32 text-center sm:pb-44">
         <h1 className="mx-auto max-w-[15ch] animate-rise text-balance text-[3.1rem] font-light leading-[0.98] [animation-delay:120ms] sm:text-7xl lg:text-[6.4rem]">
           {t.rich('title', { em: (c) => <em className="font-normal italic">{c}</em> })}
         </h1>
-        <p className="mx-auto mt-7 max-w-xl animate-rise text-pretty text-base leading-relaxed text-sand/85 [animation-delay:220ms] sm:text-lg">
+        <p className="mx-auto mt-7 max-w-xl animate-rise text-pretty text-base leading-relaxed text-cream/85 [animation-delay:220ms] sm:text-lg">
           {t('body')}
         </p>
         <div className="mt-9 flex animate-rise flex-col justify-center gap-3 [animation-delay:320ms] sm:flex-row">
@@ -83,7 +83,7 @@ export function HeroSlideshow() {
             href={slides[i].href}
             className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm backdrop-blur-md hover:bg-white/20"
           >
-            <MapPin className="size-4 text-sand/70" />
+            <MapPin className="size-4 text-cream/70" />
             {t(`slides.${slides[i].place}`)}
           </Link>
           <div className="flex gap-2" role="tablist">

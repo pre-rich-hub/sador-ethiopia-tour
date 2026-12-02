@@ -35,7 +35,7 @@ export function TourCard({ tour, className, priority }: { tour: TourSummary; cla
             {tour.duration}
           </span>
           {tour.departure && (
-            <span className="rounded-full bg-ink/80 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-sand/70 backdrop-blur">
+            <span className="rounded-full bg-night/80 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-wider text-cream/70 backdrop-blur">
               {t('fixedDeparture')}
             </span>
           )}

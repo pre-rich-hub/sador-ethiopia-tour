@@ -61,7 +61,10 @@
       "outdoor-activities": "Outdoor-Aktivitäten",
       "educational-tours": "Bildungsreisen"
     },
-    "carRental": "Mietwagen"
+    "carRental": "Mietwagen",
+    "darkMode": "Dunkler Modus",
+    "lightMode": "Heller Modus",
+    "layover": "Stopover-Touren"
   },
   "Regions": {
     "historic-north": {
@@ -166,8 +169,8 @@
     },
     "intro": {
       "kicker": "Willkommen in Äthiopien",
-      "title": "Dreitausend Jahre Geschichte, <em>ein</em> außergewöhnliches Land",
-      "body": "Äthiopien ist mit keinem anderen Land vergleichbar. Mehr als achtzig Völker mit eigenen Sprachen und Traditionen; Landschaften von den zerklüfteten Gipfeln des Simien bis zur Danakil-Senke, mehr als hundert Meter unter dem Meeresspiegel; und dazwischen Tiere und Pflanzen, die es nirgendwo sonst gibt.",
+      "title": "Land des <em>Ursprungs</em>",
+      "body": "Mit seiner faszinierenden 3.000-jährigen Geschichte, vielfältigen Volksgruppen mit eigenen Sprachen, Kulturen und Traditionen und seiner großartigen Landschaft vereint Äthiopien gegensätzliche Landformen – von den Gipfeln des schroffen Simien-Gebirges bis in die Tiefen der Danakil-Senke, mehr als 115 Meter unter dem Meeresspiegel und einer der tiefsten Landpunkte der Erde. Zwischen den höchsten Gipfeln und den tiefsten Punkten leben Tier- und Pflanzenarten aller Art.",
       "years": "Jahre Geschichte",
       "img1": "Bemalte Decke von Debre Birhan Selassie, Gondar",
       "img2": "Dschelada über dem Simien-Steilhang",
@@ -278,12 +281,32 @@
       "basedOn": "Basierend auf <b>{count} Bewertungen</b>",
       "viewAll": "Alle Tripadvisor-Bewertungen ansehen",
       "readMore": "Ganze Bewertung lesen",
-      "readLess": "Weniger anzeigen"
+      "readLess": "Weniger anzeigen",
+      "basedOnGoogle": "Basierend auf <b>{count} Google-Bewertungen</b>",
+      "ratedOnGoogle": "Mit <b>{rating} auf Google</b> bewertet",
+      "viewAllGoogle": "Alle Google-Bewertungen ansehen",
+      "googleEmpty": "Reisende bewerten uns auf Google mit 5,0. Lesen Sie ihre Bewertungen in unserem Google-Profil.",
+      "source": "Bewertungsportal wählen",
+      "googleReview": "Google-Bewertung"
     },
     "journal": {
       "kicker": "Aus dem Journal",
       "title": "Geschichten von <em>unterwegs</em>",
       "cta": "Zum Journal"
+    },
+    "popular": {
+      "title": "Die beliebtesten Reiseziele",
+      "lede": "Äthiopien ist ein faszinierendes Land voller unglaublicher Sehenswürdigkeiten, uralter Geschichte und lebendiger Kulturen. Stellen Sie sich hoch aufragende Berge, geheimnisvolle Wüsten, heilige Stätten und farbenfrohe Traditionen vor – hier verbindet sich alles zu unvergesslichen Erlebnissen für jeden Besucher. Ob Sie Abenteuer suchen, eine spirituelle Reise oder einfach einzigartige Lebensweisen kennenlernen möchten: Äthiopien hat etwas Außergewöhnliches für Sie. Unten finden Sie einige der berühmtesten und beliebtesten Orte, die dieses Land so besonders machen",
+      "names": {
+        "axum": "Axum",
+        "gondar": "Gondar",
+        "lalibela": "Lalibela",
+        "gheralta": "Gheralta",
+        "bale-mountains": "Bale-Berge",
+        "semien-mountains": "Simien-Berge",
+        "omo-valley": "Omo-Tal",
+        "harar": "Harar"
+      }
     }
   },
   "Cta": {
@@ -486,7 +509,14 @@
     "minutes": "{n} Min. Lesezeit",
     "by": "Von {author}",
     "authorRole": "Gründer & Reisespezialist, Sador Ethiopia Tours",
-    "more": "Weitere Geschichten"
+    "more": "Weitere Geschichten",
+    "categories": {
+      "festivals": "Feste & Feiern",
+      "family": "Familie & Wurzeln",
+      "places": "Sehenswerte Orte"
+    },
+    "count": "{n, plural, one {# Geschichte} other {# Geschichten}}",
+    "all": "Alle Geschichten"
   },
   "Terms": {
     "title": "Allgemeine Geschäftsbedingungen",
@@ -588,5 +618,181 @@
     },
     "requestCar": "Dieses Fahrzeug anfragen",
     "photoCredits": "Fotos:"
+  },
+  "Layover": {
+    "metaTitle": "Stopover-Touren in Addis Abeba",
+    "kicker": "Stopover-Touren",
+    "title": "Machen Sie Ihren Umstieg zum Höhepunkt der Reise",
+    "lede": "Sie steigen in Addis Abeba um? Ab sechs Stunden Aufenthalt holen wir Sie am Bole International Airport ab, zeigen Ihnen die Stadt und bringen Sie rechtzeitig zu Ihrem Anschlussflug zurück.",
+    "ctaPlan": "Meinen Stopover planen",
+    "ctaTimes": "Was passt zu meinem Aufenthalt?",
+    "pickerKicker": "Wählen Sie Ihr Zeitfenster",
+    "pickerTitle": "Wie lange ist Ihr Aufenthalt?",
+    "pickerLede": "Wählen Sie Ihre Umsteigezeit und sehen Sie, was passt. Jedes Programm ist privat, mit eigenem Guide und Fahrer, und beginnt und endet in Bole.",
+    "from": "Ab {price}",
+    "perPerson": "pro Person",
+    "priceOnRequest": "Preis auf Anfrage",
+    "book": "Diesen Stopover buchen",
+    "seeTour": "Zur vollständigen Tour",
+    "yourDay": "Ihre Zeit vor Ort",
+    "windows": {
+      "short": {
+        "label": "6+ Stunden",
+        "name": "Die Hauptstadt an einem Nachmittag",
+        "fit": "Für Aufenthalte ab 6 Stunden",
+        "intro": "Eine halbtägige Runde durch das Wichtigste von Addis Abeba: Lucy, die Kathedrale, in der Kaiser Haile Selassie ruht, und der Blick vom Entoto-Hügel.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Ihr Guide empfängt Sie nach der Einreise in der Ankunftshalle"
+          },
+          {
+            "time": "0:30",
+            "text": "Nationalmuseum: Auge in Auge mit Lucy, 3,2 Millionen Jahre alt"
+          },
+          {
+            "time": "1:30",
+            "text": "Dreifaltigkeitskathedrale und die Gräber von Kaiser Haile Selassie und Kaiserin Menen"
+          },
+          {
+            "time": "2:30",
+            "text": "Hinauf auf den Entoto-Hügel für den Stadtblick und eine traditionelle Kaffeezeremonie"
+          },
+          {
+            "time": "4:00",
+            "text": "Zurück in Bole, mit Zeit zum Einchecken für Ihren Anschlussflug"
+          }
+        ]
+      },
+      "day": {
+        "label": "10+ Stunden",
+        "name": "Ein ganzer Tag in Addis Abeba",
+        "fit": "Für Aufenthalte ab 10 Stunden",
+        "intro": "Zeit zum Durchatmen: zwei Museen, ein echtes äthiopisches Mittagessen, einer der größten Freiluftmärkte Afrikas und die Hügel über der Stadt.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Treffen mit Guide und Fahrer in der Ankunftshalle"
+          },
+          {
+            "time": "0:45",
+            "text": "Nationalmuseum und Lucy"
+          },
+          {
+            "time": "2:00",
+            "text": "Das Ethnologische Museum im ehemaligen Palast Haile Selassies"
+          },
+          {
+            "time": "3:30",
+            "text": "Mittagessen: Injera, Wot und äthiopischer Kaffee"
+          },
+          {
+            "time": "4:45",
+            "text": "Farben und Trubel des Merkato-Marktes"
+          },
+          {
+            "time": "6:00",
+            "text": "Der Entoto-Hügel mit Blick über Addis Abeba"
+          },
+          {
+            "time": "7:30",
+            "text": "Zurück in Bole für Ihren Anschlussflug"
+          }
+        ]
+      },
+      "overnight": {
+        "label": "Über Nacht",
+        "name": "Kloster und Schlucht",
+        "fit": "Für Übernacht-Aufenthalte ab 18 Stunden",
+        "intro": "Übernachten Sie in Addis Abeba und fahren Sie dann nach Norden über die Sululta-Ebene zum Kloster Debre Libanos und an den Rand der Jemma-Schlucht.",
+        "steps": [
+          {
+            "time": "Abend",
+            "text": "Transfer ins Hotel und ein ruhiges Abendessen"
+          },
+          {
+            "time": "Morgen",
+            "text": "Früher Aufbruch über die Hochebene von Sululta"
+          },
+          {
+            "time": "Später Vormittag",
+            "text": "Debre Libanos, das im 13. Jahrhundert vom heiligen Tekle Haymanot gegründete Kloster"
+          },
+          {
+            "time": "Mittag",
+            "text": "Dscheladas und die alte Portugiesenbrücke über der Schlucht"
+          },
+          {
+            "time": "Nachmittag",
+            "text": "Mittagessen und Kaffee, dann zurück nach Bole"
+          }
+        ]
+      },
+      "stopover": {
+        "label": "3 Tage",
+        "name": "Stopover in Lalibela",
+        "fit": "Für Stopover von drei Tagen",
+        "intro": "Unterbrechen Sie eine lange Reise mit Äthiopiens außergewöhnlichstem Ort: den Felsenkirchen von Lalibela, einen kurzen Inlandsflug von Addis Abeba entfernt.",
+        "steps": [
+          {
+            "time": "Tag 1",
+            "text": "Flug nach Lalibela und Besuch der ersten Gruppe der Felsenkirchen"
+          },
+          {
+            "time": "Tag 2",
+            "text": "Bete Giorgis, die übrigen Kirchen und die Höhlenkirche Yemrehanna Kristos"
+          },
+          {
+            "time": "Tag 3",
+            "text": "Ein letzter Morgen in Lalibela, dann Rückflug nach Addis Abeba zu Ihrem Anschlussflug"
+          }
+        ]
+      }
+    },
+    "flightsKicker": "Rund um Ihre Flüge geplant",
+    "flightsTitle": "Beim Umsteigen hat die Uhr Vorrang",
+    "flightsLede": "Sightseeing ist der einfache Teil. Die Kunst liegt darin, Flughafen, Verkehr und Abflug richtig einzuschätzen, und genau da macht ein lokales Team den Unterschied.",
+    "flights": {
+      "track": {
+        "title": "Wir verfolgen Ihren Flug",
+        "body": "Wir behalten Ihren Ankunftsflug im Blick. Landet er verspätet, wartet Ihr Guide und wir kürzen das Programm, statt Sie zu hetzen."
+      },
+      "buffer": {
+        "title": "Mit Zeitpuffer zurück",
+        "body": "Wir planen rückwärts ab Ihrem Abflug und rechnen Verkehr und Sicherheitskontrollen ein, damit es nie knapp wird."
+      },
+      "visa": {
+        "title": "Visa-Hilfe vor der Reise",
+        "body": "Um den Flughafen zu verlassen, brauchen Sie das passende Visum für Ihren Pass. Wir sagen Ihnen vor der Reise, was gilt und wie Sie es beantragen."
+      },
+      "luggage": {
+        "title": "Mit leichtem Gepäck",
+        "body": "Ist Ihr Gepäck bis zum Ziel durchgecheckt, sind Sie nur mit Handgepäck unterwegs. Wenn nicht, sagen Sie es uns und wir planen entsprechend."
+      }
+    },
+    "faqKicker": "Gut zu wissen",
+    "faqTitle": "Fragen zum Stopover",
+    "faq": [
+      {
+        "q": "Brauche ich ein Visum, um den Flughafen zu verlassen?",
+        "a": "Meistens ja. Im Transitbereich brauchen Sie kein Visum, für die Stadt aber schon, und die Regeln hängen von Ihrem Pass ab. Die meisten Reisenden beantragen vor dem Flug online ein äthiopisches E-Visum. Nennen Sie uns Ihre Staatsangehörigkeit und wir sagen Ihnen, was gilt."
+      },
+      {
+        "q": "Bietet Ethiopian Airlines ein kostenloses Hotel an?",
+        "a": "Oft ja. Ethiopian Airlines bietet berechtigten Passagieren eine kostenlose Hotelübernachtung in Addis Abeba, wenn beide Flüge mit Ethiopian auf einem Ticket gebucht sind und der Aufenthalt 8 bis 24 Stunden beträgt. Prüfen Sie Ihre Berechtigung bei der Airline; wir planen gern eine Tour darum herum."
+      },
+      {
+        "q": "Reicht meine Umsteigezeit?",
+        "a": "Unsere kürzeste Tour braucht mindestens sechs Stunden zwischen Landung und Anschlussflug. Schicken Sie uns Ihre Flugnummern und wir sagen Ihnen ehrlich, was passt."
+      },
+      {
+        "q": "Was sollte ich mitbringen?",
+        "a": "Reisepass und Visum, eine leichte Jacke (Addis Abeba liegt auf rund 2.355 Metern, Morgen und Abende sind kühl), bequeme Schuhe und etwas US-Dollar oder äthiopische Birr für Extras."
+      },
+      {
+        "q": "Wie buche ich?",
+        "a": "Senden Sie uns Ihre Ankunfts- und Abflugdaten über das Kontaktformular oder WhatsApp. Wir bestätigen Programm und Festpreis vor Ihrer Reise."
+      }
+    ]
   }
 }

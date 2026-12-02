@@ -3,7 +3,7 @@ import { getTourCards } from '@/lib/content'
 import { HeroSlideshow } from '@/features/home/HeroSlideshow'
 import { Intro } from '@/features/home/Intro'
 import { FeaturedTours } from '@/features/home/FeaturedTours'
-import { RegionsBento } from '@/features/home/RegionsBento'
+import { PopularDestinations } from '@/features/home/PopularDestinations'
 import { JourneysByStyle } from '@/features/home/JourneysByStyle'
 import { FestivalsBand } from '@/features/home/FestivalsBand'
 import { WhySador } from '@/features/home/WhySador'
@@ -29,7 +29,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <HeroSlideshow />
       <Intro />
       <FeaturedTours />
-      <RegionsBento />
+      <PopularDestinations />
       <section className="bg-paper py-24 sm:py-32">
         <div className="container-x">
           <SectionHeader align="center" kicker={t('kicker')} title={t.rich('title', { em: (c) => <Accent>{c}</Accent> })} lede={t('lede')} />

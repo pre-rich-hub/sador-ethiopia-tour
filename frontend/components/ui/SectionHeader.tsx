@@ -30,19 +30,19 @@ export function SectionHeader({
       )}
     >
       <div className={cn('max-w-3xl', align === 'center' && 'mx-auto')}>
-        <p className={cn('kicker mb-4', dark ? 'text-sand/70' : 'text-muted', align === 'center' && 'justify-center')}>
+        <p className={cn('kicker mb-4', dark ? 'text-cream/70' : 'text-muted', align === 'center' && 'justify-center')}>
           {kicker}
         </p>
         <h2
           className={cn(
             'text-balance text-[2.1rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]',
-            dark ? 'text-sand' : 'text-ink',
+            dark ? 'text-cream' : 'text-ink',
           )}
         >
           {title}
         </h2>
         {lede && (
-          <p className={cn('mt-5 max-w-2xl text-pretty text-base leading-relaxed sm:text-lg', dark ? 'text-sand/70' : 'text-muted', align === 'center' && 'mx-auto')}>
+          <p className={cn('mt-5 max-w-2xl text-pretty text-base leading-relaxed sm:text-lg', dark ? 'text-cream/70' : 'text-muted', align === 'center' && 'mx-auto')}>
             {lede}
           </p>
         )}

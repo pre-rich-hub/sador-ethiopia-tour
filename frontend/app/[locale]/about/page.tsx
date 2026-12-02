@@ -54,18 +54,18 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </Reveal>
       </section>
 
-      <section className="bg-ink py-20 text-sand sm:py-28">
+      <section className="bg-night py-20 text-cream sm:py-28">
         <div className="container-x">
           <Reveal className="max-w-3xl">
-            <p className="kicker text-sand/70">{t('magicKicker')}</p>
+            <p className="kicker text-cream/70">{t('magicKicker')}</p>
             <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">{t('magicTitle')}</h2>
           </Reveal>
           <ul className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {c.pillars.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 70} className="border-t border-sand/15 pt-6">
-                <span className="font-serif text-4xl font-light text-sand/70">0{i + 1}</span>
+              <Reveal as="li" key={p.title} delay={i * 70} className="border-t border-cream/15 pt-6">
+                <span className="font-serif text-4xl font-light text-cream/70">0{i + 1}</span>
                 <h3 className="mt-4 font-serif text-2xl">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-sand/65">{p.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-cream/65">{p.body}</p>
               </Reveal>
             ))}
           </ul>
@@ -87,8 +87,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </li>
             ))}
           </ul>
-          <blockquote className="mt-12 rounded-[2rem] bg-sun p-8 font-serif text-2xl leading-snug text-ink">
-            <span className="kicker mb-3 block text-ink/70 before:bg-ink">{t('goal')}</span>
+          <blockquote className="mt-12 rounded-[2rem] bg-sun p-8 font-serif text-2xl leading-snug text-night">
+            <span className="kicker mb-3 block text-ink/70 before:bg-night">{t('goal')}</span>
             {c.goal}
           </blockquote>
         </Reveal>

@@ -61,7 +61,10 @@
       "outdoor-activities": "Outdoor Activities",
       "educational-tours": "Educational Tours"
     },
-    "carRental": "Car Rental"
+    "carRental": "Car Rental",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode",
+    "layover": "Layover tours"
   },
   "Regions": {
     "historic-north": {
@@ -166,8 +169,8 @@
     },
     "intro": {
       "kicker": "Welcome to Ethiopia",
-      "title": "Three thousand years of history, <em>one</em> extraordinary country",
-      "body": "Ethiopia is unlike anywhere else. More than eighty peoples with their own languages and traditions; a landscape that runs from the jagged peaks of the Simien Mountains to the Danakil Depression, more than a hundred metres below sea level; and in between, wildlife and plants found nowhere else on earth.",
+      "title": "Land of <em>Origins</em>",
+      "body": "With its fabulous 3,000 years of history, diverse ethnic groups with their own languages, cultures and traditions, and magnificent scenery, Ethiopia embraces contrasting land features ranging from the tops of the rugged Simien Mountains to the depths of the Danakil Depression, more than 115 metres below sea level and one of the lowest dry-land points on Earth. Between the highest peaks and the lowest points live all kinds of fauna and flora.",
       "years": "years of history",
       "img1": "Painted ceiling of Debre Birhan Selassie, Gondar",
       "img2": "Gelada baboon above the Simien escarpment",
@@ -278,12 +281,32 @@
       "basedOn": "Based on <b>{count} reviews</b>",
       "viewAll": "View all Tripadvisor reviews",
       "readMore": "Read full review",
-      "readLess": "Show less"
+      "readLess": "Show less",
+      "basedOnGoogle": "Based on <b>{count} Google reviews</b>",
+      "ratedOnGoogle": "Rated <b>{rating} on Google</b>",
+      "viewAllGoogle": "View all Google reviews",
+      "googleEmpty": "Travellers rate us 5.0 on Google. Read what they say on our Google profile.",
+      "source": "Choose review site",
+      "googleReview": "Google review"
     },
     "journal": {
       "kicker": "From the journal",
       "title": "Stories from <em>the road</em>",
       "cta": "Read the journal"
+    },
+    "popular": {
+      "title": "The most popular destinations",
+      "lede": "Ethiopia is an amazing country, full of incredible sights, ancient history, and lively cultures. Imagine towering mountains, mysterious deserts, holy places, and colorful traditions – it all comes together here to create unforgettable experiences for anyone who visits. No matter if you’re looking for adventure, a spiritual journey, or just want to see unique ways of life, Ethiopia has something extraordinary for you. Below, we’ve listed some of the most famous and loved places that truly make this country special",
+      "names": {
+        "axum": "Axum",
+        "gondar": "Gondar",
+        "lalibela": "Lalibela",
+        "gheralta": "Gheralta",
+        "bale-mountains": "Bale Mountains",
+        "semien-mountains": "Semien Mountains",
+        "omo-valley": "Omo Valley",
+        "harar": "Harar"
+      }
     }
   },
   "Cta": {
@@ -486,7 +509,14 @@
     "minutes": "{n} min read",
     "by": "By {author}",
     "authorRole": "Founder & travel specialist, Sador Ethiopia Tours",
-    "more": "More stories"
+    "more": "More stories",
+    "categories": {
+      "festivals": "Festivals & celebrations",
+      "family": "Family & roots",
+      "places": "Places to visit"
+    },
+    "count": "{n, plural, one {# story} other {# stories}}",
+    "all": "All stories"
   },
   "Terms": {
     "title": "Terms & conditions",
@@ -588,5 +618,181 @@
     },
     "requestCar": "Request this car",
     "photoCredits": "Photos:"
+  },
+  "Layover": {
+    "metaTitle": "Layover tours in Addis Ababa",
+    "kicker": "Layover tours",
+    "title": "Make your layover the best part of the trip",
+    "lede": "Connecting through Addis Ababa? With six hours or more, we meet you at Bole International Airport, show you the city and have you back for your onward flight in good time.",
+    "ctaPlan": "Plan my layover",
+    "ctaTimes": "See what fits my connection",
+    "pickerKicker": "Choose your window",
+    "pickerTitle": "How long is your layover?",
+    "pickerLede": "Pick your connection time to see what fits. Every plan is private, with your own guide and driver, and starts and ends at Bole.",
+    "from": "From {price}",
+    "perPerson": "per person",
+    "priceOnRequest": "Price on request",
+    "book": "Book this layover",
+    "seeTour": "See the full tour",
+    "yourDay": "Your time on the ground",
+    "windows": {
+      "short": {
+        "label": "6+ hours",
+        "name": "The capital in an afternoon",
+        "fit": "For connections of 6 hours or more",
+        "intro": "A half-day loop through the essentials of Addis Ababa: Lucy, the cathedral where Emperor Haile Selassie rests, and the view from Entoto Hill.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Your guide meets you in the arrivals hall once you are through immigration"
+          },
+          {
+            "time": "0:30",
+            "text": "National Museum: face to face with Lucy, 3.2 million years old"
+          },
+          {
+            "time": "1:30",
+            "text": "Holy Trinity Cathedral and the tombs of Emperor Haile Selassie and Empress Menen"
+          },
+          {
+            "time": "2:30",
+            "text": "Up Entoto Hill for the view over the city and a traditional coffee ceremony"
+          },
+          {
+            "time": "4:00",
+            "text": "Back at Bole, with time to check in for your onward flight"
+          }
+        ]
+      },
+      "day": {
+        "label": "10+ hours",
+        "name": "A full day in Addis Ababa",
+        "fit": "For connections of 10 hours or more",
+        "intro": "Time to slow down: two museums, a proper Ethiopian lunch, one of Africa’s largest open-air markets and the hills above the city.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Meet your guide and driver at arrivals"
+          },
+          {
+            "time": "0:45",
+            "text": "National Museum and Lucy"
+          },
+          {
+            "time": "2:00",
+            "text": "The Ethnological Museum, in Haile Selassie’s former palace"
+          },
+          {
+            "time": "3:30",
+            "text": "Lunch: injera, wot and Ethiopian coffee"
+          },
+          {
+            "time": "4:45",
+            "text": "The colour and bustle of Merkato market"
+          },
+          {
+            "time": "6:00",
+            "text": "Entoto Hill and its views over Addis Ababa"
+          },
+          {
+            "time": "7:30",
+            "text": "Back at Bole for your onward flight"
+          }
+        ]
+      },
+      "overnight": {
+        "label": "Overnight",
+        "name": "Monastery and gorge",
+        "fit": "For overnight connections of 18 hours or more",
+        "intro": "Sleep in Addis Ababa, then drive north across the Sululta plains to the monastery of Debre Libanos and the edge of the Jemma River gorge.",
+        "steps": [
+          {
+            "time": "Evening",
+            "text": "Transfer to your hotel and a quiet dinner"
+          },
+          {
+            "time": "Morning",
+            "text": "An early start across the high Sululta plains"
+          },
+          {
+            "time": "Late morning",
+            "text": "Debre Libanos, the monastery founded by Saint Tekle Haymanot in the 13th century"
+          },
+          {
+            "time": "Midday",
+            "text": "Gelada baboons and the old Portuguese Bridge above the gorge"
+          },
+          {
+            "time": "Afternoon",
+            "text": "Lunch and coffee, then the drive back to Bole"
+          }
+        ]
+      },
+      "stopover": {
+        "label": "3 days",
+        "name": "Lalibela stopover",
+        "fit": "For stopovers of three days",
+        "intro": "Break a long journey with Ethiopia’s most extraordinary sight: the rock-hewn churches of Lalibela, a short domestic flight from Addis Ababa.",
+        "steps": [
+          {
+            "time": "Day 1",
+            "text": "Fly to Lalibela and explore the first group of rock-hewn churches"
+          },
+          {
+            "time": "Day 2",
+            "text": "Bete Giorgis, the remaining churches and the cave church of Yemrehanna Kristos"
+          },
+          {
+            "time": "Day 3",
+            "text": "A last morning in Lalibela, then fly back to Addis Ababa for your onward flight"
+          }
+        ]
+      }
+    },
+    "flightsKicker": "Built around your flights",
+    "flightsTitle": "On a layover, the clock comes first",
+    "flightsLede": "Sightseeing is the easy part. The skill is in reading the airport, the traffic and your onward departure, and that is where a local team makes the difference.",
+    "flights": {
+      "track": {
+        "title": "We follow your flight",
+        "body": "We watch your inbound flight. If it lands late, your guide waits and we shorten the plan rather than rush you."
+      },
+      "buffer": {
+        "title": "Back with time to spare",
+        "body": "We plan backwards from your departure, allowing for Addis Ababa traffic and airport security, so you are never cutting it fine."
+      },
+      "visa": {
+        "title": "Visa help before you fly",
+        "body": "Leaving the airport needs the right visa for your passport. We tell you what applies and how to apply before you travel."
+      },
+      "luggage": {
+        "title": "Travel light",
+        "body": "If your bags are checked through to your final destination, you explore with hand luggage only. If not, tell us and we plan around it."
+      }
+    },
+    "faqKicker": "Good to know",
+    "faqTitle": "Layover questions, answered",
+    "faq": [
+      {
+        "q": "Do I need a visa to leave the airport?",
+        "a": "Usually, yes. Staying in the transit area needs no visa, but going into the city does, and the rules depend on your passport. Most travellers apply for an Ethiopian e-visa online before flying. Send us your nationality and we will tell you what applies."
+      },
+      {
+        "q": "Does Ethiopian Airlines give a free hotel?",
+        "a": "Often, yes. Ethiopian Airlines offers eligible passengers a free hotel stay in Addis Ababa when both flights are with Ethiopian on one ticket and the connection is between 8 and 24 hours. Check your eligibility with the airline; we are happy to build a tour around it."
+      },
+      {
+        "q": "Is my connection long enough?",
+        "a": "Our shortest tour needs at least six hours between landing and your onward departure. Send us your flight numbers and we will be honest about what fits."
+      },
+      {
+        "q": "What should I bring?",
+        "a": "Your passport and visa, a light jacket (Addis Ababa sits at about 2,355 metres and mornings and evenings are cool), comfortable shoes and some US dollars or Ethiopian birr for extras."
+      },
+      {
+        "q": "How do I book?",
+        "a": "Send us your inbound and onward flight details through the contact form or WhatsApp. We confirm the plan and a fixed price before you travel."
+      }
+    ]
   }
 }

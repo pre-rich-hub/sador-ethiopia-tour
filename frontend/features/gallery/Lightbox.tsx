@@ -39,7 +39,7 @@ export function Lightbox({ photos, index, title, onIndex, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[80] flex flex-col bg-ink/95 text-sand backdrop-blur"
+      className="fixed inset-0 z-[80] flex flex-col bg-night/95 text-cream backdrop-blur"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return
@@ -49,8 +49,8 @@ export function Lightbox({ photos, index, title, onIndex, onClose }: Props) {
       }}
     >
       <header className="flex items-center justify-between px-5 py-4">
-        <p className="text-sm text-sand/70">
-          <span className="mr-3 font-serif text-base text-sand">{title}</span>
+        <p className="text-sm text-cream/70">
+          <span className="mr-3 font-serif text-base text-cream">{title}</span>
           {index + 1} / {photos.length}
         </p>
         <button type="button" onClick={onClose} aria-label={t('close')} className="grid size-11 place-items-center rounded-full hover:bg-white/10">
@@ -75,7 +75,7 @@ export function Lightbox({ photos, index, title, onIndex, onClose }: Props) {
             type="button"
             onClick={() => onIndex(i)}
             aria-label={t('open', { n: i + 1, total: photos.length })}
-            className={cn('relative h-14 w-20 shrink-0 overflow-hidden rounded-lg transition-opacity', i === index ? 'ring-2 ring-sand' : 'opacity-50 hover:opacity-100')}
+            className={cn('relative h-14 w-20 shrink-0 overflow-hidden rounded-lg transition-opacity', i === index ? 'ring-2 ring-cream' : 'opacity-50 hover:opacity-100')}
           >
             <Image src={src} alt="" fill sizes="80px" className="object-cover" />
           </button>

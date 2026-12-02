@@ -18,7 +18,7 @@ export function NewsletterForm() {
     setDone(true)
   }
 
-  if (done) return <p className="text-sm text-sand/70 lg:text-right">{t('subscribed')}</p>
+  if (done) return <p className="text-sm text-cream/70 lg:text-right">{t('subscribed')}</p>
 
   return (
     <form onSubmit={onSubmit} className="flex w-full flex-col gap-3 sm:flex-row lg:max-w-md">
@@ -32,11 +32,11 @@ export function NewsletterForm() {
         required
         autoComplete="email"
         placeholder={t('emailPlaceholder')}
-        className="h-14 min-w-0 flex-1 rounded-full border border-sand/20 bg-transparent px-6 text-sand placeholder:text-sand/45 focus:border-amber focus:outline-none"
+        className="h-14 min-w-0 flex-1 rounded-full border border-cream/20 bg-transparent px-6 text-cream placeholder:text-cream/45 focus:border-amber focus:outline-none"
       />
       <button
         type="submit"
-        className="h-14 shrink-0 rounded-full bg-sun px-8 text-sm font-bold uppercase tracking-[0.16em] text-ink transition-transform hover:-translate-y-0.5"
+        className="h-14 shrink-0 rounded-full bg-sun px-8 text-sm font-bold uppercase tracking-[0.16em] text-night transition-transform hover:-translate-y-0.5"
       >
         {t('subscribe')}
       </button>

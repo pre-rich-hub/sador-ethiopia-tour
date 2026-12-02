@@ -32,7 +32,7 @@ export function Gallery({ photos, title, initial = 8 }: { photos: string[]; titl
                 sizes={i === 0 ? '(max-width:1024px) 100vw, 50vw' : '(max-width:1024px) 50vw, 25vw'}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
-              <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-ink/50 text-sand opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+              <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-night/50 text-cream opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
                 <Expand className="size-4" />
               </span>
             </button>
@@ -44,7 +44,7 @@ export function Gallery({ photos, title, initial = 8 }: { photos: string[]; titl
           <button
             type="button"
             onClick={() => setShown(photos.length)}
-            className="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-colors hover:bg-ink hover:text-sand"
+            className="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-colors hover:bg-night hover:text-cream"
           >
             {t('more', { count: photos.length - shown })}
           </button>

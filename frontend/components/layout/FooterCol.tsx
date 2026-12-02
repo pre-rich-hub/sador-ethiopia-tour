@@ -12,13 +12,13 @@ export function FooterCol({ title, children }: { title: string; children: React.
   const [open, setOpen] = useState(false)
   const id = useId()
   return (
-    <div className="border-b border-sand/10 lg:border-0">
+    <div className="border-b border-cream/10 lg:border-0">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={id}
-        className="kicker flex w-full items-center py-5 text-sand/70 lg:pointer-events-none lg:mb-5 lg:py-0"
+        className="kicker flex w-full items-center py-5 text-cream/70 lg:pointer-events-none lg:mb-5 lg:py-0"
       >
         <span className="flex-1 text-left">{title}</span>
         <ChevronDown className={cn('size-4 transition-transform duration-300 lg:hidden', open && 'rotate-180')} />

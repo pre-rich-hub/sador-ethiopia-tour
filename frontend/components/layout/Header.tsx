@@ -10,6 +10,7 @@ import { localeNames, locales, type AppLocale } from '@/i18n/routing'
 import { img } from '@/lib/images'
 import { site } from '@/content/site'
 import { cn } from '@/lib/cn'
+import { ThemeToggle } from './ThemeToggle'
 import { navAbout, navActivities, navDestinations, navItineraries } from './nav-data'
 
 type Menu = 'destinations' | 'itineraries' | 'activities' | 'about' | null
@@ -78,25 +79,33 @@ export function Header() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-300',
-        solid ? 'bg-sand/95 text-ink shadow-[0_1px_0_rgba(29,24,19,0.08)] backdrop-blur-xl' : 'bg-transparent text-sand',
+        solid ? 'bg-sand/95 text-ink shadow-[0_1px_0_rgba(29,24,19,0.08)] backdrop-blur-xl' : 'bg-transparent text-cream',
       )}
       onMouseLeave={leave}
     >
-      <div className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-20">
-        <Link href="/" className="flex items-center gap-2" aria-label={site.name}>
+      {/* 2xl: a slightly wider bar so the wordmark, menu and buttons all fit. */}
+      <div className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-20 2xl:max-w-[1440px]!">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={site.name}>
           <Image src="/brand/sador-emblem.png" alt="" width={47} height={42} priority className="h-11 w-auto lg:h-12" />
           {/* Script wordmark: dark on the solid bar, light over the hero photo. */}
+          {/* Between xl and 2xl the menu needs the room, so only the emblem shows. */}
+          <span className="contents xl:hidden 2xl:contents">
+          {/* In the dark theme the solid bar is dark too, so the light wordmark is used throughout. */}
           <Image
             src={solid ? '/brand/sador-wordmark.png' : '/brand/sador-wordmark-white.png'}
             alt=""
             width={613}
             height={200}
             priority
-            className="h-9 w-auto lg:h-10"
+            className={cn('h-9 w-auto lg:h-10', solid && 'dark:hidden')}
           />
+          {solid && (
+            <Image src="/brand/sador-wordmark-white.png" alt="" width={613} height={200} priority className="hidden h-9 w-auto lg:h-10 dark:block" />
+          )}
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label={t('main')}>
+        <nav className="hidden items-center gap-0.5 uppercase tracking-[0.03em] xl:flex" aria-label={t('main')}>
           {items.map((it) => (
             <Link
               key={it.key}
@@ -106,7 +115,7 @@ export function Header() {
               onClick={() => setOpen(null)}
               aria-expanded={open === it.key}
               className={cn(
-                'flex items-center gap-1 rounded-full px-4 py-2 text-[0.9rem] font-medium transition-colors',
+                'flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.8rem] font-medium transition-colors',
                 open === it.key ? 'bg-ink/5' : 'hover:bg-current/5',
               )}
             >
@@ -114,25 +123,29 @@ export function Header() {
               <ChevronDown className={cn('size-3.5 transition-transform', open === it.key && 'rotate-180')} />
             </Link>
           ))}
-          <Link href="/blog" className="rounded-full px-4 py-2 text-[0.9rem] font-medium" onMouseEnter={() => enter(null)}>
+          <Link href="/layover-tours" className="whitespace-nowrap rounded-full px-2.5 py-2 text-[0.8rem] font-medium" onMouseEnter={() => enter(null)}>
+            {t('layover')}
+          </Link>
+          <Link href="/blog" className="whitespace-nowrap rounded-full px-2.5 py-2 text-[0.8rem] font-medium" onMouseEnter={() => enter(null)}>
             {t('blog')}
           </Link>
-          <Link href="/car-rental" className="rounded-full px-4 py-2 text-[0.9rem] font-medium" onMouseEnter={() => enter(null)}>
+          <Link href="/car-rental" className="whitespace-nowrap rounded-full px-2.5 py-2 text-[0.8rem] font-medium" onMouseEnter={() => enter(null)}>
             {t('carRental')}
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 xl:gap-2">
+          <ThemeToggle solid={solid} />
           <LanguageSwitcher solid={solid} />
           <Link
             href="/contact"
-            className="hidden rounded-full bg-sun px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_8px_24px_-12px_rgba(223,133,80,0.55)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-sun px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-night shadow-[0_8px_24px_-12px_rgba(223,133,80,0.55)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
             {t('plan')}
           </Link>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full lg:hidden"
+            className="grid size-11 place-items-center rounded-full xl:hidden"
             onClick={() => setMobile(true)}
             aria-label={t('openMenu')}
           >
@@ -144,7 +157,7 @@ export function Header() {
       {/* Desktop mega menus */}
       <div
         className={cn(
-          'absolute inset-x-0 top-full hidden origin-top border-t border-line bg-sand text-ink shadow-[0_30px_60px_-30px_rgba(29,24,19,0.35)] transition-all duration-300 lg:block',
+          'absolute inset-x-0 top-full hidden origin-top border-t border-line bg-sand text-ink shadow-[0_30px_60px_-30px_rgba(29,24,19,0.35)] transition-all duration-300 xl:block',
           open ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0',
         )}
         onMouseEnter={() => closeTimer.current && clearTimeout(closeTimer.current)}
@@ -173,8 +186,8 @@ export function Header() {
                   <Link key={i.key} href={i.href} className="group">
                     <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
                       <Image src={img(i.image)} alt="" fill sizes="240px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-                      <p className="absolute inset-x-4 bottom-3.5 font-serif text-lg leading-tight text-sand">{t(`itin.${i.key}`)}</p>
+                      <div className="absolute inset-0 bg-gradient-to-t from-night/80 via-night/10 to-transparent" />
+                      <p className="absolute inset-x-4 bottom-3.5 font-serif text-lg leading-tight text-cream">{t(`itin.${i.key}`)}</p>
                     </div>
                   </Link>
                 ))}
@@ -189,8 +202,8 @@ export function Header() {
                   <Link key={a.key} href={a.href} className="group">
                     <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
                       <Image src={img(a.image)} alt="" fill sizes="200px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
-                      <p className="absolute inset-x-4 bottom-4 font-serif text-lg leading-tight text-sand">{t(`act.${a.key}`)}</p>
+                      <div className="absolute inset-0 bg-gradient-to-t from-night/80 to-transparent" />
+                      <p className="absolute inset-x-4 bottom-4 font-serif text-lg leading-tight text-cream">{t(`act.${a.key}`)}</p>
                     </div>
                   </Link>
                 ))}
@@ -210,16 +223,16 @@ export function Header() {
                     </li>
                   ))}
                 </ul>
-                <div className="rounded-3xl bg-ink p-7 text-sand">
-                  <p className="kicker text-sand/70">{t('talkToUs')}</p>
+                <div className="rounded-3xl bg-night p-7 text-cream">
+                  <p className="kicker text-cream/70">{t('talkToUs')}</p>
                   <p className="mt-4 font-serif text-2xl leading-snug">{t('talkBody')}</p>
                   <div className="mt-6 space-y-2 text-sm">
                     {site.phones.map((p) => (
-                      <a key={p.href} href={p.href} className="flex items-center gap-2 text-sand/85 hover:text-sand">
+                      <a key={p.href} href={p.href} className="flex items-center gap-2 text-cream/85 hover:text-cream">
                         <Phone className="size-4" /> {p.display}
                       </a>
                     ))}
-                    <a href={`mailto:${site.email}`} className="block text-sand/85 hover:text-sand">
+                    <a href={`mailto:${site.email}`} className="block text-cream/85 hover:text-cream">
                       {site.email}
                     </a>
                   </div>
@@ -335,7 +348,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   if (!mounted) return null
   return createPortal(
     <div
-      className={cn('fixed inset-0 z-[60] bg-ink/40 backdrop-blur-sm transition-opacity lg:hidden', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
+      className={cn('fixed inset-0 z-[60] bg-night/40 backdrop-blur-sm transition-opacity xl:hidden', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
       onClick={onClose}
       aria-hidden={!open}
     >
@@ -380,13 +393,16 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               )}
             </div>
           ))}
+          <Link href="/layover-tours" className="block border-b border-line py-4 font-serif text-2xl">
+            {t('layover')}
+          </Link>
           <Link href="/blog" className="block border-b border-line py-4 font-serif text-2xl">
             {t('blog')}
           </Link>
           <Link href="/car-rental" className="block border-b border-line py-4 font-serif text-2xl">
             {t('carRental')}
           </Link>
-          <Link href="/contact" className="mt-8 flex w-full items-center justify-center rounded-full bg-sun px-6 py-4 font-semibold">
+          <Link href="/contact" className="mt-8 flex w-full items-center justify-center rounded-full bg-sun px-6 py-4 font-semibold text-night">
             {t('plan')}
           </Link>
           <div className="mt-6 space-y-1 text-sm text-muted">

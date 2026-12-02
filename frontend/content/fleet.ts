@@ -7,9 +7,9 @@ export const fleet = [
   { key: 'landcruiser', seats: 4, bags: 4, drive: '4×4', studio: true, photos: ['landcruiser'] },
   { key: 'landcruiser300', seats: 4, bags: 4, drive: '4×4', studio: true, photos: ['landcruiser-300'] },
   { key: 'prado', seats: 4, bags: 3, drive: '4×4', studio: false, photos: ['prado'] },
-  { key: 'id6', seats: 4, bags: 3, drive: 'EV', studio: true, photos: ['id6', 'id6-2'] },
-  { key: 'hiace', seats: 10, bags: 10, drive: '2WD', studio: true, photos: ['hiace', 'hiace-2', 'hiace-3', 'hiace-4', 'hiace-5', 'hiace-6'] },
-  { key: 'coaster', seats: 22, bags: 20, drive: '2WD', studio: true, photos: ['coaster', 'coaster-2'] },
+  { key: 'id6', seats: 4, bags: 3, drive: 'EV', studio: true, photos: ['id6'] },
+  { key: 'hiace', seats: 10, bags: 10, drive: '2WD', studio: true, photos: ['hiace'] },
+  { key: 'coaster', seats: 22, bags: 20, drive: '2WD', studio: true, photos: ['coaster'] },
 ] as const
 
 /** Wikimedia Commons photos; CC BY-SA images must stay credited. */

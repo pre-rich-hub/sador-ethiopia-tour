@@ -7,7 +7,7 @@ import { absolute, localePath } from '@/lib/seo'
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/', '/tours', '/destinations', '/activities', '/unesco-world-heritage-sites', '/about-ethiopia',
-    '/family-meeting-trip', '/about', '/contact', '/blog', '/terms', '/car-rental',
+    '/family-meeting-trip', '/about', '/contact', '/blog', '/terms', '/car-rental', '/layover-tours',
     ...getTours('en').map((t) => `/tours/${t.slug}`),
     ...regions.map((r) => `/destinations/${r.slug}`),
     ...getPlaces('en').map((p) => `/destinations/${p.region}/${p.slug}`),

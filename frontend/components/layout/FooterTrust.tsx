@@ -10,10 +10,10 @@ const tile = 'flex h-20 items-center justify-center overflow-hidden rounded-xl b
 export function FooterTrust() {
   const t = useTranslations('Footer')
   return (
-    <div className="grid gap-10 border-t border-sand/10 pb-6 pt-12 lg:grid-cols-[4fr_3fr] lg:gap-16">
+    <div className="grid gap-10 border-t border-cream/10 pb-6 pt-12 lg:grid-cols-[4fr_3fr] lg:gap-16">
       <div>
         <p className="font-serif text-3xl">{t('platformsTitle')}</p>
-        <p className="mt-2 text-sm text-sand/60">{t('platformsBody')}</p>
+        <p className="mt-2 text-sm text-cream/60">{t('platformsBody')}</p>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
           <li>
             <a href={tripadvisor.url} target="_blank" rel="noopener noreferrer" className={`${tile} gap-2 transition-transform hover:-translate-y-0.5`}>
@@ -30,7 +30,7 @@ export function FooterTrust() {
       </div>
       <div>
         <p className="font-serif text-3xl">{t('payTitle')}</p>
-        <p className="mt-2 text-sm text-sand/60">{t('payBody')}</p>
+        <p className="mt-2 text-sm text-cream/60">{t('payBody')}</p>
         <ul className="mt-6 grid grid-cols-3 gap-3">
           {site.payments.map((m) => (
             <li key={m} className={tile} aria-label={m} title={m}>

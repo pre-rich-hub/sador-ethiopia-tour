@@ -61,7 +61,10 @@
       "outdoor-activities": "Actividades al aire libre",
       "educational-tours": "Viajes educativos"
     },
-    "carRental": "Alquiler de coches"
+    "carRental": "Alquiler de coches",
+    "darkMode": "Modo oscuro",
+    "lightMode": "Modo claro",
+    "layover": "Tours de escala"
   },
   "Regions": {
     "historic-north": {
@@ -165,9 +168,9 @@
       }
     },
     "intro": {
-      "kicker": "Bienvenidos a Etiopía",
-      "title": "Tres mil años de historia, <em>un</em> país extraordinario",
-      "body": "Etiopía no se parece a ningún otro lugar. Más de ochenta pueblos con sus propias lenguas y tradiciones; paisajes que van de las cumbres escarpadas del Simien a la depresión de Danakil, a más de cien metros bajo el nivel del mar; y entre ambos, fauna y flora que no existen en ningún otro sitio.",
+      "kicker": "Bienvenido a Etiopía",
+      "title": "Tierra de <em>orígenes</em>",
+      "body": "Con sus fabulosos 3.000 años de historia, sus diversos grupos étnicos, cada uno con su propia lengua, cultura y tradiciones, y sus magníficos paisajes, Etiopía abarca relieves contrastados que van desde las cumbres de las escarpadas montañas Simien hasta las profundidades de la depresión de Danakil, a más de 115 metros bajo el nivel del mar y uno de los puntos de tierra firme más bajos del planeta. Entre las cumbres más altas y los puntos más bajos habitan toda clase de especies de fauna y flora.",
       "years": "años de historia",
       "img1": "Techo pintado de Debre Birhan Selassie, Gondar",
       "img2": "Gelada sobre los acantilados del Simien",
@@ -278,12 +281,32 @@
       "basedOn": "Basado en <b>{count} opiniones</b>",
       "viewAll": "Ver todas las opiniones en Tripadvisor",
       "readMore": "Leer opinión completa",
-      "readLess": "Ver menos"
+      "readLess": "Ver menos",
+      "basedOnGoogle": "Basado en <b>{count} reseñas de Google</b>",
+      "ratedOnGoogle": "Valorado con <b>{rating} en Google</b>",
+      "viewAllGoogle": "Ver todas las reseñas de Google",
+      "googleEmpty": "Los viajeros nos valoran con 5,0 en Google. Lee sus opiniones en nuestro perfil de Google.",
+      "source": "Elegir sitio de reseñas",
+      "googleReview": "Reseña de Google"
     },
     "journal": {
       "kicker": "Del diario",
       "title": "Historias del <em>camino</em>",
       "cta": "Leer el diario"
+    },
+    "popular": {
+      "title": "Los destinos más populares",
+      "lede": "Etiopía es un país asombroso, lleno de paisajes increíbles, historia milenaria y culturas vibrantes. Imagina montañas imponentes, desiertos misteriosos, lugares sagrados y tradiciones llenas de color: todo se une aquí para crear experiencias inolvidables para quien la visita. Ya busques aventura, un viaje espiritual o simplemente conocer formas de vida únicas, Etiopía tiene algo extraordinario para ti. A continuación te mostramos algunos de los lugares más famosos y queridos que hacen de este país algo especial",
+      "names": {
+        "axum": "Axum",
+        "gondar": "Gondar",
+        "lalibela": "Lalibela",
+        "gheralta": "Gheralta",
+        "bale-mountains": "Montes Bale",
+        "semien-mountains": "Montes Simien",
+        "omo-valley": "Valle del Omo",
+        "harar": "Harar"
+      }
     }
   },
   "Cta": {
@@ -486,7 +509,14 @@
     "minutes": "{n} min de lectura",
     "by": "Por {author}",
     "authorRole": "Fundador y especialista en viajes, Sador Ethiopia Tours",
-    "more": "Más historias"
+    "more": "Más historias",
+    "categories": {
+      "festivals": "Fiestas y celebraciones",
+      "family": "Familia y raíces",
+      "places": "Lugares para visitar"
+    },
+    "count": "{n, plural, one {# historia} other {# historias}}",
+    "all": "Todas las historias"
   },
   "Terms": {
     "title": "Términos y condiciones",
@@ -588,5 +618,181 @@
     },
     "requestCar": "Solicitar este vehículo",
     "photoCredits": "Fotos:"
+  },
+  "Layover": {
+    "metaTitle": "Tours de escala en Adís Abeba",
+    "kicker": "Tours de escala",
+    "title": "Haz de tu escala lo mejor del viaje",
+    "lede": "¿Haces escala en Adís Abeba? Con seis horas o más, te recibimos en el aeropuerto internacional de Bole, te mostramos la ciudad y te devolvemos a tiempo para tu siguiente vuelo.",
+    "ctaPlan": "Planificar mi escala",
+    "ctaTimes": "Ver qué encaja con mi conexión",
+    "pickerKicker": "Elige tu franja",
+    "pickerTitle": "¿Cuánto dura tu escala?",
+    "pickerLede": "Elige el tiempo de conexión y descubre qué encaja. Cada plan es privado, con tu propio guía y conductor, y empieza y termina en Bole.",
+    "from": "Desde {price}",
+    "perPerson": "por persona",
+    "priceOnRequest": "Precio a consultar",
+    "book": "Reservar esta escala",
+    "seeTour": "Ver el tour completo",
+    "yourDay": "Tu tiempo en tierra",
+    "windows": {
+      "short": {
+        "label": "6+ horas",
+        "name": "La capital en una tarde",
+        "fit": "Para conexiones de 6 horas o más",
+        "intro": "Un recorrido de medio día por lo esencial de Adís Abeba: Lucy, la catedral donde descansa el emperador Haile Selassie y la vista desde la colina de Entoto.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Tu guía te recibe en la sala de llegadas tras pasar inmigración"
+          },
+          {
+            "time": "0:30",
+            "text": "Museo Nacional: cara a cara con Lucy, de 3,2 millones de años"
+          },
+          {
+            "time": "1:30",
+            "text": "Catedral de la Santísima Trinidad y las tumbas del emperador Haile Selassie y la emperatriz Menen"
+          },
+          {
+            "time": "2:30",
+            "text": "Subida a la colina de Entoto para ver la ciudad y una ceremonia tradicional del café"
+          },
+          {
+            "time": "4:00",
+            "text": "De vuelta en Bole, con tiempo para facturar tu siguiente vuelo"
+          }
+        ]
+      },
+      "day": {
+        "label": "10+ horas",
+        "name": "Un día completo en Adís Abeba",
+        "fit": "Para conexiones de 10 horas o más",
+        "intro": "Tiempo para ir sin prisa: dos museos, una auténtica comida etíope, uno de los mayores mercados al aire libre de África y las colinas sobre la ciudad.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Encuentro con tu guía y conductor en llegadas"
+          },
+          {
+            "time": "0:45",
+            "text": "Museo Nacional y Lucy"
+          },
+          {
+            "time": "2:00",
+            "text": "El Museo Etnológico, en el antiguo palacio de Haile Selassie"
+          },
+          {
+            "time": "3:30",
+            "text": "Comida: injera, wot y café etíope"
+          },
+          {
+            "time": "4:45",
+            "text": "El color y el bullicio del mercado de Merkato"
+          },
+          {
+            "time": "6:00",
+            "text": "La colina de Entoto y sus vistas sobre Adís Abeba"
+          },
+          {
+            "time": "7:30",
+            "text": "De vuelta en Bole para tu siguiente vuelo"
+          }
+        ]
+      },
+      "overnight": {
+        "label": "Una noche",
+        "name": "Monasterio y garganta",
+        "fit": "Para conexiones nocturnas de 18 horas o más",
+        "intro": "Duerme en Adís Abeba y luego viaja al norte por las llanuras de Sululta hasta el monasterio de Debre Libanos y el borde de la garganta del río Jemma.",
+        "steps": [
+          {
+            "time": "Noche",
+            "text": "Traslado a tu hotel y una cena tranquila"
+          },
+          {
+            "time": "Mañana",
+            "text": "Salida temprana por las altas llanuras de Sululta"
+          },
+          {
+            "time": "Media mañana",
+            "text": "Debre Libanos, el monasterio fundado por san Tekle Haymanot en el siglo XIII"
+          },
+          {
+            "time": "Mediodía",
+            "text": "Babuinos gelada y el antiguo puente portugués sobre la garganta"
+          },
+          {
+            "time": "Tarde",
+            "text": "Comida y café, y regreso a Bole"
+          }
+        ]
+      },
+      "stopover": {
+        "label": "3 días",
+        "name": "Escala en Lalibela",
+        "fit": "Para escalas de tres días",
+        "intro": "Interrumpe un viaje largo con el lugar más extraordinario de Etiopía: las iglesias excavadas en la roca de Lalibela, a un corto vuelo nacional de Adís Abeba.",
+        "steps": [
+          {
+            "time": "Día 1",
+            "text": "Vuelo a Lalibela y visita al primer grupo de iglesias excavadas en la roca"
+          },
+          {
+            "time": "Día 2",
+            "text": "Bete Giorgis, el resto de iglesias y la iglesia cueva de Yemrehanna Kristos"
+          },
+          {
+            "time": "Día 3",
+            "text": "Última mañana en Lalibela y vuelo de regreso a Adís Abeba para tu siguiente vuelo"
+          }
+        ]
+      }
+    },
+    "flightsKicker": "Pensado en torno a tus vuelos",
+    "flightsTitle": "En una escala, el reloj es lo primero",
+    "flightsLede": "Visitar es la parte fácil. Lo difícil es prever el aeropuerto, el tráfico y tu salida, y ahí es donde un equipo local marca la diferencia.",
+    "flights": {
+      "track": {
+        "title": "Seguimos tu vuelo",
+        "body": "Vigilamos tu vuelo de llegada. Si aterriza con retraso, tu guía espera y acortamos el plan en lugar de meterte prisa."
+      },
+      "buffer": {
+        "title": "De vuelta con margen",
+        "body": "Planificamos hacia atrás desde tu salida, contando con el tráfico y los controles, para que nunca vayas justo."
+      },
+      "visa": {
+        "title": "Ayuda con el visado antes de volar",
+        "body": "Para salir del aeropuerto necesitas el visado adecuado para tu pasaporte. Te decimos cuál aplica y cómo solicitarlo antes de viajar."
+      },
+      "luggage": {
+        "title": "Viaja ligero",
+        "body": "Si tu equipaje va facturado hasta el destino final, exploras solo con equipaje de mano. Si no, avísanos y lo tenemos en cuenta."
+      }
+    },
+    "faqKicker": "Conviene saber",
+    "faqTitle": "Preguntas sobre la escala",
+    "faq": [
+      {
+        "q": "¿Necesito visado para salir del aeropuerto?",
+        "a": "Normalmente, sí. Quedarte en la zona de tránsito no requiere visado, pero salir a la ciudad sí, y las normas dependen de tu pasaporte. La mayoría de viajeros solicita un e-visa etíope en línea antes de volar. Dinos tu nacionalidad y te diremos qué aplica."
+      },
+      {
+        "q": "¿Ethiopian Airlines ofrece hotel gratis?",
+        "a": "A menudo, sí. Ethiopian Airlines ofrece a los pasajeros que cumplen los requisitos una noche de hotel gratuita en Adís Abeba cuando ambos vuelos son con Ethiopian, en un mismo billete, y la conexión es de 8 a 24 horas. Consulta tu caso con la aerolínea; con gusto organizamos un tour en torno a ello."
+      },
+      {
+        "q": "¿Es suficiente mi conexión?",
+        "a": "Nuestro tour más corto necesita al menos seis horas entre el aterrizaje y tu siguiente salida. Envíanos tus números de vuelo y te diremos con sinceridad qué encaja."
+      },
+      {
+        "q": "¿Qué debo llevar?",
+        "a": "Tu pasaporte y visado, una chaqueta ligera (Adís Abeba está a unos 2.355 metros y las mañanas y noches son frescas), calzado cómodo y algunos dólares estadounidenses o birr etíopes para extras."
+      },
+      {
+        "q": "¿Cómo reservo?",
+        "a": "Envíanos los datos de tus vuelos de llegada y salida por el formulario de contacto o WhatsApp. Confirmamos el plan y un precio cerrado antes de tu viaje."
+      }
+    ]
   }
 }

@@ -28,7 +28,7 @@ function FaIcon({ icon, className }: { icon: IconDefinition; className?: string 
 export function WhySador() {
   const t = useTranslations('Home.why')
   return (
-    <section className="relative isolate overflow-hidden py-24 text-sand sm:py-32">
+    <section className="relative isolate overflow-hidden py-24 text-cream sm:py-32">
       {/* Full-bleed HD backdrop, softly blurred so the cards stay the focus */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image
@@ -38,16 +38,16 @@ export function WhySador() {
           sizes="100vw"
           className="scale-110 object-cover blur-[3px]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/45 to-ink/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-night/75 via-night/45 to-night/80" />
       </div>
 
       <div className="container-x">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="kicker justify-center text-sand/75">{t('kicker')}</p>
-          <h2 className="mt-5 text-balance text-[2.1rem] leading-[1.06] text-sand sm:text-5xl lg:text-[3.4rem]">
+          <p className="kicker justify-center text-cream/75">{t('kicker')}</p>
+          <h2 className="mt-5 text-balance text-[2.1rem] leading-[1.06] text-cream sm:text-5xl lg:text-[3.4rem]">
             {t.rich('title', { em: (c) => <Accent>{c}</Accent> })}
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-sand/80 sm:text-lg">{t('lede')}</p>
+          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-cream/80 sm:text-lg">{t('lede')}</p>
         </Reveal>
 
         <ul className="mt-14 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">

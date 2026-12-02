@@ -37,7 +37,7 @@ export default async function CarRentalPage({ params }: { params: Promise<{ loca
           {fleet.map((v, i) => (
             <Reveal key={v.key} delay={(i % 2) * 80} className="flex flex-col overflow-hidden rounded-[1.75rem] bg-paper ring-1 ring-line">
               <FleetGallery photos={v.photos} studio={v.studio} alt={t(`vehicles.${v.key}.name`)}>
-                <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-sand backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-night/80 px-3 py-1.5 text-xs font-semibold text-cream backdrop-blur">
                   {t(`vehicles.${v.key}.class`)}
                 </span>
               </FleetGallery>
@@ -69,14 +69,14 @@ export default async function CarRentalPage({ params }: { params: Promise<{ loca
         </p>
       </section>
 
-      <section className="bg-ink py-20 text-sand sm:py-28">
+      <section className="bg-night py-20 text-cream sm:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="kicker text-sand/70">{t('includedKicker')}</p>
+            <p className="kicker text-cream/70">{t('includedKicker')}</p>
             <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">{t('includedTitle')}</h2>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {INCLUDED.map((k) => (
-                <li key={k} className="flex gap-3 text-sand/85">
+                <li key={k} className="flex gap-3 text-cream/85">
                   <Check className="mt-0.5 size-5 shrink-0" />
                   {t(`included.${k}`)}
                 </li>
@@ -84,15 +84,15 @@ export default async function CarRentalPage({ params }: { params: Promise<{ loca
             </ul>
           </Reveal>
           <Reveal>
-            <p className="kicker text-sand/70">{t('stepsKicker')}</p>
+            <p className="kicker text-cream/70">{t('stepsKicker')}</p>
             <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">{t('stepsTitle')}</h2>
             <ol className="mt-8 space-y-6">
               {STEPS.map((k, i) => (
                 <li key={k} className="flex gap-5">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sun font-serif text-lg font-semibold text-ink">{i + 1}</span>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-sun font-serif text-lg font-semibold text-night">{i + 1}</span>
                   <div>
                     <p className="font-serif text-xl">{t(`steps.${k}.title`)}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-sand/70">{t(`steps.${k}.body`)}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-cream/70">{t(`steps.${k}.body`)}</p>
                   </div>
                 </li>
               ))}

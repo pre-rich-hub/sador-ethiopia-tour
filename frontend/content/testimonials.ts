@@ -1,7 +1,8 @@
 /** Traveller reviews from sadorethiopiatours.com, lightly copy-edited for typos. */
 export interface Testimonial {
   name: string
-  country: string
+  /** Left out for Google reviews, which don't show one. */
+  country?: string
   lang: 'en' | 'es'
   quote: string
   trip?: string

@@ -29,9 +29,9 @@ export function Intro() {
               <Image src={img('new-year-coffee')} alt={t('img3')} fill sizes="(max-width:1024px) 40vw, 20vw" className="object-cover" />
             </div>
           </div>
-          <div className="absolute -bottom-6 left-6 rounded-2xl bg-ink px-6 py-5 text-sand shadow-xl sm:left-10">
-            <p className="font-serif text-4xl font-semibold text-sand/70">3,000</p>
-            <p className="mt-1 text-xs uppercase tracking-[0.18em] text-sand/70">{t('years')}</p>
+          <div className="absolute -bottom-6 left-6 rounded-2xl bg-night px-6 py-5 text-cream shadow-xl sm:left-10">
+            <p className="font-serif text-4xl font-semibold text-cream/70">3,000</p>
+            <p className="mt-1 text-xs uppercase tracking-[0.18em] text-cream/70">{t('years')}</p>
           </div>
         </Reveal>
 

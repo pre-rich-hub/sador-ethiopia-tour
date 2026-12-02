@@ -41,7 +41,7 @@ export function Itinerary({ steps }: { steps: ItineraryStep[] }) {
                 aria-hidden
                 className={cn(
                   'absolute left-0 top-2 grid size-[3.2rem] place-items-center rounded-full font-serif text-lg font-semibold transition-colors',
-                  isOpen ? 'bg-sun text-ink' : 'bg-paper text-ink ring-1 ring-line',
+                  isOpen ? 'bg-sun text-night' : 'bg-paper text-night ring-1 ring-line',
                 )}
               >
                 {daily ? s.day : i + 1}

@@ -49,12 +49,12 @@ export default async function ActivitiesPage({ params }: { params: Promise<{ loc
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((a, i) => (
                   <Reveal key={a.slug} delay={(i % 3) * 70}>
-                    <Link href={`/activities/${a.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[2rem] text-sand">
+                    <Link href={`/activities/${a.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[2rem] text-cream">
                       <Image src={img(a.image)} alt="" fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-night via-night/25 to-transparent" />
                       <div className="absolute inset-x-6 bottom-6">
                         <h3 className="font-serif text-3xl leading-tight">{a.title}</h3>
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-sand/75">{a.summary}</p>
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-cream/75">{a.summary}</p>
                         <div className="mt-5 flex justify-center">
                           <ExploreButton label={tc('exploreMore')} tone="glass" />
                         </div>

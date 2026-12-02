@@ -61,7 +61,10 @@
       "outdoor-activities": "Activités de plein air",
       "educational-tours": "Voyages éducatifs"
     },
-    "carRental": "Location de voitures"
+    "carRental": "Location de voitures",
+    "darkMode": "Mode sombre",
+    "lightMode": "Mode clair",
+    "layover": "Escales"
   },
   "Regions": {
     "historic-north": {
@@ -166,8 +169,8 @@
     },
     "intro": {
       "kicker": "Bienvenue en Éthiopie",
-      "title": "Trois mille ans d’histoire, <em>un</em> pays extraordinaire",
-      "body": "L’Éthiopie ne ressemble à aucun autre pays. Plus de quatre-vingts peuples avec leurs langues et traditions ; des paysages qui vont des sommets déchiquetés du Simien à la dépression du Danakil, à plus de cent mètres sous le niveau de la mer ; et entre les deux, une faune et une flore qu’on ne trouve nulle part ailleurs.",
+      "title": "Terre des <em>origines</em>",
+      "body": "Avec ses 3 000 ans d’histoire fabuleuse, ses groupes ethniques variés, chacun avec sa langue, sa culture et ses traditions, et ses paysages magnifiques, l’Éthiopie offre des reliefs contrastés, des sommets escarpés des monts Simien aux profondeurs de la dépression du Danakil, à plus de 115 mètres sous le niveau de la mer et l’un des points terrestres les plus bas de la planète. Entre ces hauts sommets et ces points les plus bas vivent toutes sortes d’espèces animales et végétales.",
       "years": "ans d’histoire",
       "img1": "Plafond peint de Debre Birhan Selassie, Gondar",
       "img2": "Gélada au-dessus de l’escarpement du Simien",
@@ -278,12 +281,32 @@
       "basedOn": "Sur la base de <b>{count} avis</b>",
       "viewAll": "Voir tous les avis Tripadvisor",
       "readMore": "Lire l’avis complet",
-      "readLess": "Voir moins"
+      "readLess": "Voir moins",
+      "basedOnGoogle": "Sur la base de <b>{count} avis Google</b>",
+      "ratedOnGoogle": "Noté <b>{rating} sur Google</b>",
+      "viewAllGoogle": "Voir tous les avis Google",
+      "googleEmpty": "Les voyageurs nous attribuent 5,0 sur Google. Lisez leurs avis sur notre profil Google.",
+      "source": "Choisir le site d’avis",
+      "googleReview": "Avis Google"
     },
     "journal": {
       "kicker": "Le journal",
       "title": "Histoires de <em>la route</em>",
       "cta": "Lire le journal"
+    },
+    "popular": {
+      "title": "Les destinations les plus populaires",
+      "lede": "L’Éthiopie est un pays extraordinaire, riche de paysages incroyables, d’une histoire millénaire et de cultures vivantes. Imaginez des montagnes vertigineuses, des déserts mystérieux, des lieux saints et des traditions hautes en couleur – tout se réunit ici pour offrir des expériences inoubliables à chaque visiteur. Que vous cherchiez l’aventure, un voyage spirituel ou simplement à découvrir des modes de vie uniques, l’Éthiopie a quelque chose d’extraordinaire pour vous. Voici quelques-uns des lieux les plus célèbres et les plus appréciés qui rendent ce pays si spécial",
+      "names": {
+        "axum": "Axum",
+        "gondar": "Gondar",
+        "lalibela": "Lalibela",
+        "gheralta": "Gheralta",
+        "bale-mountains": "Monts Balé",
+        "semien-mountains": "Monts Simien",
+        "omo-valley": "Vallée de l’Omo",
+        "harar": "Harar"
+      }
     }
   },
   "Cta": {
@@ -486,7 +509,14 @@
     "minutes": "{n} min de lecture",
     "by": "Par {author}",
     "authorRole": "Fondateur et spécialiste du voyage, Sador Ethiopia Tours",
-    "more": "Autres récits"
+    "more": "Autres récits",
+    "categories": {
+      "festivals": "Fêtes et célébrations",
+      "family": "Famille et racines",
+      "places": "Lieux à visiter"
+    },
+    "count": "{n, plural, one {# récit} other {# récits}}",
+    "all": "Tous les récits"
   },
   "Terms": {
     "title": "Conditions générales",
@@ -588,5 +618,181 @@
     },
     "requestCar": "Demander ce véhicule",
     "photoCredits": "Photos :"
+  },
+  "Layover": {
+    "metaTitle": "Excursions d’escale à Addis-Abeba",
+    "kicker": "Excursions d’escale",
+    "title": "Faites de votre escale le meilleur moment du voyage",
+    "lede": "Vous transitez par Addis-Abeba ? Avec six heures ou plus, nous vous accueillons à l’aéroport international de Bole, vous faisons découvrir la ville et vous ramenons à temps pour votre vol suivant.",
+    "ctaPlan": "Organiser mon escale",
+    "ctaTimes": "Voir ce qui convient à ma correspondance",
+    "pickerKicker": "Choisissez votre créneau",
+    "pickerTitle": "Combien de temps dure votre escale ?",
+    "pickerLede": "Choisissez la durée de votre correspondance pour voir ce qui est possible. Chaque programme est privé, avec votre guide et votre chauffeur, au départ et à l’arrivée de Bole.",
+    "from": "À partir de {price}",
+    "perPerson": "par personne",
+    "priceOnRequest": "Prix sur demande",
+    "book": "Réserver cette escale",
+    "seeTour": "Voir le circuit complet",
+    "yourDay": "Votre temps sur place",
+    "windows": {
+      "short": {
+        "label": "6 h et plus",
+        "name": "La capitale en un après-midi",
+        "fit": "Pour les correspondances de 6 heures ou plus",
+        "intro": "Une boucle d’une demi-journée à travers l’essentiel d’Addis-Abeba : Lucy, la cathédrale où repose l’empereur Haïlé Sélassié et la vue depuis la colline d’Entoto.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Votre guide vous accueille dans le hall des arrivées après l’immigration"
+          },
+          {
+            "time": "0:30",
+            "text": "Musée national : face à face avec Lucy, 3,2 millions d’années"
+          },
+          {
+            "time": "1:30",
+            "text": "Cathédrale de la Sainte-Trinité et tombeaux de l’empereur Haïlé Sélassié et de l’impératrice Menen"
+          },
+          {
+            "time": "2:30",
+            "text": "Montée sur la colline d’Entoto pour la vue sur la ville et une cérémonie du café"
+          },
+          {
+            "time": "4:00",
+            "text": "Retour à Bole, avec le temps de vous enregistrer pour votre vol suivant"
+          }
+        ]
+      },
+      "day": {
+        "label": "10 h et plus",
+        "name": "Une journée complète à Addis-Abeba",
+        "fit": "Pour les correspondances de 10 heures ou plus",
+        "intro": "Le temps de ralentir : deux musées, un vrai déjeuner éthiopien, l’un des plus grands marchés à ciel ouvert d’Afrique et les collines qui dominent la ville.",
+        "steps": [
+          {
+            "time": "0:00",
+            "text": "Accueil par votre guide et votre chauffeur aux arrivées"
+          },
+          {
+            "time": "0:45",
+            "text": "Musée national et Lucy"
+          },
+          {
+            "time": "2:00",
+            "text": "Le Musée ethnologique, dans l’ancien palais de Haïlé Sélassié"
+          },
+          {
+            "time": "3:30",
+            "text": "Déjeuner : injera, wot et café éthiopien"
+          },
+          {
+            "time": "4:45",
+            "text": "Les couleurs et l’animation du marché de Merkato"
+          },
+          {
+            "time": "6:00",
+            "text": "La colline d’Entoto et ses vues sur Addis-Abeba"
+          },
+          {
+            "time": "7:30",
+            "text": "Retour à Bole pour votre vol suivant"
+          }
+        ]
+      },
+      "overnight": {
+        "label": "Une nuit",
+        "name": "Monastère et gorges",
+        "fit": "Pour les correspondances de nuit de 18 heures ou plus",
+        "intro": "Dormez à Addis-Abeba, puis roulez vers le nord à travers les plaines de Sululta jusqu’au monastère de Debre Libanos et au bord des gorges de la Jemma.",
+        "steps": [
+          {
+            "time": "Soir",
+            "text": "Transfert à votre hôtel et dîner tranquille"
+          },
+          {
+            "time": "Matin",
+            "text": "Départ matinal à travers les hautes plaines de Sululta"
+          },
+          {
+            "time": "Fin de matinée",
+            "text": "Debre Libanos, le monastère fondé par saint Tekle Haymanot au XIIIe siècle"
+          },
+          {
+            "time": "Midi",
+            "text": "Géladas et vieux pont portugais au-dessus des gorges"
+          },
+          {
+            "time": "Après-midi",
+            "text": "Déjeuner et café, puis retour vers Bole"
+          }
+        ]
+      },
+      "stopover": {
+        "label": "3 jours",
+        "name": "Escale à Lalibela",
+        "fit": "Pour les escales de trois jours",
+        "intro": "Coupez un long voyage avec le site le plus extraordinaire d’Éthiopie : les églises rupestres de Lalibela, à un court vol intérieur d’Addis-Abeba.",
+        "steps": [
+          {
+            "time": "Jour 1",
+            "text": "Vol pour Lalibela et visite du premier groupe d’églises rupestres"
+          },
+          {
+            "time": "Jour 2",
+            "text": "Bete Giorgis, les autres églises et l’église troglodyte de Yemrehanna Kristos"
+          },
+          {
+            "time": "Jour 3",
+            "text": "Dernière matinée à Lalibela, puis vol retour vers Addis-Abeba pour votre vol suivant"
+          }
+        ]
+      }
+    },
+    "flightsKicker": "Conçu autour de vos vols",
+    "flightsTitle": "En escale, l’horloge passe avant tout",
+    "flightsLede": "Visiter est la partie facile. Tout l’art consiste à anticiper l’aéroport, la circulation et votre départ, et c’est là qu’une équipe locale fait la différence.",
+    "flights": {
+      "track": {
+        "title": "Nous suivons votre vol",
+        "body": "Nous surveillons votre vol d’arrivée. S’il atterrit en retard, votre guide attend et nous raccourcissons le programme plutôt que de vous presser."
+      },
+      "buffer": {
+        "title": "De retour avec de la marge",
+        "body": "Nous planifions à rebours depuis votre départ, en tenant compte de la circulation et des contrôles, pour que vous ne soyez jamais juste."
+      },
+      "visa": {
+        "title": "Aide pour le visa avant le départ",
+        "body": "Sortir de l’aéroport exige le bon visa selon votre passeport. Nous vous indiquons ce qui s’applique et comment le demander avant votre voyage."
+      },
+      "luggage": {
+        "title": "Voyagez léger",
+        "body": "Si vos bagages sont enregistrés jusqu’à destination, vous visitez avec votre seul bagage à main. Sinon, dites-le-nous et nous nous adaptons."
+      }
+    },
+    "faqKicker": "Bon à savoir",
+    "faqTitle": "Vos questions sur l’escale",
+    "faq": [
+      {
+        "q": "Ai-je besoin d’un visa pour sortir de l’aéroport ?",
+        "a": "En général, oui. Rester en zone de transit ne nécessite pas de visa, mais aller en ville, si, et les règles dépendent de votre passeport. La plupart des voyageurs demandent un e-visa éthiopien en ligne avant le départ. Indiquez-nous votre nationalité et nous vous dirons ce qui s’applique."
+      },
+      {
+        "q": "Ethiopian Airlines offre-t-elle un hôtel gratuit ?",
+        "a": "Souvent, oui. Ethiopian Airlines offre aux passagers éligibles une nuit d’hôtel gratuite à Addis-Abeba lorsque les deux vols sont sur Ethiopian, sur un même billet, avec une correspondance de 8 à 24 heures. Vérifiez votre éligibilité auprès de la compagnie ; nous construirons volontiers une excursion autour."
+      },
+      {
+        "q": "Ma correspondance est-elle assez longue ?",
+        "a": "Notre excursion la plus courte demande au moins six heures entre l’atterrissage et votre départ suivant. Envoyez-nous vos numéros de vol et nous vous dirons honnêtement ce qui est possible."
+      },
+      {
+        "q": "Que dois-je emporter ?",
+        "a": "Votre passeport et votre visa, une veste légère (Addis-Abeba est à environ 2 355 mètres et les matins et soirées sont frais), des chaussures confortables et quelques dollars américains ou birrs éthiopiens pour les extras."
+      },
+      {
+        "q": "Comment réserver ?",
+        "a": "Envoyez-nous les détails de vos vols d’arrivée et de départ via le formulaire de contact ou WhatsApp. Nous confirmons le programme et un prix fixe avant votre voyage."
+      }
+    ]
   }
 }

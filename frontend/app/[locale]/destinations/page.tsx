@@ -33,7 +33,7 @@ export default async function DestinationsPage({ params }: { params: Promise<{ l
             <Reveal key={r.slug} as="section" className={cn('grid items-center gap-10 lg:grid-cols-2 lg:gap-16', i % 2 && 'lg:[&>*:first-child]:order-2')}>
               <Link href={`/destinations/${r.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-[2.25rem]">
                 <Image src={img(r.image)} alt={tr(`${r.slug}.name`)} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />
-                <span className="absolute left-6 top-6 font-serif text-6xl font-light text-sand/90">0{i + 1}</span>
+                <span className="absolute left-6 top-6 font-serif text-6xl font-light text-cream/90">0{i + 1}</span>
               </Link>
               <div>
                 <p className="kicker text-muted">{tr(`${r.slug}.tagline`)}</p>

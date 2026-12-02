@@ -41,16 +41,16 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <PageHero image={p.cover} kicker={t('kicker')} title={p.title} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('blog'), href: '/blog' }, { label: p.title }]}>
-        <p className="text-sm text-sand/75">
+        <p className="text-sm text-cream/75">
           {t('by', { author: p.author })} · {format.dateTime(new Date(p.date), { dateStyle: 'long' })} · {t('minutes', { n: p.readingMinutes })}
         </p>
       </PageHero>
       <article className="container-x py-16 sm:py-24">
-        <div className="prose-sador mx-auto max-w-[44rem] text-[1.1rem]">
+        <div className="prose-sador text-[1.1rem] sm:text-[1.15rem]">
           {p.blocks.map((b, i) =>
             b.type === 'img' ? (
-              <figure key={i} className="relative -mx-2 my-10 aspect-[3/2] overflow-hidden rounded-[1.75rem] sm:-mx-16">
-                <Image src={img(b.src)} alt="" fill sizes="(max-width:768px) 100vw, 900px" className="object-cover" />
+              <figure key={i} className="relative my-10 aspect-[3/2] overflow-hidden rounded-[1.75rem] sm:aspect-[21/9]">
+                <Image src={img(b.src)} alt="" fill sizes="(max-width:1320px) 100vw, 1320px" className="object-cover" />
               </figure>
             ) : b.type === 'h' ? (
               <h2 key={i}>{b.text}</h2>
@@ -59,7 +59,7 @@ export default async function PostPage({ params }: Props) {
             ),
           )}
           <div className="mt-14 flex items-center gap-4 border-t border-line pt-8">
-            <span className="grid size-14 place-items-center rounded-full bg-sun font-serif text-xl font-semibold">{p.author[0]}</span>
+            <span className="grid size-14 place-items-center rounded-full bg-sun font-serif text-xl font-semibold text-night">{p.author[0]}</span>
             <div>
               <p className="font-semibold">{p.author}</p>
               <p className="text-sm text-muted">{t('authorRole')}</p>
