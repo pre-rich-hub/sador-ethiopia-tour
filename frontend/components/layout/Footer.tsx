@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import { useTranslations } from 'next-intl'
+import { img } from '@/lib/images'
+import { useLocale, useTranslations } from 'next-intl'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { site } from '@/content/site'
@@ -14,6 +15,8 @@ import { FooterCol } from './FooterCol'
 
 export function Footer() {
   const t = useTranslations('Footer')
+  const locale = useLocale()
+  const country = new Intl.DisplayNames([locale], { type: 'region' }).of('ET')
   const tn = useTranslations('Nav')
   const tr = useTranslations('Regions')
   const tc = useTranslations('Categories')
@@ -21,7 +24,7 @@ export function Footer() {
 
   return (
     // Deep green with the illustrated Ethiopian skyline from the original Sador site along the bottom.
-    <footer className="relative overflow-hidden bg-[#032d23] bg-[url(/images/footer-skyline.jpg)] bg-[length:auto_230px] bg-bottom sm:bg-[length:100%_auto] bg-no-repeat text-cream">
+    <footer style={{ backgroundImage: `url(${img('footer-skyline')})` }} className="relative overflow-hidden bg-[#032d23] bg-[length:auto_230px] bg-bottom sm:bg-[length:100%_auto] bg-no-repeat text-cream">
       <SunArc className="absolute -right-24 top-40 w-[520px] opacity-[0.07]" />
       <div className="relative border-b border-cream/10">
         <div className="container-x grid items-center gap-8 py-12 lg:grid-cols-[auto_1fr_auto] lg:gap-16">
@@ -46,7 +49,7 @@ export function Footer() {
               <span>
                 {site.address.line1}
                 <br />
-                {site.address.city}, {site.address.country}
+                {site.address.city}, {country}
               </span>
             </li>
             {site.phones.map((p) => (
@@ -102,13 +105,13 @@ export function Footer() {
       <div className="container-x relative">
         <FooterTrust />
         <div className="relative flex flex-col gap-2 border-t border-cream/15 py-4 text-sm font-medium text-cream [text-shadow:0_1px_4px_rgb(0_0_0/0.9)] md:flex-row md:items-center md:justify-between">
-          <p>{site.address.city}, {site.address.country}</p>
+          <p>{site.address.city}, {country}</p>
           <p>
             © {year} {site.name}. {t('rights')}
           </p>
         </div>
         <p className="relative border-t border-cream/15 py-4 text-center text-sm font-semibold text-cream [text-shadow:0_1px_4px_rgb(0_0_0/0.9)]">
-          Built by{' '}
+          {t('builtBy')}{' '}
           <a href="https://melba.et" target="_blank" rel="noopener" className="font-bold text-sun underline-offset-4 transition-colors hover:text-cream hover:underline">
             Melba Technology
           </a>

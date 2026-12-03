@@ -1,6 +1,7 @@
 import { site } from '@/content/site'
 import type { Tour } from '@/lib/content'
 import { absolute } from '@/lib/seo'
+import { img } from '@/lib/images'
 
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
@@ -12,7 +13,7 @@ export const organizationLd = () => ({
   name: site.name,
   url: site.url,
   logo: absolute('/brand/sador-logo.png'),
-  image: absolute('/images/lalibela-bete-giorgis-pilgrims.jpg'),
+  image: img('lalibela-bete-giorgis-pilgrims'),
   email: site.email,
   telephone: site.phones[0].display,
   founder: { '@type': 'Person', name: site.founder },
@@ -31,7 +32,7 @@ export const tourLd = (tour: Tour, url: string) => ({
   name: tour.title,
   description: tour.teaser,
   url,
-  image: absolute(`/images/${tour.image}.jpg`),
+  image: img(tour.image),
   provider: { '@type': 'TravelAgency', name: site.name, url: site.url },
   itinerary: {
     '@type': 'ItemList',

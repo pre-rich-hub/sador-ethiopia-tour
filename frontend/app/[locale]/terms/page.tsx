@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { terms } from '@/content/pages'
+import { getTerms } from '@/lib/content'
 import { site } from '@/content/site'
 import { alternates } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
@@ -15,6 +15,7 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale)
   const t = await getTranslations('Terms')
   const tn = await getTranslations('Nav')
+  const terms = getTerms(locale)
   return (
     <>
       <PageHero image="gondar-castle" kicker={site.name} title={t('title')} crumbs={[{ label: tn('home'), href: '/' }, { label: t('title') }]} />

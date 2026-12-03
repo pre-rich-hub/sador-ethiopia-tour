@@ -5,6 +5,7 @@ import activitiesJson from '@/content/activities.json'
 import unescoJson from '@/content/unesco.json'
 import blogJson from '@/content/blog.json'
 import { regions, type Region } from '@/content/regions'
+import { about, aboutEthiopia, familyTrip, terms } from '@/content/pages'
 import type { Activity, BlogPost, Place, Tour, TourSummary, UnescoSite } from './types'
 import { firstSentence, translator } from './translate'
 
@@ -45,6 +46,7 @@ function localized(locale: string) {
     itinerary: x.itinerary.map((s) => ({ ...s, title: t(s.title), paragraphs: list(s.paragraphs), overnight: opt(s.overnight) })),
     price: x.price && {
       ...x.price,
+      basis: t(x.price.basis),
       tiers: x.price.tiers?.map((p) => ({ ...p, label: t(p.label) })),
       extras: x.price.extras?.map((p) => ({ ...p, label: t(p.label) })),
     },
@@ -100,5 +102,43 @@ export const getRegions = (locale: string) => regions.map((r) => getRegion(r.slu
 
 // ---- other content (English only) ---------------------------------------
 
-export const getActivity = (slug: string) => activities.find((a) => a.slug === slug)
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug)
+export const getActivities = (locale: string): Activity[] => {
+  const t = translator(locale)
+  return activities.map((a) => ({ ...a, title: t(a.title), summary: t(a.summary), body: a.body.map(t) }))
+}
+export const getActivity = (slug: string, locale: string) => getActivities(locale).find((a) => a.slug === slug)
+
+export const getUnescoSites = (locale: string): UnescoSite[] => {
+  const t = translator(locale)
+  return unescoSites.map((s) => ({ ...s, title: t(s.title), summary: t(s.summary), body: s.body.map(t) }))
+}
+
+export const getPosts = (locale: string): BlogPost[] => {
+  const t = translator(locale)
+  return posts.map((p) => ({
+    ...p,
+    title: t(p.title),
+    excerpt: t(p.excerpt),
+    blocks: p.blocks.map((b) => b.type === 'img' ? b : { ...b, text: t(b.text) }),
+  }))
+}
+export const getPost = (slug: string, locale: string) => getPosts(locale).find((p) => p.slug === slug)
+
+/** Translate display copy while preserving structural identifiers and media paths. */
+function localizePageCopy<T>(source: T, locale: string): T {
+  const t = translator(locale)
+  const visit = (value: unknown, key?: string): unknown => {
+    if (typeof value === 'string') return ['id', 'image', 'value', 'href'].includes(key ?? '') ? value : t(value)
+    if (Array.isArray(value)) return value.map((item) => visit(item))
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, visit(v, k)]))
+    }
+    return value
+  }
+  return visit(source) as T
+}
+
+export const getAbout = (locale: string) => localizePageCopy(about, locale)
+export const getAboutEthiopia = (locale: string) => localizePageCopy(aboutEthiopia, locale)
+export const getFamilyTrip = (locale: string) => localizePageCopy(familyTrip, locale)
+export const getTerms = (locale: string) => localizePageCopy(terms, locale)

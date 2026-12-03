@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { aboutEthiopia as c } from '@/content/pages'
+import { getAboutEthiopia } from '@/lib/content'
 import { img } from '@/lib/images'
 import { alternates } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
@@ -12,7 +12,7 @@ import { cn } from '@/lib/cn'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'AboutEthiopia' })
-  return { title: t('metaTitle'), description: c.intro[0], alternates: alternates(locale, '/about-ethiopia') }
+  return { title: t('metaTitle'), description: getAboutEthiopia(locale).intro[0], alternates: alternates(locale, '/about-ethiopia') }
 }
 
 export default async function AboutEthiopiaPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -20,6 +20,7 @@ export default async function AboutEthiopiaPage({ params }: { params: Promise<{ 
   setRequestLocale(locale)
   const t = await getTranslations('AboutEthiopia')
   const tn = await getTranslations('Nav')
+  const c = getAboutEthiopia(locale)
   return (
     <>
       <PageHero image="blue-nile-falls-wide" kicker={t('kicker')} title={t('title')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.aboutEthiopia') }]} />

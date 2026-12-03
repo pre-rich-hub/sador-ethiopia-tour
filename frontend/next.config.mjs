@@ -12,6 +12,13 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920],
     minimumCacheTTL: 2678400,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+        pathname: '/lalxgkbs/image/upload/**',
+      },
+    ],
   },
   async rewrites() {
     const upstream = (process.env.API_UPSTREAM ?? 'http://localhost:5000').replace(/\/$/, '')

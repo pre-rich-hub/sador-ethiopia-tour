@@ -151,7 +151,8 @@
     "platformsTitle": "Plataformas de viaje de confianza",
     "platformsBody": "Encuéntranos y deja tu opinión donde planifican los viajeros expertos.",
     "payTitle": "Aceptamos",
-    "payBody": "Pagos seguros con tarjeta o PayPal."
+    "payBody": "Pagos seguros con tarjeta o PayPal.",
+    "builtBy": "Sitio creado por"
   },
   "Home": {
     "partners": "Socios de confianza",
@@ -287,7 +288,8 @@
       "viewAllGoogle": "Ver todas las reseñas de Google",
       "googleEmpty": "Los viajeros nos valoran con 5,0 en Google. Lee sus opiniones en nuestro perfil de Google.",
       "source": "Elegir sitio de reseñas",
-      "googleReview": "Reseña de Google"
+      "googleReview": "Reseña de Google",
+      "originalReview": "Reseña original"
     },
     "journal": {
       "kicker": "Del diario",
@@ -460,7 +462,8 @@
     "whyTitle": "Un viaje de amor, sanación y descubrimiento",
     "includedTitle": "Qué incluye un viaje de reencuentro",
     "storiesKicker": "Familias con las que hemos viajado",
-    "storiesTitle": "Historias de volver a casa"
+    "storiesTitle": "Historias de volver a casa",
+    "originalReview": "Reseña original"
   },
   "Contact": {
     "metaTitle": "Contacto",

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { activities, getActivity, getTours } from '@/lib/content'
+import { activities, getActivities, getActivity, getTours } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { alternates } from '@/lib/seo'
 import { img } from '@/lib/images'
@@ -21,7 +21,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
-  const a = getActivity(slug)
+  const a = getActivity(slug, locale)
   if (!a) return {}
   return { title: a.title, description: a.summary, alternates: alternates(locale, `/activities/${slug}`), openGraph: { images: [img(a.image)] } }
 }
@@ -42,14 +42,14 @@ const TOUR_MATCH: Record<string, string[]> = {
 export default async function ActivityPage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const a = getActivity(slug)
+  const a = getActivity(slug, locale)
   if (!a) notFound()
   const t = await getTranslations('Activities')
   const tn = await getTranslations('Nav')
   const tours = getTours(locale)
   const matched = (TOUR_MATCH[a.slug] ?? []).map((s) => tours.find((x) => x.slug === s)).filter((x) => x !== undefined)
   const related = matched.length ? matched : tours.filter((x) => x.featured).slice(0, 3)
-  const siblings = activities.filter((x) => x.category === a.category && x.slug !== a.slug)
+  const siblings = getActivities(locale).filter((x) => x.category === a.category && x.slug !== a.slug)
 
   return (
     <>
