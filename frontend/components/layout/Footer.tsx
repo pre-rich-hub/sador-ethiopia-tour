@@ -47,8 +47,6 @@ export function Footer() {
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-cream/70" />
               <span>
-                {site.address.line1}
-                <br />
                 {site.address.city}, {country}
               </span>
             </li>

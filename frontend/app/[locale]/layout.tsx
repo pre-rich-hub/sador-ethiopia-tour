@@ -6,7 +6,7 @@ import { routing } from '@/i18n/routing'
 import { DocumentShell } from '@/components/layout/DocumentShell'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
+import { FloatingActions } from '@/components/layout/FloatingActions'
 import { site } from '@/content/site'
 import { img } from '@/lib/images'
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-const CLIENT_NAMESPACES = ['Common', 'Nav', 'Regions', 'Categories', 'Footer', 'Tours', 'Enquiry', 'Gallery'] as const
+const CLIENT_NAMESPACES = ['Common', 'Nav', 'Regions', 'Categories', 'Footer', 'Tours', 'Enquiry', 'Gallery', 'Assistant'] as const
 
 export default async function LocaleLayout({
   children,
@@ -57,7 +57,7 @@ export default async function LocaleLayout({
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <WhatsAppButton />
+        <FloatingActions />
       </NextIntlClientProvider>
     </DocumentShell>
   )
