@@ -9,6 +9,28 @@
     "exploreMore": "Mehr entdecken",
     "readMore": "Weiterlesen"
   },
+  "Assistant": {
+    "button": "KI fragen",
+    "open": "KI-Reiseassistent öffnen",
+    "close": "Schließen",
+    "reset": "Neues Gespräch",
+    "title": "Sador Reiseassistent",
+    "subtitle": "KI-Antworten · unser Team bestätigt die Details",
+    "greeting": "Selam! Ich bin der KI-Assistent von Sador. Fragen Sie mich nach Reisen, Orten, der besten Reisezeit oder der Planung Ihrer Äthiopienreise.",
+    "suggestions": [
+      "Welche Reise passt zu 10 Tagen?",
+      "Wann ist die beste Reisezeit?",
+      "Ich habe einen Zwischenstopp in Addis Abeba"
+    ],
+    "placeholder": "Fragen zu Ihrer Reise…",
+    "send": "Senden",
+    "thinking": "Antwort wird geschrieben",
+    "error": "Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp.",
+    "unavailable": "Der Assistent ist gerade offline. Bitte schreiben Sie uns auf WhatsApp oder nutzen Sie das Anfrageformular.",
+    "rateLimited": "Sie haben viele Nachrichten gesendet. Bitte warten Sie ein paar Minuten oder schreiben Sie uns auf WhatsApp.",
+    "refusal": "Dabei kann ich hier nicht helfen. Bei allen anderen Fragen zu Ihrer Reise hilft Ihnen unser Team gern auf WhatsApp.",
+    "disclaimer": "KI kann Fehler machen. Preise, Termine und Buchungen bestätigt unser Team."
+  },
   "Nav": {
     "main": "Hauptmenü",
     "home": "Startseite",

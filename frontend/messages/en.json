@@ -9,6 +9,28 @@
     "exploreMore": "Explore more",
     "readMore": "Read more"
   },
+  "Assistant": {
+    "button": "Ask AI",
+    "open": "Open the AI travel assistant",
+    "close": "Close",
+    "reset": "New conversation",
+    "title": "Sador travel assistant",
+    "subtitle": "AI answers · our team confirms the details",
+    "greeting": "Selam! I'm Sador's AI assistant. Ask me about journeys, places, the best time to visit or planning your trip to Ethiopia.",
+    "suggestions": [
+      "Which tour suits 10 days?",
+      "When is the best time to visit?",
+      "I have a layover in Addis Ababa"
+    ],
+    "placeholder": "Ask about your trip…",
+    "send": "Send",
+    "thinking": "Writing a reply",
+    "error": "Sorry, something went wrong. Please try again, or message us on WhatsApp.",
+    "unavailable": "The assistant is offline right now. Please message us on WhatsApp or use the enquiry form.",
+    "rateLimited": "You've sent a lot of messages. Please wait a few minutes, or message us on WhatsApp.",
+    "refusal": "I can't help with that here. For anything else about your trip, our team is happy to help on WhatsApp.",
+    "disclaimer": "AI can make mistakes. Our team confirms prices, dates and bookings."
+  },
   "Nav": {
     "main": "Main",
     "home": "Home",

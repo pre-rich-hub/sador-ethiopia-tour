@@ -9,6 +9,28 @@
     "exploreMore": "En savoir plus",
     "readMore": "Lire la suite"
   },
+  "Assistant": {
+    "button": "Demander à l’IA",
+    "open": "Ouvrir l’assistant de voyage IA",
+    "close": "Fermer",
+    "reset": "Nouvelle conversation",
+    "title": "Assistant de voyage Sador",
+    "subtitle": "Réponses IA · notre équipe confirme les détails",
+    "greeting": "Selam ! Je suis l’assistant IA de Sador. Posez-moi vos questions sur nos circuits, les lieux à voir, la meilleure saison ou l’organisation de votre voyage en Éthiopie.",
+    "suggestions": [
+      "Quel circuit pour 10 jours ?",
+      "Quelle est la meilleure période ?",
+      "J’ai une escale à Addis-Abeba"
+    ],
+    "placeholder": "Posez une question sur votre voyage…",
+    "send": "Envoyer",
+    "thinking": "Rédaction de la réponse",
+    "error": "Désolé, une erreur s’est produite. Réessayez ou écrivez-nous sur WhatsApp.",
+    "unavailable": "L’assistant est indisponible pour le moment. Écrivez-nous sur WhatsApp ou utilisez le formulaire de demande.",
+    "rateLimited": "Vous avez envoyé beaucoup de messages. Patientez quelques minutes ou écrivez-nous sur WhatsApp.",
+    "refusal": "Je ne peux pas vous aider sur ce point ici. Pour tout autre sujet concernant votre voyage, notre équipe vous répond sur WhatsApp.",
+    "disclaimer": "L’IA peut se tromper. Notre équipe confirme les prix, les dates et les réservations."
+  },
   "Nav": {
     "main": "Principal",
     "home": "Accueil",
