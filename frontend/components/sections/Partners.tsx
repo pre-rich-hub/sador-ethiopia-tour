@@ -11,7 +11,7 @@ export function Partners() {
         <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
           {site.partners.map((p) => (
             <li key={p.name}>
-              <Image src={p.logo} alt={p.name} width={140} height={60} className="h-10 w-auto object-contain opacity-70 mix-blend-multiply grayscale transition hover:opacity-100 hover:grayscale-0" />
+              <Image src={p.logo} alt={p.name} width={140} height={60} className="h-10 w-auto object-contain opacity-70 mix-blend-multiply grayscale transition hover:opacity-100 hover:grayscale-0 dark:mix-blend-screen dark:invert dark:hover:grayscale" />
             </li>
           ))}
         </ul>

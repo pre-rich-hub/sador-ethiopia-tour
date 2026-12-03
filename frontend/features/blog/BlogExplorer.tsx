@@ -28,7 +28,7 @@ export function BlogExplorer({
   labels,
 }: {
   posts: BlogCard[]
-  labels: { all: string; readMore: string; categories: Record<BlogCategory, string>; counts: Record<BlogCategory, string> }
+  labels: { all: string; readMore: string; empty: string; categories: Record<BlogCategory, string>; counts: Record<BlogCategory, string> }
 }) {
   const params = useSearchParams()
   const router = useRouter()
@@ -63,6 +63,8 @@ export function BlogExplorer({
           ))}
         </div>
       </div>
+
+      {shown.length === 0 && <p className="py-16 text-center text-muted">{labels.empty}</p>}
 
       <div className="space-y-20 sm:space-y-28">
         {shown.map((cat) => {
