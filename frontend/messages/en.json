@@ -11,6 +11,7 @@
   },
   "Assistant": {
     "button": "Ask AI",
+    "short": "AI",
     "open": "Open the AI travel assistant",
     "close": "Close",
     "reset": "New conversation",

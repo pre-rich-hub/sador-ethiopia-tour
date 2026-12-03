@@ -11,6 +11,7 @@
   },
   "Assistant": {
     "button": "KI fragen",
+    "short": "KI",
     "open": "KI-Reiseassistent öffnen",
     "close": "Schließen",
     "reset": "Neues Gespräch",
