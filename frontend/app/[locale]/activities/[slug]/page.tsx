@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { activities, getActivities, getActivity, getTours } from '@/lib/content'
 import { routing } from '@/i18n/routing'
-import { alternates } from '@/lib/seo'
+import { absolute, alternates, localePath, openGraph, twitterCard } from '@/lib/seo'
 import { img } from '@/lib/images'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
@@ -11,6 +11,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { TourCard } from '@/features/tours/TourCard'
 import { PlanCta } from '@/components/sections/PlanCta'
+import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
 
 
 export function generateStaticParams() {
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const a = getActivity(slug, locale)
   if (!a) return {}
-  return { title: a.title, description: a.summary, alternates: alternates(locale, `/activities/${slug}`), openGraph: { images: [img(a.image)] } }
+  return { title: a.title, description: a.summary, alternates: alternates(locale, `/activities/${slug}`), openGraph: openGraph(locale, { title: a.title, description: a.summary, image: img(a.image) }), twitter: twitterCard({ title: a.title, description: a.summary, image: img(a.image) }) }
 }
 
 const TOUR_MATCH: Record<string, string[]> = {
@@ -50,9 +51,15 @@ export default async function ActivityPage({ params }: Props) {
   const matched = (TOUR_MATCH[a.slug] ?? []).map((s) => tours.find((x) => x.slug === s)).filter((x) => x !== undefined)
   const related = matched.length ? matched : tours.filter((x) => x.featured).slice(0, 3)
   const siblings = getActivities(locale).filter((x) => x.category === a.category && x.slug !== a.slug)
+  const activityUrl = absolute(localePath(locale, `/activities/${slug}`))
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([
+        { name: tn('home'), url: absolute(localePath(locale, '/')) },
+        { name: tn('exp.activities'), url: absolute(localePath(locale, '/activities')) },
+        { name: a.title, url: activityUrl },
+      ])} />
       <PageHero
         image={a.image}
         kicker={t(`groups.${a.category}`)}

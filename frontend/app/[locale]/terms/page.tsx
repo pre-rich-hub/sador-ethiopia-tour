@@ -7,7 +7,7 @@ import { PageHero } from '@/components/ui/PageHero'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Terms' })
-  return { title: t('title'), alternates: alternates(locale, '/terms') }
+  return { title: t('title'), description: t('metaDescription'), alternates: alternates(locale, '/terms') }
 }
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {

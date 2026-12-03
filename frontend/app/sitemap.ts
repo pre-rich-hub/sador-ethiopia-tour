@@ -16,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
   return paths.map((path) => ({
     url: absolute(localePath(routing.defaultLocale, path)),
-    alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, absolute(localePath(l, path))])) },
+    alternates: { languages: Object.fromEntries([
+      ...routing.locales.map((l) => [l, absolute(localePath(l, path))]),
+      ['x-default', absolute(localePath(routing.defaultLocale, path))],
+    ]) },
   }))
 }

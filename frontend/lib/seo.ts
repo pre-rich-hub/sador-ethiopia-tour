@@ -1,6 +1,8 @@
 import { routing } from '@/i18n/routing'
 import { site } from '@/content/site'
 
+const ogLocales: Record<string, string> = { en: 'en_US', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', es: 'es_ES' }
+
 export function localePath(locale: string, path: string) {
   const clean = path === '/' ? '' : path
   return locale === routing.defaultLocale ? clean || '/' : `/${locale}${clean}`
@@ -17,3 +19,26 @@ export function alternates(locale: string, path: string) {
 }
 
 export const absolute = (path: string) => new URL(path, site.url).toString()
+
+export function openGraph(locale: string, options: { title?: string; description?: string; image?: string; type?: 'website' | 'article'; publishedTime?: string; authors?: string[] } = {}) {
+  const { title, description, image, type = 'website', publishedTime, authors } = options
+  return {
+    siteName: site.name,
+    locale: ogLocales[locale] ?? ogLocales.en,
+    type,
+    ...(title && { title }),
+    ...(description && { description }),
+    ...(image && { images: [image] }),
+    ...(type === 'article' && publishedTime && { publishedTime }),
+    ...(type === 'article' && authors && { authors }),
+  }
+}
+
+export function twitterCard(options: { title?: string; description?: string; image?: string } = {}) {
+  return {
+    card: 'summary_large_image' as const,
+    ...(options.title && { title: options.title }),
+    ...(options.description && { description: options.description }),
+    ...(options.image && { images: [options.image] }),
+  }
+}

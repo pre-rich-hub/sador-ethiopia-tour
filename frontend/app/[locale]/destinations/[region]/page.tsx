@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { regions } from '@/content/regions'
 import { getRegion, placesInRegion, toursInRegion } from '@/lib/content'
 import { routing } from '@/i18n/routing'
-import { alternates } from '@/lib/seo'
+import { absolute, alternates, localePath, openGraph, twitterCard } from '@/lib/seo'
 import { img } from '@/lib/images'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -11,6 +11,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { PlaceCard } from '@/features/destinations/PlaceCard'
 import { TourCard } from '@/features/tours/TourCard'
 import { PlanCta } from '@/components/sections/PlanCta'
+import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
 
 
 export function generateStaticParams() {
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: Props) {
   const r = getRegion(region, locale)
   if (!r) return {}
   const t = await getTranslations({ locale, namespace: 'Regions' })
-  return { title: t(`${r.slug}.name`), description: r.intro[0], alternates: alternates(locale, `/destinations/${r.slug}`), openGraph: { images: [img(r.image)] } }
+  const title = t(`${r.slug}.name`)
+  return { title, description: r.intro[0], alternates: alternates(locale, `/destinations/${r.slug}`), openGraph: openGraph(locale, { title, description: r.intro[0], image: img(r.image) }), twitter: twitterCard({ title, description: r.intro[0], image: img(r.image) }) }
 }
 
 export default async function RegionPage({ params }: Props) {
@@ -38,9 +40,16 @@ export default async function RegionPage({ params }: Props) {
   const places = placesInRegion(r.slug, locale)
   const regionTours = toursInRegion(r.slug, locale)
   const groups = Array.from(new Set(places.map((p) => p.group ?? '')))
+  const regionTitle = tr(`${r.slug}.name`)
+  const regionUrl = absolute(localePath(locale, `/destinations/${region}`))
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([
+        { name: tn('home'), url: absolute(localePath(locale, '/')) },
+        { name: tn('destinations'), url: absolute(localePath(locale, '/destinations')) },
+        { name: regionTitle, url: regionUrl },
+      ])} />
       <PageHero
         image={r.image}
         kicker={tr(`${r.slug}.tagline`)}
