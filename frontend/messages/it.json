@@ -11,6 +11,7 @@
   },
   "Assistant": {
     "button": "Chiedi all’IA",
+    "short": "IA",
     "open": "Apri l’assistente di viaggio IA",
     "close": "Chiudi",
     "reset": "Nuova conversazione",
