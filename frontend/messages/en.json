@@ -151,7 +151,8 @@
     "platformsTitle": "Trusted travel platforms",
     "platformsBody": "Find and review us where seasoned travellers plan.",
     "payTitle": "We accept",
-    "payBody": "Secure payments by card or PayPal."
+    "payBody": "Secure payments by card or PayPal.",
+    "builtBy": "Built by"
   },
   "Home": {
     "partners": "Trusted partners",
@@ -287,7 +288,8 @@
       "viewAllGoogle": "View all Google reviews",
       "googleEmpty": "Travellers rate us 5.0 on Google. Read what they say on our Google profile.",
       "source": "Choose review site",
-      "googleReview": "Google review"
+      "googleReview": "Google review",
+      "originalReview": "Original review"
     },
     "journal": {
       "kicker": "From the journal",
@@ -460,7 +462,8 @@
     "whyTitle": "A journey of love, healing and discovery",
     "includedTitle": "What a family meeting trip includes",
     "storiesKicker": "Families we’ve travelled with",
-    "storiesTitle": "Stories of coming home"
+    "storiesTitle": "Stories of coming home",
+    "originalReview": "Original review"
   },
   "Contact": {
     "metaTitle": "Contact us",

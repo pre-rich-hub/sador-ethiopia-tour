@@ -72,7 +72,7 @@ export default async function ContactPage({
                   <p className="text-lg">
                     {site.address.line1}
                     <br />
-                    {site.address.city}, {site.address.country}
+                    {site.address.city}, {new Intl.DisplayNames([locale], { type: 'region' }).of('ET')}
                   </p>
                 </div>
               </li>

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { activities, activityGroups } from '@/lib/content'
+import { getActivities, activityGroups } from '@/lib/content'
 import { img } from '@/lib/images'
 import { alternates } from '@/lib/seo'
 import { Link } from '@/i18n/navigation'
@@ -22,6 +22,7 @@ export default async function ActivitiesPage({ params }: { params: Promise<{ loc
   const t = await getTranslations('Activities')
   const tn = await getTranslations('Nav')
   const tc = await getTranslations('Common')
+  const activities = getActivities(locale)
   return (
     <>
       <PageHero image="meskel-priests" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('exp.activities') }]} />

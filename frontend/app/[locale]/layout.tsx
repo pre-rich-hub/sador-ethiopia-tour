@@ -8,6 +8,7 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { WhatsAppButton } from '@/components/layout/WhatsAppButton'
 import { site } from '@/content/site'
+import { img } from '@/lib/images'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { default: t('title'), template: `%s · ${site.name}` },
     description: t('description'),
-    openGraph: { siteName: site.name, type: 'website', locale, images: ['/images/lalibela-bete-giorgis-pilgrims.jpg'] },
+    openGraph: { siteName: site.name, type: 'website', locale, images: [img('lalibela-bete-giorgis-pilgrims')] },
     twitter: { card: 'summary_large_image' },
   }
 }

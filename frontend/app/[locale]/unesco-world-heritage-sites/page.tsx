@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { getPlaces, unescoSites } from '@/lib/content'
+import { getPlaces, getUnescoSites } from '@/lib/content'
 import { img } from '@/lib/images'
 import { alternates } from '@/lib/seo'
 import { Link } from '@/i18n/navigation'
@@ -21,7 +21,7 @@ export default async function UnescoPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale)
   const t = await getTranslations('Unesco')
   const tn = await getTranslations('Nav')
-  const sites = [...unescoSites].sort((a, b) => a.inscribed - b.inscribed)
+  const sites = getUnescoSites(locale).sort((a, b) => a.inscribed - b.inscribed)
   return (
     <>
       <PageHero image="axum-obelisk" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('exp.unesco') }]} />

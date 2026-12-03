@@ -151,7 +151,8 @@
     "platformsTitle": "Piattaforme di viaggio affidabili",
     "platformsBody": "Trovateci e recensiteci dove pianificano i viaggiatori esperti.",
     "payTitle": "Accettiamo",
-    "payBody": "Pagamenti sicuri con carta o PayPal."
+    "payBody": "Pagamenti sicuri con carta o PayPal.",
+    "builtBy": "Realizzato da"
   },
   "Home": {
     "partners": "Partner di fiducia",
@@ -287,7 +288,8 @@
       "viewAllGoogle": "Vedi tutte le recensioni Google",
       "googleEmpty": "I viaggiatori ci valutano 5,0 su Google. Leggi le loro recensioni sul nostro profilo Google.",
       "source": "Scegli il sito di recensioni",
-      "googleReview": "Recensione Google"
+      "googleReview": "Recensione Google",
+      "originalReview": "Recensione originale"
     },
     "journal": {
       "kicker": "Dal diario",
@@ -460,7 +462,8 @@
     "whyTitle": "Un viaggio d’amore, guarigione e scoperta",
     "includedTitle": "Cosa include un viaggio di ricongiungimento",
     "storiesKicker": "Famiglie che abbiamo accompagnato",
-    "storiesTitle": "Storie di ritorno a casa"
+    "storiesTitle": "Storie di ritorno a casa",
+    "originalReview": "Recensione originale"
   },
   "Contact": {
     "metaTitle": "Contatti",

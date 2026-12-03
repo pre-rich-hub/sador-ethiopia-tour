@@ -33,7 +33,7 @@ function ReviewCard({ review: r, index, fallback }: { review: Testimonial; index
   const t = useTranslations('Home.reviews')
   const [open, setOpen] = useState(false)
   return (
-    <article lang={r.lang} className="flex h-full flex-col">
+    <article className="flex h-full flex-col">
       <header className="flex items-center gap-3.5">
         <span
           className={cn(
@@ -50,7 +50,8 @@ function ReviewCard({ review: r, index, fallback }: { review: Testimonial; index
           </p>
         </div>
       </header>
-      <blockquote className={cn('mt-5 text-[1.1rem] leading-[1.6] text-ink/90', !open && 'line-clamp-4')}>{r.quote}</blockquote>
+      <blockquote lang={r.lang} className={cn('mt-5 text-[1.1rem] leading-[1.6] text-ink/90', !open && 'line-clamp-4')}>{r.quote}</blockquote>
+      <p className="mt-2 text-xs text-muted">{t('originalReview')}</p>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

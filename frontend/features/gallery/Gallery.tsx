@@ -5,24 +5,26 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Expand } from 'lucide-react'
 import dynamic from 'next/dynamic'
+import { cloudinaryImage } from '@/lib/images'
 
 const Lightbox = dynamic(() => import('./Lightbox').then((m) => m.Lightbox))
 
 /** Photo grid that opens a full-screen lightbox. `photos` are /public paths. */
 export function Gallery({ photos, title, initial = 8 }: { photos: string[]; title: string; initial?: number }) {
   const t = useTranslations('Gallery')
+  const cloudinaryPhotos = photos.map(cloudinaryImage)
   const [shown, setShown] = useState(initial)
   const [open, setOpen] = useState<number | null>(null)
 
   return (
     <>
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {photos.slice(0, shown).map((src, i) => (
+        {cloudinaryPhotos.slice(0, shown).map((src, i) => (
           <li key={src} className={i === 0 ? 'col-span-2 row-span-2' : undefined}>
             <button
               type="button"
               onClick={() => setOpen(i)}
-              aria-label={t('open', { n: i + 1, total: photos.length })}
+              aria-label={t('open', { n: i + 1, total: cloudinaryPhotos.length })}
               className="group relative block aspect-[4/3] h-full w-full overflow-hidden rounded-2xl bg-sand-deep"
             >
               <Image
@@ -39,18 +41,18 @@ export function Gallery({ photos, title, initial = 8 }: { photos: string[]; titl
           </li>
         ))}
       </ul>
-      {shown < photos.length && (
+      {shown < cloudinaryPhotos.length && (
         <div className="mt-8 flex justify-center">
           <button
             type="button"
             onClick={() => setShown(photos.length)}
             className="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-colors hover:bg-night hover:text-cream"
           >
-            {t('more', { count: photos.length - shown })}
+            {t('more', { count: cloudinaryPhotos.length - shown })}
           </button>
         </div>
       )}
-      {open !== null && <Lightbox photos={photos} index={open} onIndex={setOpen} onClose={() => setOpen(null)} title={title} />}
+      {open !== null && <Lightbox photos={cloudinaryPhotos} index={open} onIndex={setOpen} onClose={() => setOpen(null)} title={title} />}
     </>
   )
 }

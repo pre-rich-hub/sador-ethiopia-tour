@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
-import { getPost, posts } from '@/lib/content'
+import { getPost, getPosts, posts } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { img } from '@/lib/images'
 import { alternates } from '@/lib/seo'
@@ -18,7 +18,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
-  const p = getPost(slug)
+  const p = getPost(slug, locale)
   if (!p) return {}
   return {
     title: p.title,
@@ -31,12 +31,12 @@ export async function generateMetadata({ params }: Props) {
 export default async function PostPage({ params }: Props) {
   const { locale, slug } = await params
   setRequestLocale(locale)
-  const p = getPost(slug)
+  const p = getPost(slug, locale)
   if (!p) notFound()
   const t = await getTranslations('Blog')
   const tn = await getTranslations('Nav')
   const format = await getFormatter()
-  const others = posts.filter((x) => x.slug !== p.slug).slice(0, 3)
+  const others = getPosts(locale).filter((x) => x.slug !== p.slug).slice(0, 3)
 
   return (
     <>

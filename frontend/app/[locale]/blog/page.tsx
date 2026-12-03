@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
-import { blogCategories, posts, type BlogCategory } from '@/lib/content'
+import { blogCategories, getPosts, type BlogCategory } from '@/lib/content'
 import { alternates } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { BlogExplorer, type BlogCard } from '@/features/blog/BlogExplorer'
@@ -18,17 +18,19 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
   const tn = await getTranslations('Nav')
   const tc = await getTranslations('Common')
   const format = await getFormatter()
+  const posts = getPosts(locale)
 
-  // Only what the cards show goes to the client, not the full article bodies.
-  const cards: BlogCard[] = posts.map((p) => ({
-    slug: p.slug,
-    title: p.title,
-    cover: p.cover,
-    excerpt: p.excerpt,
-    category: p.category,
-    meta: `${format.dateTime(new Date(p.date), { dateStyle: 'long' })} · ${t('minutes', { n: p.readingMinutes })}`,
+  // Only the fields used by the client-side explorer go to the browser.
+  const cards: BlogCard[] = posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    cover: post.cover,
+    excerpt: post.excerpt,
+    category: post.category,
+    meta: `${format.dateTime(new Date(post.date), { dateStyle: 'long' })} · ${t('minutes', { n: post.readingMinutes })}`,
   }))
-  const byCategory = <T,>(f: (c: BlogCategory) => T) => Object.fromEntries(blogCategories.map((c) => [c, f(c)])) as Record<BlogCategory, T>
+  const byCategory = <T,>(f: (category: BlogCategory) => T) =>
+    Object.fromEntries(blogCategories.map((category) => [category, f(category)])) as Record<BlogCategory, T>
 
   return (
     <>
@@ -40,8 +42,8 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
             labels={{
               all: t('all'),
               readMore: tc('readMore'),
-              categories: byCategory((c) => t(`categories.${c}`)),
-              counts: byCategory((c) => t('count', { n: posts.filter((p) => p.category === c).length })),
+              categories: byCategory((category) => t(`categories.${category}`)),
+              counts: byCategory((category) => t('count', { n: posts.filter((post) => post.category === category).length })),
             }}
           />
         </Suspense>

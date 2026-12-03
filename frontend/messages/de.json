@@ -151,7 +151,8 @@
     "platformsTitle": "Vertrauenswürdige Reiseplattformen",
     "platformsBody": "Finden und bewerten Sie uns dort, wo erfahrene Reisende planen.",
     "payTitle": "Wir akzeptieren",
-    "payBody": "Sichere Zahlung per Karte oder PayPal."
+    "payBody": "Sichere Zahlung per Karte oder PayPal.",
+    "builtBy": "Erstellt von"
   },
   "Home": {
     "partners": "Vertrauenswürdige Partner",
@@ -287,7 +288,8 @@
       "viewAllGoogle": "Alle Google-Bewertungen ansehen",
       "googleEmpty": "Reisende bewerten uns auf Google mit 5,0. Lesen Sie ihre Bewertungen in unserem Google-Profil.",
       "source": "Bewertungsportal wählen",
-      "googleReview": "Google-Bewertung"
+      "googleReview": "Google-Bewertung",
+      "originalReview": "Originalbewertung"
     },
     "journal": {
       "kicker": "Aus dem Journal",
@@ -460,7 +462,8 @@
     "whyTitle": "Eine Reise der Liebe, Heilung und Entdeckung",
     "includedTitle": "Was eine Familienzusammenführungsreise umfasst",
     "storiesKicker": "Familien, die wir begleitet haben",
-    "storiesTitle": "Geschichten vom Nachhausekommen"
+    "storiesTitle": "Geschichten vom Nachhausekommen",
+    "originalReview": "Originalbewertung"
   },
   "Contact": {
     "metaTitle": "Kontakt",

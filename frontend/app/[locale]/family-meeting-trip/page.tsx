@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Check } from 'lucide-react'
-import { familyTrip as c } from '@/content/pages'
+import { getFamilyTrip } from '@/lib/content'
 import { img } from '@/lib/images'
 import { alternates } from '@/lib/seo'
 import { testimonials } from '@/content/testimonials'
@@ -14,7 +14,7 @@ import { PlanCta } from '@/components/sections/PlanCta'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Family' })
-  return { title: t('metaTitle'), description: c.intro[0], alternates: alternates(locale, '/family-meeting-trip') }
+  return { title: t('metaTitle'), description: getFamilyTrip(locale).intro[0], alternates: alternates(locale, '/family-meeting-trip') }
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,6 +22,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale)
   const t = await getTranslations('Family')
   const tn = await getTranslations('Nav')
+  const c = getFamilyTrip(locale)
   const quotes = testimonials.filter((x) => ['Jessica P.', 'Vatter', 'Kelley'].includes(x.name))
   return (
     <>
@@ -84,9 +85,9 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
         <div className="grid gap-6 lg:grid-cols-3">
           {quotes.map((q) => (
             <Reveal key={q.name} as="figure" className="rounded-[2rem] bg-paper p-8 ring-1 ring-line">
-              <blockquote className="font-serif text-lg leading-relaxed">“{q.quote}”</blockquote>
+              <blockquote lang={q.lang} className="font-serif text-lg leading-relaxed">“{q.quote}”</blockquote>
               <figcaption className="mt-6 text-sm text-muted">
-                <span className="font-semibold text-ink">{q.name}</span> · {q.country}
+                <span className="font-semibold text-ink">{q.name}</span> · {q.country} · {t('originalReview')}
               </figcaption>
             </Reveal>
           ))}

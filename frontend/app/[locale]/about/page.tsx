@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { about as c } from '@/content/pages'
+import { getAbout } from '@/lib/content'
 import { img } from '@/lib/images'
 import { site } from '@/content/site'
 import { alternates } from '@/lib/seo'
@@ -15,7 +15,7 @@ import { PlanCta } from '@/components/sections/PlanCta'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'About' })
-  return { title: t('metaTitle'), description: c.intro[0], alternates: alternates(locale, '/about') }
+  return { title: t('metaTitle'), description: getAbout(locale).intro[0], alternates: alternates(locale, '/about') }
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,6 +23,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale)
   const t = await getTranslations('About')
   const tn = await getTranslations('Nav')
+  const c = getAbout(locale)
   return (
     <>
       <PageHero image="travellers-family" kicker={t('kicker')} title={t('title')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.aboutUs') }]} />

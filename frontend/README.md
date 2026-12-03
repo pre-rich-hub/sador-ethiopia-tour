@@ -31,8 +31,9 @@ content/               All site content — JSON for tours/places/activities/UNE
                        TS for regions, company info, long-form pages and reviews
 lib/                   Content loaders & types, SEO helpers, utilities
 i18n/, messages/       Locales (en, fr, de, it, es) and UI strings
-public/images/         Curated photos (*.jpg), plus tours/<slug>/ and places/<region>/<slug>/
-                       galleries taken from each detail page of the original site
+public/images/         Two local fallback photos; other site photos use Cloudinary
+lib/cloudinary-image-map.json
+                       Maps local content paths to Cloudinary public IDs
 ```
 
 ## Editing content
@@ -40,9 +41,13 @@ public/images/         Curated photos (*.jpg), plus tours/<slug>/ and places/<re
 - **Tours** — `content/tours.json` (itinerary, inclusions, prices, photos).
 - **Destinations** — `content/places.json`; region intros in `content/regions.ts`.
 - **Company details** (phones, email, socials) — `content/site.ts`.
-- **UI text and translations** — `messages/<locale>.json`.
+- **UI text and translations** — `messages/<locale>.json`; long-form content translations live in `content/i18n/<locale>.json`.
 
-Long-form content (itineraries, place descriptions, blog posts) is in English; the interface is translated.
+English is the source for long-form content. French, German, Italian, and Spanish
+drafts cover tours, destinations, activities, UNESCO entries, blog posts, and
+long-form pages. Run `npm run check:translations` to catch missing content or UI
+keys. New translations, especially legal and family-reunion copy, need human
+review before publication. Traveller reviews remain in their original language.
 
 ## Forms
 
