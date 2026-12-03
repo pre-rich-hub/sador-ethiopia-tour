@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Sador Ethiopia Tours — Voyages privés et en petit groupe en Éthiopie",
-    "description": "Circuits sur mesure en Éthiopie avec un réceptif local d’Addis-Abeba : Lalibela, Gondar, Axoum, le Simien, la vallée de l’Omo, la dépression du Danakil et les grandes fêtes éthiopiennes."
+    "title": "Agence locale en Éthiopie | Voyages sur mesure | Sador Ethiopia Tours",
+    "description": "Organisez un voyage sur mesure en Éthiopie avec notre équipe locale à Addis-Abeba. Découvrez Lalibela, Gondar, Axoum, le Simien, l’Omo et le Danakil."
   },
   "Common": {
     "skip": "Aller au contenu",
@@ -180,7 +180,7 @@
   "Home": {
     "partners": "Partenaires de confiance",
     "hero": {
-      "title": "Make Memories",
+      "title": "Voyages en Éthiopie, selon vos envies",
       "body": "Voyages privés et en petit groupe à travers l’Éthiopie — des églises rupestres de Lalibela à l’escarpement du Simien, des peuples de la vallée de l’Omo aux lacs de lave du Danakil.",
       "ctaTours": "Découvrir nos voyages",
       "ctaPlan": "Créer un voyage sur mesure",
@@ -349,8 +349,8 @@
     "whatsapp": "Nous écrire sur WhatsApp"
   },
   "Tours": {
-    "metaTitle": "Circuits en Éthiopie",
-    "metaDescription": "Trente et un itinéraires en Éthiopie : visites d’Addis-Abeba, excursions, Nord historique, vallée de l’Omo, Harar, Danakil et départs pour les fêtes.",
+    "metaTitle": "Circuits et voyages en Éthiopie",
+    "metaDescription": "Découvrez nos circuits privés en Éthiopie, des excursions aux grands voyages, avec Lalibela, le Simien, la vallée de l’Omo et le Danakil.",
     "kicker": "Voyages",
     "title": "Circuits en Éthiopie",
     "lede": "Visites de ville, courts séjours et grands voyages — chacun est un point de départ que nous adaptons à vos dates, votre rythme et vos envies.",
@@ -396,7 +396,8 @@
     "relatedTitle": "Vous aimerez aussi"
   },
   "Destinations": {
-    "metaTitle": "Destinations en Éthiopie",
+    "metaTitle": "Que voir et visiter en Éthiopie",
+    "metaDescription": "Explorez les sites historiques, parcs nationaux et régions culturelles d’Éthiopie. Choisissez vos étapes et construisez votre circuit.",
     "kicker": "Destinations",
     "title": "Où aller en Éthiopie",
     "lede": "Sept régions, chacune un monde en soi. Explorez les lieux que nous connaissons et aimons — puis laissez-nous les relier en un voyage.",

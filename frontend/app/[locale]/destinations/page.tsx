@@ -13,7 +13,7 @@ import { cn } from '@/lib/cn'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Destinations' })
-  return { title: t('metaTitle'), description: t('lede'), alternates: alternates(locale, '/destinations') }
+  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternates(locale, '/destinations') }
 }
 
 export default async function DestinationsPage({ params }: { params: Promise<{ locale: string }> }) {

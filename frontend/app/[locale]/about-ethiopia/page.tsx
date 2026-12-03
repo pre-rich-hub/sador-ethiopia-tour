@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getAboutEthiopia } from '@/lib/content'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { alternates, searchDescription } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { PlanCta } from '@/components/sections/PlanCta'
@@ -12,7 +12,7 @@ import { cn } from '@/lib/cn'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'AboutEthiopia' })
-  return { title: t('metaTitle'), description: getAboutEthiopia(locale).intro[0], alternates: alternates(locale, '/about-ethiopia') }
+  return { title: t('metaTitle'), description: searchDescription(getAboutEthiopia(locale).intro[0]), alternates: alternates(locale, '/about-ethiopia') }
 }
 
 export default async function AboutEthiopiaPage({ params }: { params: Promise<{ locale: string }> }) {

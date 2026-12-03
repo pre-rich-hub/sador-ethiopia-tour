@@ -29,7 +29,7 @@ export function blogPostingLd(post: { title: string; excerpt: string; author: st
     image: img(post.cover),
     datePublished: post.date,
     author: { '@type': 'Person', name: post.author },
-    publisher: { '@type': 'Organization', name: site.name, url: site.url, logo: absolute('/brand/sador-logo.png') },
+    publisher: { '@id': `${site.url}#organization` },
     mainEntityOfPage: url,
   }
 }
@@ -37,12 +37,21 @@ export function blogPostingLd(post: { title: string; excerpt: string; author: st
 export const organizationLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'TravelAgency',
+  '@id': `${site.url}#organization`,
   name: site.name,
   url: site.url,
+  description: 'Locally operated private and tailor-made journeys across Ethiopia.',
   logo: absolute('/brand/sador-logo.png'),
   image: img('lalibela-bete-giorgis-pilgrims'),
   email: site.email,
   telephone: site.phones[0].display,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: site.phones[0].display,
+    email: site.email,
+    contactType: 'customer service',
+  },
+  areaServed: { '@type': 'Country', name: 'Ethiopia' },
   founder: { '@type': 'Person', name: site.founder },
   address: {
     '@type': 'PostalAddress',
@@ -60,7 +69,7 @@ export const tourLd = (tour: Tour, url: string) => ({
   description: tour.teaser,
   url,
   image: img(tour.image),
-  provider: { '@type': 'TravelAgency', name: site.name, url: site.url },
+  provider: { '@id': `${site.url}#organization` },
   itinerary: {
     '@type': 'ItemList',
     itemListElement: tour.itinerary.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title })),

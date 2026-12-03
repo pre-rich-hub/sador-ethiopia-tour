@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { activities, getActivities, getActivity, getTours } from '@/lib/content'
 import { routing } from '@/i18n/routing'
-import { absolute, alternates, localePath, openGraph, twitterCard } from '@/lib/seo'
+import { absolute, alternates, localePath, openGraph, searchDescription, twitterCard } from '@/lib/seo'
 import { img } from '@/lib/images'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const a = getActivity(slug, locale)
   if (!a) return {}
-  return { title: a.title, description: a.summary, alternates: alternates(locale, `/activities/${slug}`), openGraph: openGraph(locale, { title: a.title, description: a.summary, image: img(a.image) }), twitter: twitterCard({ title: a.title, description: a.summary, image: img(a.image) }) }
+  const description = searchDescription(a.summary)
+  return { title: a.title, description, alternates: alternates(locale, `/activities/${slug}`), openGraph: openGraph(locale, { title: a.title, description, image: img(a.image) }), twitter: twitterCard({ title: a.title, description, image: img(a.image) }) }
 }
 
 const TOUR_MATCH: Record<string, string[]> = {

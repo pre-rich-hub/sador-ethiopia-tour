@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Sador Ethiopia Tours — Private Reisen und Kleingruppenreisen in Äthiopien",
-    "description": "Maßgeschneiderte Äthiopienreisen mit einem lokalen Veranstalter aus Addis Abeba: Lalibela, Gondar, Axum, das Simien-Gebirge, das Omo-Tal, die Danakil-Senke und Äthiopiens große Feste."
+    "title": "Äthiopien Reiseveranstalter | Individuelle Reisen | Sador Ethiopia Tours",
+    "description": "Planen Sie Ihre Äthiopienreise mit unserem lokalen Team in Addis Abeba. Entdecken Sie Lalibela, Gondar, Axum, das Simien-Gebirge, das Omo-Tal und Danakil."
   },
   "Common": {
     "skip": "Zum Inhalt springen",
@@ -180,7 +180,7 @@
   "Home": {
     "partners": "Vertrauenswürdige Partner",
     "hero": {
-      "title": "Make Memories",
+      "title": "Äthiopien-Rundreisen nach Ihren Wünschen",
       "body": "Private Reisen und Kleingruppenreisen durch Äthiopien – von den Felsenkirchen Lalibelas über die Simien-Steilhänge bis zu den Völkern des Omo-Tals und den Lavaseen der Danakil.",
       "ctaTours": "Unsere Reisen entdecken",
       "ctaPlan": "Individuelle Reise planen",
@@ -349,8 +349,8 @@
     "whatsapp": "Auf WhatsApp schreiben"
   },
   "Tours": {
-    "metaTitle": "Äthiopien-Reisen",
-    "metaDescription": "Einunddreißig Äthiopien-Routen: Stadttouren in Addis Abeba, Tagesausflüge, der historische Norden, das Omo-Tal, Harar, die Danakil und Festreisen.",
+    "metaTitle": "Äthiopien Rundreisen & Touren",
+    "metaDescription": "Entdecken Sie private Äthiopien-Rundreisen und Tagesausflüge nach Lalibela, Gondar, ins Simien-Gebirge, Omo-Tal und zur Danakil-Senke.",
     "kicker": "Reisen",
     "title": "Äthiopien-Reisen",
     "lede": "Stadttouren, Kurzreisen und große Rundreisen – jede ist ein Ausgangspunkt, den wir an Ihre Daten, Ihr Tempo und Ihre Interessen anpassen.",
@@ -396,7 +396,8 @@
     "relatedTitle": "Das könnte Ihnen auch gefallen"
   },
   "Destinations": {
-    "metaTitle": "Reiseziele in Äthiopien",
+    "metaTitle": "Sehenswürdigkeiten in Äthiopien",
+    "metaDescription": "Entdecken Sie Äthiopiens historische Orte, Nationalparks und kulturelle Regionen. Finden Sie Reiseziele für Ihre individuelle Rundreise.",
     "kicker": "Reiseziele",
     "title": "Wohin in Äthiopien",
     "lede": "Sieben Regionen, jede eine eigene Welt. Entdecken Sie die Orte, die wir kennen und lieben – und lassen Sie uns daraus eine Reise machen.",

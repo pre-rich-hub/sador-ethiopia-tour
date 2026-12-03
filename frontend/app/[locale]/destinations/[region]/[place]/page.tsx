@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getPlace, getPlaces, getRegion, getRegions, getTours, placesInRegion } from '@/lib/content'
 import { routing } from '@/i18n/routing'
-import { absolute, alternates, localePath, openGraph, twitterCard } from '@/lib/seo'
+import { absolute, alternates, localePath, openGraph, searchDescription, twitterCard } from '@/lib/seo'
 import { img } from '@/lib/images'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: Props) {
   const { locale, region, place } = await params
   const p = getPlace(region, place, locale)
   if (!p) return {}
-  return { title: p.title, description: p.summary, alternates: alternates(locale, `/destinations/${region}/${place}`), openGraph: openGraph(locale, { title: p.title, description: p.summary, image: img(p.image) }), twitter: twitterCard({ title: p.title, description: p.summary, image: img(p.image) }) }
+  const description = searchDescription(p.summary)
+  return { title: p.title, description, alternates: alternates(locale, `/destinations/${region}/${place}`), openGraph: openGraph(locale, { title: p.title, description, image: img(p.image) }), twitter: twitterCard({ title: p.title, description, image: img(p.image) }) }
 }
 
 /** Tours whose itinerary mentions this place by name (matched on the English text). */
