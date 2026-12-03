@@ -164,8 +164,15 @@
       "slides": {
         "lalibela": "Bete Giorgis, Lalibela",
         "simien": "Parc national du Simien",
-        "omo": "Femmes hamar, vallée de l’Omo",
-        "danakil": "Erta Ale, dépression du Danakil"
+        "walia": "Bouquetin d’Abyssinie, monts Simien",
+        "dallol": "Dallol, dépression du Danakil",
+        "wolf": "Loup d’Éthiopie, monts Balé",
+        "hamer": "Femmes hamer, vallée de l’Omo",
+        "harenna": "Forêt d’Harenna, monts Balé",
+        "nyala": "Nyala de montagne, monts Balé",
+        "gelada": "Gélada, monts Simien",
+        "chebera": "Éléphants, parc national de Chebera Churchura",
+        "unity": "Unity Park, Addis-Abeba"
       }
     },
     "intro": {
@@ -439,17 +446,34 @@
   "About": {
     "metaTitle": "À propos",
     "kicker": "À propos",
-    "title": "Des voyages inoubliables à travers l’Éthiopie",
+    "title": "Votre porte d’entrée vers l’Éthiopie",
+    "lede": "Découvrez l’Éthiopie. Rencontrez ses habitants. Créez des souvenirs pour la vie.",
     "ctaTours": "Découvrir nos voyages",
-    "ctaFamily": "Voyages de retrouvailles",
-    "img1": "Voyageurs de Sador partageant un repas éthiopien",
-    "magicKicker": "Vivre la magie de l’Éthiopie",
-    "magicTitle": "Ce que nous aimons partager",
-    "commitKicker": "Notre engagement",
-    "commitTitle": "Passionnés par les voyages inoubliables",
-    "goal": "Notre objectif",
-    "servicesKicker": "Nos services",
-    "servicesTitle": "Toutes les façons de voyager"
+    "ctaFamily": "Voyages de retrouvailles familiales",
+    "img1": "Des voyageurs Sador partageant un repas éthiopien",
+    "whoKicker": "Qui nous sommes",
+    "storyKicker": "Notre histoire",
+    "storyTitle": "Un voyage fondé sur les liens",
+    "founderKicker": "Notre fondateur",
+    "partnersKicker": "Nos partenaires internationaux",
+    "partnersTitle": "Reliés au monde entier",
+    "teamKicker": "Notre équipe en Éthiopie",
+    "teamTitle": "Les personnes derrière chaque voyage",
+    "servicesKicker": "Ce que nous faisons",
+    "servicesTitle": "Toutes les façons de voyager",
+    "heritageKicker": "Plus qu’un circuit",
+    "heritageTitle": "Voyages aux racines et retrouvailles familiales",
+    "whyKicker": "Pourquoi voyager avec nous",
+    "whyTitle": "Pourquoi voyager avec Sador Ethiopia Tours ?",
+    "mission": "Notre mission",
+    "vision": "Notre vision",
+    "valuesTitle": "Nos valeurs",
+    "africaKicker": "Au-delà de l’Éthiopie",
+    "africaTitle": "Notre vision africaine",
+    "africaPlanned": "Destinations à venir",
+    "purposeKicker": "Voyager avec sens",
+    "purposeTitle": "Découvrir en toute confiance",
+    "makeMemories": "Make memories."
   },
   "Family": {
     "metaTitle": "Voyages de retrouvailles familiales",
@@ -501,7 +525,8 @@
     "sentBody": "Votre messagerie devrait être ouverte avec votre demande prête à envoyer à {email}. Si elle ne s’est pas ouverte, écrivez-nous directement ou sur WhatsApp.",
     "whatsappInstead": "Nous écrire sur WhatsApp",
     "editMessage": "Modifier mon message",
-    "carRental": "Location de voiture (avec chauffeur)"
+    "carRental": "Location de voiture (avec chauffeur)",
+    "layover": "Excursion d’escale à Addis-Abeba"
   },
   "Blog": {
     "metaTitle": "Journal",
@@ -514,12 +539,22 @@
     "authorRole": "Fondateur et spécialiste du voyage, Sador Ethiopia Tours",
     "more": "Autres récits",
     "categories": {
-      "festivals": "Fêtes et célébrations",
-      "family": "Famille et racines",
-      "places": "Lieux à visiter"
+      "destinations": "Destinations",
+      "culture": "Culture",
+      "history": "Histoire",
+      "nature": "Nature",
+      "wildlife": "Faune",
+      "festivals": "Festivals",
+      "food": "Cuisine et café",
+      "adventure": "Aventure",
+      "traditions": "Traditions",
+      "tips": "Conseils de voyage",
+      "people": "Rencontres",
+      "events": "Événements"
     },
     "count": "{n, plural, one {# récit} other {# récits}}",
-    "all": "Tous les récits"
+    "all": "Tous les récits",
+    "empty": "Pas encore d’histoires dans cette catégorie — revenez bientôt."
   },
   "Terms": {
     "title": "Conditions générales",
@@ -543,18 +578,212 @@
     "next": "Photo suivante"
   },
   "CarRental": {
-    "metaTitle": "Location de voitures avec chauffeur en Éthiopie",
-    "kicker": "Location de voitures",
-    "title": "Des véhicules confortables pour votre voyage",
-    "lede": "4×4 et minibus confortables et bien entretenus, avec chauffeurs locaux expérimentés — pour une journée à Addis-Abeba ou des semaines à travers l’Éthiopie.",
-    "enquire": "Demander un devis",
+    "metaTitle": "Location de véhicules avec chauffeur en Éthiopie",
+    "kicker": "Location de véhicules & chauffeurs",
+    "title": "Un transport professionnel dans toute l’Éthiopie",
+    "lede": "Des véhicules confortables, des chauffeurs professionnels expérimentés et un service personnalisé – d’un simple transfert aéroport au transport d’une conférence entière.",
+    "introKicker": "Qui nous transportons",
+    "introTitle": "Un transport pour chaque voyage",
+    "introLede": "Nous proposons la location de véhicules et un service de chauffeur professionnel pour les touristes, voyageurs d’affaires, invités VIP, hôtels, agences de voyages, organisateurs de conférences et délégations internationales – à Addis-Abeba et dans toute l’Éthiopie.",
+    "servicesKicker": "Nos services",
+    "servicesTitle": "Services de location",
+    "services": {
+      "vip": {
+        "title": "Transport VIP & de luxe",
+        "body": "Véhicules haut de gamme et chauffeurs professionnels pour invités VIP, diplomates, officiels, célébrités et dirigeants.",
+        "items": [
+          "SUV de luxe et véhicules premium",
+          "Service de chauffeur privé",
+          "Accueil et transfert VIP à l’aéroport",
+          "Transport d’invités officiels"
+        ]
+      },
+      "executive": {
+        "title": "Transport d’affaires",
+        "body": "Pour dirigeants, investisseurs, invités d’entreprise et voyageurs d’affaires internationaux.",
+        "items": [
+          "Location de véhicules de direction",
+          "Trajets vers réunions et rendez-vous",
+          "Transferts aéroport et hôtel",
+          "Location à l’heure, à la journée ou longue durée"
+        ]
+      },
+      "conference": {
+        "title": "Transport de conférences & délégations",
+        "body": "Transport organisé pour conférences, sommets, salons, séminaires, réunions officielles et délégations.",
+        "items": [
+          "Transport des participants et intervenants",
+          "Transferts hôtel–lieu de l’événement",
+          "Accueil et transfert aéroport",
+          "Plusieurs véhicules pour grands événements"
+        ]
+      },
+      "airport": {
+        "title": "Transferts aéroport",
+        "body": "Un transport confortable depuis et vers l’aéroport international de Bole à Addis-Abeba.",
+        "items": [
+          "Transferts individuels, familiaux et de groupe",
+          "Arrivées VIP et d’affaires",
+          "Accueil personnalisé",
+          "Aller simple ou aller-retour"
+        ]
+      },
+      "tourist": {
+        "title": "Transport touristique",
+        "body": "Transport privé avec chauffeurs locaux expérimentés pour voyageurs, couples, familles et groupes.",
+        "items": [
+          "Visite d’Addis-Abeba",
+          "Excursions à la journée",
+          "Trajets entre villes",
+          "Voyages de plusieurs jours"
+        ]
+      },
+      "adventure": {
+        "title": "Transport 4×4 & aventure",
+        "body": "Des véhicules tout-terrain pour les paysages variés et les destinations reculées d’Éthiopie.",
+        "items": [
+          "Routes de montagne et de campagne",
+          "Destinations nature et faune",
+          "Voyages isolés et hors piste",
+          "Soutien aux expéditions"
+        ]
+      },
+      "hotel": {
+        "title": "Transport hôtelier",
+        "body": "Un transport fiable pour les clients d’hôtels, resorts, lodges et maisons d’hôtes.",
+        "items": [
+          "Transferts aéroport des clients",
+          "Excursions pour les clients",
+          "Transferts vers resorts et lodges",
+          "Partenariats de véhicules dédiés"
+        ]
+      },
+      "group": {
+        "title": "Transport de groupes & d’événements",
+        "body": "Pour groupes organisés, réceptions et événements spéciaux.",
+        "items": [
+          "Transport de groupes touristiques",
+          "Location de minibus et Coaster",
+          "Autocars grande capacité",
+          "Coordination de plusieurs véhicules"
+        ]
+      },
+      "private": {
+        "title": "Transport privé & familial",
+        "body": "Un transport privé flexible pour particuliers, couples et familles en Éthiopie.",
+        "items": [
+          "Location privée à la journée",
+          "Sorties en famille",
+          "Shopping et déplacements en ville",
+          "Trajets familiaux entre villes"
+        ]
+      }
+    },
     "fleetKicker": "Notre flotte",
     "fleetTitle": "Choisissez votre véhicule",
     "fleetLede": "Chaque véhicule est conduit par un chauffeur expérimenté qui connaît les routes éthiopiennes, de la circulation urbaine aux pistes du désert.",
-    "seats": "Jusqu’à {n} passagers",
-    "bags": "{n} bagages",
-    "bestFor": "Idéal pour :",
-    "priceOnRequest": "Prix sur demande",
+    "categoriesTitle": "Catégories de véhicules",
+    "categories": {
+      "sedan": {
+        "name": "Berlines",
+        "body": "Voyageurs seuls, couples, transferts aéroport et déplacements d’affaires."
+      },
+      "suv": {
+        "name": "SUV standard",
+        "body": "Visites en ville, voyages en famille et transport privé."
+      },
+      "luxurySuv": {
+        "name": "SUV de luxe",
+        "body": "Invités VIP, diplomates, dirigeants et voyages de luxe."
+      },
+      "landcruiser": {
+        "name": "Land Cruiser 4×4",
+        "body": "Voyages régionaux, destinations reculées, aventure et routes difficiles."
+      },
+      "hiace": {
+        "name": "Toyota Hiace & minivans",
+        "body": "Familles, petits groupes, transferts aéroport et voyages de groupe privés."
+      },
+      "luxuryVan": {
+        "name": "Minivans de luxe",
+        "body": "Voyages de groupe premium, délégations et invités spéciaux."
+      },
+      "coaster": {
+        "name": "Minibus Toyota Coaster",
+        "body": "Participants de conférences, groupes, clients d’hôtels et événements."
+      },
+      "coach": {
+        "name": "Autocars de tourisme",
+        "body": "Grandes conférences, groupes, délégations et événements."
+      }
+    },
+    "categoriesNote": "Modèles, disponibilité, nombre de places et espace bagages varient selon le véhicule. Contactez-nous pour connaître la flotte actuelle.",
+    "optionsKicker": "Formules de location",
+    "optionsTitle": "Une location flexible, à l’heure ou au mois",
+    "options": {
+      "hourly": {
+        "title": "À l’heure",
+        "body": "Réunions courtes, rendez-vous et courses privées."
+      },
+      "halfDay": {
+        "title": "Demi-journée",
+        "body": "Activités et rendez-vous de plusieurs heures."
+      },
+      "fullDay": {
+        "title": "Journée complète",
+        "body": "Un véhicule privé avec chauffeur toute la journée."
+      },
+      "daily": {
+        "title": "À la journée",
+        "body": "Location flexible pour des jours isolés et des visites."
+      },
+      "multiDay": {
+        "title": "Plusieurs jours",
+        "body": "Pour touristes, voyageurs d’affaires et voyages régionaux."
+      },
+      "weekly": {
+        "title": "À la semaine",
+        "body": "Transport pour les séjours prolongés."
+      },
+      "monthly": {
+        "title": "Au mois",
+        "body": "Solutions longue durée pour dirigeants, expatriés et hôtellerie."
+      },
+      "events": {
+        "title": "Forfaits conférences & événements",
+        "body": "Transport sur mesure pour conférences, sommets, salons et événements."
+      },
+      "airport": {
+        "title": "Transferts aéroport",
+        "body": "Aller simple ou aller-retour vers l’aéroport."
+      }
+    },
+    "driverNote": "Toutes les locations incluent un chauffeur professionnel. Le carburant, l’hébergement du chauffeur lors des longs trajets, le stationnement et les autres frais sont précisés dans le devis selon le service et le contrat de location.",
+    "whyKicker": "Pourquoi nous choisir",
+    "whyTitle": "Un transport fiable, un service personnel",
+    "why": [
+      "Chauffeurs professionnels et expérimentés",
+      "Véhicules confortables et adaptés",
+      "Solutions de transport flexibles",
+      "Coordination des transferts aéroport et destinations",
+      "Service client personnalisé",
+      "À Addis-Abeba et dans toute l’Éthiopie",
+      "Pour particuliers, entreprises et groupes",
+      "Devis clairs et conditions convenues"
+    ],
+    "requestKicker": "Demander un véhicule",
+    "requestTitle": "Obtenir un devis",
+    "requestLede": "Dites-nous ce dont vous avez besoin et nous reviendrons vers vous avec disponibilités et tarifs. Merci d’indiquer :",
+    "requestItems": [
+      "Votre nom et vos coordonnées",
+      "Dates du voyage ou du service",
+      "Catégorie de véhicule souhaitée",
+      "Nombre de passagers",
+      "Lieu de prise en charge et destination",
+      "Durée de location",
+      "Type de service",
+      "Autres besoins"
+    ],
     "vehicles": {
       "landcruiser": {
         "class": "4×4 d’expédition",
@@ -593,209 +822,288 @@
         "bestFor": "Groupes, événements, voyages éducatifs"
       }
     },
-    "includedKicker": "Ce qui est inclus",
-    "includedTitle": "Tout pour voyager sereinement",
-    "included": {
-      "driver": "Chauffeur local expérimenté et agréé",
-      "fuel": "Carburant (sur demande)",
-      "allowance": "Indemnité et hébergement du chauffeur",
-      "water": "Eau en bouteille chaque jour",
-      "insurance": "Assurance du véhicule",
-      "support": "Assistance 24h/24 de notre équipe à Addis-Abeba"
-    },
-    "stepsKicker": "Comment ça marche",
-    "stepsTitle": "Réserver en trois étapes",
-    "steps": {
-      "tell": {
-        "title": "Parlez-nous de vos projets",
-        "body": "Dates, itinéraire, nombre de voyageurs et véhicule souhaité."
-      },
-      "quote": {
-        "title": "Recevez votre devis",
-        "body": "Nous répondons avec la disponibilité et un prix clair, généralement sous un jour ouvré."
-      },
-      "go": {
-        "title": "En route",
-        "body": "Votre chauffeur vous accueille à l’aéroport ou à l’hôtel, et notre équipe reste joignable tout au long du voyage."
-      }
-    },
+    "seats": "Jusqu’à {n} passagers",
+    "bags": "{n} bagages",
+    "bestFor": "Idéal pour :",
+    "priceOnRequest": "Prix sur demande",
     "requestCar": "Demander ce véhicule",
-    "photoCredits": "Photos :"
+    "photoCredits": "Photos :",
+    "enquire": "Demander un devis"
   },
   "Layover": {
     "metaTitle": "Excursions d’escale à Addis-Abeba",
-    "kicker": "Excursions d’escale",
-    "title": "Faites de votre escale le meilleur moment du voyage",
-    "lede": "Vous transitez par Addis-Abeba ? Avec six heures ou plus, nous vous accueillons à l’aéroport international de Bole, vous faisons découvrir la ville et vous ramenons à temps pour votre vol suivant.",
+    "kicker": "Excursions d’escale à Addis-Abeba",
+    "title": "Ne transitez pas : découvrez Addis !",
+    "lede": "Quelques heures entre deux vols ou une nuit à Addis-Abeba ? Ne les passez pas à attendre à l’aéroport : faites de votre escale une découverte privée et guidée de la capitale éthiopienne.",
     "ctaPlan": "Organiser mon escale",
-    "ctaTimes": "Voir ce qui convient à ma correspondance",
-    "pickerKicker": "Choisissez votre créneau",
-    "pickerTitle": "Combien de temps dure votre escale ?",
-    "pickerLede": "Choisissez la durée de votre correspondance pour voir ce qui est possible. Chaque programme est privé, avec votre guide et votre chauffeur, au départ et à l’arrivée de Bole.",
-    "from": "À partir de {price}",
-    "perPerson": "par personne",
-    "priceOnRequest": "Prix sur demande",
-    "book": "Réserver cette escale",
-    "seeTour": "Voir le circuit complet",
-    "yourDay": "Votre temps sur place",
-    "windows": {
-      "short": {
-        "label": "6 h et plus",
-        "name": "La capitale en un après-midi",
-        "fit": "Pour les correspondances de 6 heures ou plus",
-        "intro": "Une boucle d’une demi-journée à travers l’essentiel d’Addis-Abeba : Lucy, la cathédrale où repose l’empereur Haïlé Sélassié et la vue depuis la colline d’Entoto.",
+    "ctaTimes": "Voir les expériences",
+    "modes": [
+      "Aéroport–aéroport",
+      "Aéroport–hôtel",
+      "Hôtel–aéroport",
+      "Hôtel–hôtel"
+    ],
+    "pickerKicker": "Choisissez votre expérience",
+    "pickerTitle": "Six façons de profiter de votre escale",
+    "pickerLede": "Quelques heures, une demi-journée, une journée ou une nuit : chaque expérience est privée, avec un guide local professionnel et un transport confortable, de la prise en charge jusqu’au retour.",
+    "yourExperience": "Votre expérience",
+    "itinerary": "Itinéraire",
+    "stop": "Étape {n}",
+    "customize": "Personnalisez votre expérience",
+    "book": "Réserver cette expérience",
+    "experiences": {
+      "unity": {
+        "label": "3–4 heures",
+        "name": "Unity Park",
+        "tagline": "Découvrez le patrimoine royal de l’Éthiopie",
+        "intro": "Explorez l’un des sites les plus remarquables d’Addis-Abeba, au cœur de l’enceinte historique du Grand Palais : histoire impériale, diversité culturelle, beaux jardins et animaux.",
         "steps": [
           {
-            "time": "0:00",
-            "text": "Votre guide vous accueille dans le hall des arrivées après l’immigration"
+            "text": "Le domaine historique du palais et ses bâtiments restaurés"
           },
           {
-            "time": "0:30",
-            "text": "Musée national : face à face avec Lucy, 3,2 millions d’années"
+            "text": "Le patrimoine culturel éthiopien et les expositions historiques"
           },
           {
-            "time": "1:30",
-            "text": "Cathédrale de la Sainte-Trinité et tombeaux de l’empereur Haïlé Sélassié et de l’impératrice Menen"
+            "text": "Les jardins traditionnels et les espaces animaliers"
           },
           {
-            "time": "2:30",
-            "text": "Montée sur la colline d’Entoto pour la vue sur la ville et une cérémonie du café"
+            "text": "L’histoire de la monarchie éthiopienne"
           },
           {
-            "time": "4:00",
-            "text": "Retour à Bole, avec le temps de vous enregistrer pour votre vol suivant"
+            "text": "La photographie dans un cadre superbe"
+          },
+          {
+            "text": "Une cérémonie du café traditionnelle, puis retour à Bole ou à votre hôtel"
           }
-        ]
+        ],
+        "customize": "Plus de temps ? Ajoutez ou remplacez des étapes par le Musée national, la cathédrale de la Sainte-Trinité, le palais du Jubilé ou d’autres sites historiques."
       },
-      "day": {
-        "label": "10 h et plus",
-        "name": "Une journée complète à Addis-Abeba",
-        "fit": "Pour les correspondances de 10 heures ou plus",
-        "intro": "Le temps de ralentir : deux musées, un vrai déjeuner éthiopien, l’un des plus grands marchés à ciel ouvert d’Afrique et les collines qui dominent la ville.",
+      "jubilee": {
+        "label": "2–3 heures",
+        "name": "Palais du Jubilé",
+        "tagline": "Un voyage dans le monde impérial éthiopien",
+        "intro": "Une visite spéciale de l’ancienne résidence impériale : le domaine et les intérieurs accessibles, et l’histoire de la monarchie, de ses traditions, de son architecture et de l’histoire moderne. La durée dépend des conditions de visite.",
         "steps": [
           {
-            "time": "0:00",
-            "text": "Accueil par votre guide et votre chauffeur aux arrivées"
+            "text": "L’histoire et l’importance du palais du Jubilé"
           },
           {
-            "time": "0:45",
-            "text": "Musée national et Lucy"
+            "text": "Le domaine et les jardins du palais"
           },
           {
-            "time": "2:00",
-            "text": "Le Musée ethnologique, dans l’ancien palais de Haïlé Sélassié"
+            "text": "Les salles intérieures accessibles et les espaces historiques"
           },
           {
-            "time": "3:30",
-            "text": "Déjeuner : injera, wot et café éthiopien"
+            "text": "La famille impériale éthiopienne et le rôle du palais"
           },
           {
-            "time": "4:45",
-            "text": "Les couleurs et l’animation du marché de Merkato"
+            "text": "Architecture, mobilier et collections historiques"
           },
           {
-            "time": "6:00",
-            "text": "La colline d’Entoto et ses vues sur Addis-Abeba"
-          },
-          {
-            "time": "7:30",
-            "text": "Retour à Bole pour votre vol suivant"
+            "text": "Une cérémonie du café traditionnelle, puis retour à l’aéroport ou à l’hôtel"
           }
-        ]
+        ],
+        "customize": "Selon votre temps, ajoutez Unity Park, le Musée national, la cathédrale de la Sainte-Trinité ou une expérience culturelle."
+      },
+      "heart": {
+        "label": "5–6 heures",
+        "name": "Le cœur historique d’Addis",
+        "tagline": "Histoire, religion et culture du café",
+        "intro": "Une demi-journée aux fondements historiques et culturels d’Addis-Abeba : une grande cathédrale, le musée national et les traditions culinaires éthiopiennes.",
+        "steps": [
+          {
+            "title": "Cathédrale de la Sainte-Trinité",
+            "text": "L’un des grands sanctuaires orthodoxes d’Éthiopie, avec vitraux et art sacré, et lieu de repos de l’empereur Haïlé Sélassié Ier et de l’impératrice Menen Asfaw."
+          },
+          {
+            "title": "Musée national d’Éthiopie",
+            "text": "Rencontrez Lucy, fossile d’hominidé de 3,2 millions d’années, et découvrez civilisations anciennes, trouvailles archéologiques et art traditionnel."
+          },
+          {
+            "title": "Déjeuner éthiopien et cérémonie du café",
+            "text": "Spécialités locales avec injera dans un restaurant traditionnel, puis un café torréfié, moulu et préparé sous vos yeux."
+          }
+        ],
+        "customize": "Ajoutez ou remplacez des étapes par Unity Park, le palais du Jubilé, le Musée ethnologique, le mont Entoto ou du shopping local."
+      },
+      "heritage": {
+        "label": "8–9 heures",
+        "name": "Patrimoine et culture d’Addis-Abeba",
+        "tagline": "La capitale, son histoire et son héritage royal",
+        "intro": "Une journée complète du cœur de la capitale jusqu’aux hauteurs d’Entoto, où fut fondée l’Addis-Abeba moderne : monuments, archéologie, gastronomie et histoire impériale.",
+        "steps": [
+          {
+            "title": "Cathédrale de la Sainte-Trinité",
+            "text": "Architecture, vitraux, art sacré et tombeaux de l’empereur Haïlé Sélassié Ier et de l’impératrice Menen Asfaw."
+          },
+          {
+            "title": "Musée national d’Éthiopie",
+            "text": "Lucy et les collections retraçant les anciennes civilisations éthiopiennes."
+          },
+          {
+            "title": "Déjeuner éthiopien et cérémonie du café",
+            "text": "Plats traditionnels avec injera, suivis d’une authentique cérémonie du café."
+          },
+          {
+            "title": "Mont Entoto",
+            "text": "Forêts d’eucalyptus et vue panoramique sur la ville depuis l’un de ses points les plus hauts."
+          },
+          {
+            "title": "Église et musée d’Entoto Maryam",
+            "text": "Lieu lié à l’empereur Ménélik II et à l’impératrice Taytu Betul, avec trésors religieux et objets impériaux."
+          },
+          {
+            "title": "Ancien palais de Ménélik II",
+            "text": "L’enceinte royale historique et l’héritage de l’empereur, puis transfert vers Bole ou votre hôtel."
+          }
+        ],
+        "customize": "Ajoutez Unity Park, le palais du Jubilé, le Musée ethnologique, l’église Beata Mariam, des marchés traditionnels, des boutiques de café ou d’artisanat, ou changez l’ordre."
+      },
+      "entoto": {
+        "label": "4–5 heures",
+        "name": "Patrimoine royal d’Entoto",
+        "tagline": "Au-dessus de la ville : l’histoire impériale",
+        "intro": "Montez sur les hauteurs d’Entoto, au-dessus d’Addis-Abeba, où se rejoignent histoire royale, tradition religieuse et paysages de montagne.",
+        "steps": [
+          {
+            "title": "Mont Entoto",
+            "text": "À travers les eucalyptus jusqu’aux panoramas sur Addis-Abeba, là où la capitale est née."
+          },
+          {
+            "title": "Église et musée d’Entoto Maryam",
+            "text": "Liée à Ménélik II et Taytu Betul, avec objets historiques et trésors religieux."
+          },
+          {
+            "title": "Ancien palais de Ménélik II",
+            "text": "L’héritage de l’empereur et les débuts d’Addis-Abeba."
+          },
+          {
+            "title": "Cérémonie du café",
+            "text": "Un café éthiopien fraîchement préparé pour finir. Si le temps le permet, Entoto Park ou des boutiques d’artisans."
+          }
+        ],
+        "customize": "Ajoutez ou remplacez des étapes par le Musée ethnologique, le Musée national, la cathédrale de la Sainte-Trinité ou une expérience culturelle."
       },
       "overnight": {
-        "label": "Une nuit",
-        "name": "Monastère et gorges",
-        "fit": "Pour les correspondances de nuit de 18 heures ou plus",
-        "intro": "Dormez à Addis-Abeba, puis roulez vers le nord à travers les plaines de Sululta jusqu’au monastère de Debre Libanos et au bord des gorges de la Jemma.",
+        "label": "Avec nuitée",
+        "name": "Addis avec une nuit sur place",
+        "tagline": "Une journée de découverte et une soirée d’hospitalité",
+        "intro": "Vous restez pour la nuit ? Associez une visite d’une demi-journée ou d’une journée, selon votre heure d’arrivée, à une authentique soirée culturelle éthiopienne. Les horaires suivent vos vols.",
         "steps": [
           {
-            "time": "Soir",
-            "text": "Transfert à votre hôtel et dîner tranquille"
+            "title": "Dîner éthiopien traditionnel",
+            "text": "Injera et plats traditionnels préparés avec des épices et ingrédients éthiopiens."
           },
           {
-            "time": "Matin",
-            "text": "Départ matinal à travers les hautes plaines de Sululta"
+            "title": "Cérémonie du café",
+            "text": "La torréfaction, l’infusion et le service du café, et sa place dans l’hospitalité éthiopienne."
           },
           {
-            "time": "Fin de matinée",
-            "text": "Debre Libanos, le monastère fondé par saint Tekle Haymanot au XIIIe siècle"
+            "title": "Musique et danse traditionnelles",
+            "text": "Musique et danses traditionnelles dans un restaurant culturel sélectionné."
           },
           {
-            "time": "Midi",
-            "text": "Géladas et vieux pont portugais au-dessus des gorges"
-          },
-          {
-            "time": "Après-midi",
-            "text": "Déjeuner et café, puis retour vers Bole"
+            "title": "Transfert retour",
+            "text": "Retour à votre hôtel ou à l’aéroport à temps pour votre vol."
           }
-        ]
-      },
-      "stopover": {
-        "label": "3 jours",
-        "name": "Escale à Lalibela",
-        "fit": "Pour les escales de trois jours",
-        "intro": "Coupez un long voyage avec le site le plus extraordinaire d’Éthiopie : les églises rupestres de Lalibela, à un court vol intérieur d’Addis-Abeba.",
-        "steps": [
-          {
-            "time": "Jour 1",
-            "text": "Vol pour Lalibela et visite du premier groupe d’églises rupestres"
-          },
-          {
-            "time": "Jour 2",
-            "text": "Bete Giorgis, les autres églises et l’église troglodyte de Yemrehanna Kristos"
-          },
-          {
-            "time": "Jour 3",
-            "text": "Dernière matinée à Lalibela, puis vol retour vers Addis-Abeba pour votre vol suivant"
-          }
-        ]
+        ],
+        "customize": "Associez la soirée à n’importe quelle visite de jour ou demandez une expérience culturelle sur mesure."
       }
     },
-    "flightsKicker": "Conçu autour de vos vols",
-    "flightsTitle": "En escale, l’horloge passe avant tout",
-    "flightsLede": "Visiter est la partie facile. Tout l’art consiste à anticiper l’aéroport, la circulation et votre départ, et c’est là qu’une équipe locale fait la différence.",
-    "flights": {
-      "track": {
-        "title": "Nous suivons votre vol",
-        "body": "Nous surveillons votre vol d’arrivée. S’il atterrit en retard, votre guide attend et nous raccourcissons le programme plutôt que de vous presser."
+    "extrasKicker": "Expériences supplémentaires",
+    "extrasTitle": "Rendez votre escale encore plus spéciale",
+    "extrasLede": "Selon votre temps et vos envies, ajoutez l’une de ces expériences. Toutes sous réserve des horaires d’ouverture.",
+    "extras": {
+      "coffee": {
+        "title": "Achat de café éthiopien",
+        "body": "Boutiques spécialisées proposant des cafés de Sidama, Yirgacheffe, Guji et Harar."
       },
-      "buffer": {
-        "title": "De retour avec de la marge",
-        "body": "Nous planifions à rebours depuis votre départ, en tenant compte de la circulation et des contrôles, pour que vous ne soyez jamais juste."
+      "crafts": {
+        "title": "Artisanat traditionnel",
+        "body": "Vêtements traditionnels, tissages, écharpes, paniers, poteries et souvenirs faits main."
       },
-      "visa": {
-        "title": "Aide pour le visa avant le départ",
-        "body": "Sortir de l’aéroport exige le bon visa selon votre passeport. Nous vous indiquons ce qui s’applique et comment le demander avant votre voyage."
+      "shiro": {
+        "title": "Marché de Shiro Meda",
+        "body": "Un marché textile réputé pour les vêtements éthiopiens, tissus tissés main et accessoires."
       },
-      "luggage": {
-        "title": "Voyagez léger",
-        "body": "Si vos bagages sont enregistrés jusqu’à destination, vous visitez avec votre seul bagage à main. Sinon, dites-le-nous et nous nous adaptons."
+      "merkato": {
+        "title": "Marché de Merkato",
+        "body": "Les rues animées de l’un des plus grands marchés d’Afrique : épices, produits locaux et commerce quotidien."
+      },
+      "cuisine": {
+        "title": "Cuisine traditionnelle",
+        "body": "Injera, doro wat, tibs, kitfo et autres spécialités."
+      },
+      "evening": {
+        "title": "Soirée culturelle",
+        "body": "Musique, danse et cuisine éthiopienne dans un restaurant culturel."
       }
     },
+    "pickupKicker": "Prise en charge flexible",
+    "pickupTitle": "Départ et retour là où cela vous arrange",
+    "pickupLede": "Chaque expérience comprend un transport privé et un guide local professionnel, de la prise en charge jusqu’au retour.",
+    "pickup": {
+      "a2a": {
+        "title": "Aéroport–aéroport",
+        "body": "Nous vous accueillons à l’aéroport international de Bole, vous faisons découvrir la ville et vous ramenons pour votre correspondance."
+      },
+      "a2h": {
+        "title": "Aéroport–hôtel",
+        "body": "Nous vous prenons à l’aéroport, faisons la visite et vous déposons à votre hôtel."
+      },
+      "h2a": {
+        "title": "Hôtel–aéroport",
+        "body": "Nous vous prenons à l’hôtel, vous faisons découvrir la ville et vous conduisons à l’aéroport."
+      },
+      "h2h": {
+        "title": "Hôtel–hôtel",
+        "body": "Nous vous prenons à votre hébergement et vous y ramenons après la visite."
+      }
+    },
+    "infoKicker": "Pour les voyageurs en transit",
+    "infoTitle": "Informations importantes",
+    "info": [
+      "Quitter l’aéroport implique de remplir les conditions d’immigration et d’entrée en Éthiopie.",
+      "Les conditions de visa dépendent de votre nationalité et de votre situation : vérifiez-les avant de réserver.",
+      "Votre temps de visite dépend de l’immigration, des bagages, de la circulation et des horaires de vol.",
+      "Prévoyez assez de temps pour l’enregistrement international et les contrôles de sécurité.",
+      "Horaires et conditions d’accès peuvent changer, surtout les jours fériés et lors d’occasions spéciales.",
+      "Certains sites nécessitent une réservation ou une autorisation spéciale."
+    ],
+    "infoNote": "Envoyez-nous vos horaires d’arrivée et de départ et nous vous recommanderons un itinéraire adapté. Nous ne vous pressons jamais et ne mettons jamais votre vol en péril.",
     "faqKicker": "Bon à savoir",
     "faqTitle": "Vos questions sur l’escale",
     "faq": [
       {
         "q": "Ai-je besoin d’un visa pour sortir de l’aéroport ?",
-        "a": "En général, oui. Rester en zone de transit ne nécessite pas de visa, mais aller en ville, si, et les règles dépendent de votre passeport. La plupart des voyageurs demandent un e-visa éthiopien en ligne avant le départ. Indiquez-nous votre nationalité et nous vous dirons ce qui s’applique."
+        "a": "En général, oui. La zone de transit ne nécessite pas de visa, mais sortir en ville si, et les règles dépendent de votre passeport. La plupart des voyageurs demandent un e-visa éthiopien en ligne avant le départ. Indiquez-nous votre nationalité et nous vous dirons ce qui s’applique."
       },
       {
         "q": "Ethiopian Airlines offre-t-elle un hôtel gratuit ?",
-        "a": "Souvent, oui. Ethiopian Airlines offre aux passagers éligibles une nuit d’hôtel gratuite à Addis-Abeba lorsque les deux vols sont sur Ethiopian, sur un même billet, avec une correspondance de 8 à 24 heures. Vérifiez votre éligibilité auprès de la compagnie ; nous construirons volontiers une excursion autour."
+        "a": "Souvent, oui. Ethiopian Airlines offre aux passagers éligibles un hôtel gratuit à Addis-Abeba lorsque les deux vols sont sur un même billet Ethiopian et que la correspondance est assez longue. Vérifiez votre éligibilité auprès de la compagnie ; nous organisons volontiers une visite autour."
       },
       {
         "q": "Ma correspondance est-elle assez longue ?",
-        "a": "Notre excursion la plus courte demande au moins six heures entre l’atterrissage et votre départ suivant. Envoyez-nous vos numéros de vol et nous vous dirons honnêtement ce qui est possible."
+        "a": "Nos expériences les plus courtes durent environ 2 à 3 heures sur place, plus le temps de l’immigration et du retour à l’enregistrement et à la sécurité. Envoyez-nous vos numéros de vol et nous vous dirons honnêtement ce qui est possible."
       },
       {
         "q": "Que dois-je emporter ?",
-        "a": "Votre passeport et votre visa, une veste légère (Addis-Abeba est à environ 2 355 mètres et les matins et soirées sont frais), des chaussures confortables et quelques dollars américains ou birrs éthiopiens pour les extras."
-      },
-      {
-        "q": "Comment réserver ?",
-        "a": "Envoyez-nous les détails de vos vols d’arrivée et de départ via le formulaire de contact ou WhatsApp. Nous confirmons le programme et un prix fixe avant votre voyage."
+        "a": "Passeport et visa, une veste légère (Addis-Abeba est à environ 2 355 mètres et les matins et soirées sont frais), des chaussures confortables et quelques dollars ou birrs éthiopiens pour les extras."
       }
-    ]
+    ],
+    "bookKicker": "Réservez votre escale à Addis",
+    "bookTitle": "Ne passez pas votre escale à attendre",
+    "bookLede": "Parlez-nous de votre voyage : nous vous recommanderons le meilleur itinéraire et organiserons transport privé et guide.",
+    "bookShare": "Indiquez-nous",
+    "bookItems": [
+      "Vos horaires de vols d’arrivée et de départ",
+      "Votre hôtel, le cas échéant",
+      "Le nombre de voyageurs",
+      "Ce que vous aimeriez voir"
+    ],
+    "email": "Écrivez-nous",
+    "whatsapp": "WhatsApp",
+    "enquire": "Envoyer une demande"
   }
 }

@@ -80,7 +80,20 @@ export interface UnescoSite {
 export type BlogBlock = { type: 'p' | 'h'; text: string } | { type: 'img'; src: string }
 
 /** Journal sections, in the order the Journal page lists them. */
-export const blogCategories = ['festivals', 'family', 'places'] as const
+export const blogCategories = [
+  'destinations',
+  'culture',
+  'history',
+  'nature',
+  'wildlife',
+  'festivals',
+  'food',
+  'adventure',
+  'traditions',
+  'tips',
+  'people',
+  'events',
+] as const
 export type BlogCategory = (typeof blogCategories)[number]
 
 export interface BlogPost {

@@ -25,7 +25,7 @@ export default async function ContactPage({
   const { tour } = await searchParams
   const t = await getTranslations('Contact')
   const tn = await getTranslations('Nav')
-  const selected = tour && (tour === 'car-rental' || getTour(tour, locale)) ? tour : undefined
+  const selected = tour && (tour === 'car-rental' || tour === 'layover' || getTour(tour, locale)) ? tour : undefined
   const te = await getTranslations('Enquiry')
 
   return (
@@ -95,7 +95,7 @@ export default async function ContactPage({
           <h2 className="font-serif text-3xl sm:text-4xl">{t('formTitle')}</h2>
           <p className="mb-8 mt-3 text-muted">{t('formLede')}</p>
           <EnquiryForm
-            tours={[{ slug: 'car-rental', title: te('carRental') }, ...getTours(locale).map((x) => ({ slug: x.slug, title: x.title }))]}
+            tours={[{ slug: 'layover', title: te('layover') }, { slug: 'car-rental', title: te('carRental') }, ...getTours(locale).map((x) => ({ slug: x.slug, title: x.title }))]}
             defaultTour={selected}
           />
         </Reveal>

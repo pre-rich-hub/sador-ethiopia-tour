@@ -41,6 +41,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
             posts={cards}
             labels={{
               all: t('all'),
+              empty: t('empty'),
               readMore: tc('readMore'),
               categories: byCategory((category) => t(`categories.${category}`)),
               counts: byCategory((category) => t('count', { n: posts.filter((post) => post.category === category).length })),

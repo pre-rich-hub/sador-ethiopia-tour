@@ -175,6 +175,27 @@
     transform: scale(1) translate3d(0, 0, 0);
   }
 }
+/* Hero reel: one camera move per shot, so the slideshow plays like footage. */
+@keyframes reel-in {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.16); }
+}
+@keyframes reel-out {
+  from { transform: scale(1.18); }
+  to { transform: scale(1.03); }
+}
+@keyframes reel-left {
+  from { transform: scale(1.14) translate3d(3%, 0, 0); }
+  to { transform: scale(1.14) translate3d(-3%, 0, 0); }
+}
+@keyframes reel-right {
+  from { transform: scale(1.14) translate3d(-3%, 0, 0); }
+  to { transform: scale(1.14) translate3d(3%, 0, 0); }
+}
+@keyframes reel-up {
+  from { transform: scale(1.16) translate3d(0, 4%, 0); }
+  to { transform: scale(1.08) translate3d(0, -3%, 0); }
+}
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -243,6 +264,7 @@
     transition: none;
   }
   .animate-ken-burns,
+  .animate-reel,
   .animate-marquee {
     animation: none !important;
   }
