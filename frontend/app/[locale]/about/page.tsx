@@ -10,7 +10,6 @@ import { Reveal } from '@/components/ui/Reveal'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Testimonials } from '@/components/sections/Testimonials'
-import { Partners } from '@/components/sections/Partners'
 import { PlanCta } from '@/components/sections/PlanCta'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -253,7 +252,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       <Testimonials />
-      <Partners />
       <PlanCta />
     </>
   )
