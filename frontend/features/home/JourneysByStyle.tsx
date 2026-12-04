@@ -2,18 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import type { TourSummary, TourCategory } from '@/lib/content/types'
+import type { TourSummary } from '@/lib/content/types'
+import { journeyStyles, type JourneyStyle } from './journey-styles'
 import { TourCard } from '@/features/tours/TourCard'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { cn } from '@/lib/cn'
 
-const tabs: TourCategory[] = ['historic-north', 'cultural-south', 'combination', 'city', 'short', 'eastern']
-
-export function JourneysByStyle({ tours }: { tours: TourSummary[] }) {
+export function JourneysByStyle({ toursByStyle }: { toursByStyle: Record<JourneyStyle, TourSummary[]> }) {
   const t = useTranslations('Home.styles')
   const tc = useTranslations('Categories')
-  const [active, setActive] = useState<TourCategory>('historic-north')
-  const list = tours.filter((x) => x.category === active || (active === 'eastern' && x.category === 'desert')).slice(0, 3)
+  const [active, setActive] = useState<JourneyStyle>('historic-north')
+  const list = toursByStyle[active]
   const row = useRef<HTMLDivElement>(null)
 
   // Mobile carousel: start with the middle card centred (no-op when the row isn't scrollable).
@@ -28,7 +27,7 @@ export function JourneysByStyle({ tours }: { tours: TourSummary[] }) {
   return (
     <div>
       <div role="tablist" aria-label={t('tablist')} className="scrollbar-none -mx-5 mb-10 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
-        {tabs.map((c) => (
+        {journeyStyles.map((c) => (
           <button
             key={c}
             role="tab"

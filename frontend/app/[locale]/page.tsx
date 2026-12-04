@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { getTourCards } from '@/lib/content'
+import { getTourCards, type TourSummary } from '@/lib/content'
+import { journeyStyles, type JourneyStyle } from '@/features/home/journey-styles'
 import { HeroSlideshow } from '@/features/home/HeroSlideshow'
 import { Intro } from '@/features/home/Intro'
 import { FeaturedTours } from '@/features/home/FeaturedTours'
@@ -23,6 +24,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('Home.styles')
+  const tourCards = getTourCards(locale)
+  const toursByStyle = Object.fromEntries(
+    journeyStyles.map((style) => [
+      style,
+      tourCards
+        .filter((tour) => tour.category === style || (style === 'eastern' && tour.category === 'desert'))
+        .slice(0, 3),
+    ]),
+  ) as Record<JourneyStyle, TourSummary[]>
+
   return (
     <>
       <JsonLd data={organizationLd()} />
@@ -33,7 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="bg-paper py-24 sm:py-32">
         <div className="container-x">
           <SectionHeader align="center" kicker={t('kicker')} title={t.rich('title', { em: (c) => <Accent>{c}</Accent> })} lede={t('lede')} />
-          <JourneysByStyle tours={getTourCards(locale)} />
+          <JourneysByStyle toursByStyle={toursByStyle} />
         </div>
       </section>
       <FestivalsBand />
