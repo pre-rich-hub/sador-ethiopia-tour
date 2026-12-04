@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Check } from 'lucide-react'
 import { getFamilyTrip } from '@/lib/content'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { alternates, searchDescription } from '@/lib/seo'
 import { testimonials } from '@/content/testimonials'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -14,7 +14,7 @@ import { PlanCta } from '@/components/sections/PlanCta'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Family' })
-  return { title: t('metaTitle'), description: getFamilyTrip(locale).intro[0], alternates: alternates(locale, '/family-meeting-trip') }
+  return { title: t('metaTitle'), description: searchDescription(getFamilyTrip(locale).intro[0]), alternates: alternates(locale, '/family-meeting-trip') }
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ locale: string }> }) {

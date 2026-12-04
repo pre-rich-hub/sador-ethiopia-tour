@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Sador Ethiopia Tours — Private & Small-Group Journeys in Ethiopia",
-    "description": "Tailor-made tours of Ethiopia with a local Addis Ababa operator: Lalibela, Gondar, Axum, the Simien Mountains, the Omo Valley, the Danakil Depression and Ethiopia’s great festivals."
+    "title": "Ethiopia Tour Operator | Tailor-Made Tours | Sador Ethiopia Tours",
+    "description": "Plan a tailor-made Ethiopia tour with our local Addis Ababa team. Explore Lalibela, Gondar, Axum, the Simien Mountains, Omo Valley and Danakil."
   },
   "Common": {
     "skip": "Skip to content",
@@ -180,7 +180,7 @@
   "Home": {
     "partners": "Trusted partners",
     "hero": {
-      "title": "Make Memories",
+      "title": "Ethiopia Tours, Made for You",
       "body": "Private and small-group journeys across Ethiopia — from the rock-hewn churches of Lalibela to the Simien escarpment, the peoples of the Omo Valley and the lava lakes of the Danakil.",
       "ctaTours": "Explore our journeys",
       "ctaPlan": "Plan a tailor-made trip",
@@ -349,8 +349,8 @@
     "whatsapp": "Message us on WhatsApp"
   },
   "Tours": {
-    "metaTitle": "Ethiopia tours",
-    "metaDescription": "Thirty-one Ethiopia itineraries: Addis Ababa city tours, day trips, the Historic North, the Omo Valley, Harar, the Danakil and festival departures.",
+    "metaTitle": "Ethiopia Tours & Tour Packages",
+    "metaDescription": "Browse private Ethiopia tours, day trips and multi-day itineraries. Explore Lalibela, Gondar, the Simien Mountains, the Omo Valley and Danakil.",
     "kicker": "Journeys",
     "title": "Ethiopia tours",
     "lede": "City tours, short breaks and grand journeys — each one a starting point we’ll adapt to your dates, pace and interests.",
@@ -396,7 +396,8 @@
     "relatedTitle": "You might also like"
   },
   "Destinations": {
-    "metaTitle": "Ethiopia destinations",
+    "metaTitle": "Places to Visit in Ethiopia",
+    "metaDescription": "Explore Ethiopia’s historic sites, national parks and cultural destinations. Find places to visit and tours to match your itinerary.",
     "kicker": "Destinations",
     "title": "Where to go in Ethiopia",
     "lede": "Seven regions, each a world of its own. Explore the places we know and love — then let us join them into a journey.",
@@ -581,6 +582,7 @@
   },
   "Terms": {
     "title": "Terms & conditions",
+    "metaDescription": "Read the booking, payment, cancellation and travel terms for tours with Sador Ethiopia Tours.",
     "contents": "Contents",
     "questions": "Questions about these terms? Contact us at {email}."
   },

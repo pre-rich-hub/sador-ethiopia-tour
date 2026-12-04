@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getPlace, getPlaces, getRegion, getRegions, getTours, placesInRegion } from '@/lib/content'
 import { routing } from '@/i18n/routing'
-import { alternates } from '@/lib/seo'
+import { absolute, alternates, localePath, openGraph, searchDescription, twitterCard } from '@/lib/seo'
 import { img } from '@/lib/images'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
@@ -13,6 +13,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { TourCard } from '@/features/tours/TourCard'
 import { GallerySection } from '@/features/gallery/GallerySection'
 import { KeepExploring } from '@/features/destinations/KeepExploring'
+import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => getPlaces(locale).map((p) => ({ locale, region: p.region, place: p.slug })))
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: Props) {
   const { locale, region, place } = await params
   const p = getPlace(region, place, locale)
   if (!p) return {}
-  return { title: p.title, description: p.summary, alternates: alternates(locale, `/destinations/${region}/${place}`), openGraph: { images: [img(p.image)] } }
+  const description = searchDescription(p.summary)
+  return { title: p.title, description, alternates: alternates(locale, `/destinations/${region}/${place}`), openGraph: openGraph(locale, { title: p.title, description, image: img(p.image) }), twitter: twitterCard({ title: p.title, description, image: img(p.image) }) }
 }
 
 /** Tours whose itinerary mentions this place by name (matched on the English text). */
@@ -50,9 +52,16 @@ export default async function PlacePage({ params }: Props) {
   const more = inRegion.filter((x) => x.slug !== p.slug).slice(0, 6)
   const countByRegion = Object.fromEntries(getRegions(locale).map((x) => [x.slug, placesInRegion(x.slug, locale).length]))
   const related = toursVisiting(getPlace(region, place, 'en')!.title, region, locale)
+  const placeUrl = absolute(localePath(locale, `/destinations/${region}/${place}`))
 
   return (
     <>
+      <JsonLd data={breadcrumbLd([
+        { name: tn('home'), url: absolute(localePath(locale, '/')) },
+        { name: tn('destinations'), url: absolute(localePath(locale, '/destinations')) },
+        { name: tr(`${r.slug}.short`), url: absolute(localePath(locale, `/destinations/${region}`)) },
+        { name: p.title, url: placeUrl },
+      ])} />
       <PageHero
         image={p.image}
         kicker={tr(`${r.slug}.name`)}

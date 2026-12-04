@@ -4,10 +4,12 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { getPost, getPosts, posts } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { alternates, openGraph, searchDescription, twitterCard } from '@/lib/seo'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
 import { PlanCta } from '@/components/sections/PlanCta'
+import { absolute, localePath } from '@/lib/seo'
+import { blogPostingLd, breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
 
 
 export function generateStaticParams() {
@@ -20,11 +22,13 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const p = getPost(slug, locale)
   if (!p) return {}
+  const description = searchDescription(p.excerpt)
   return {
     title: p.title,
-    description: p.excerpt,
+    description,
     alternates: alternates(locale, `/blog/${slug}`),
-    openGraph: { type: 'article', publishedTime: p.date, authors: [p.author], images: [img(p.cover)] },
+    openGraph: openGraph(locale, { title: p.title, description, type: 'article', publishedTime: p.date, authors: [p.author], image: img(p.cover) }),
+    twitter: twitterCard({ title: p.title, description, image: img(p.cover) }),
   }
 }
 
@@ -37,9 +41,16 @@ export default async function PostPage({ params }: Props) {
   const tn = await getTranslations('Nav')
   const format = await getFormatter()
   const others = getPosts(locale).filter((x) => x.slug !== p.slug).slice(0, 3)
+  const postUrl = absolute(localePath(locale, `/blog/${slug}`))
 
   return (
     <>
+      <JsonLd data={blogPostingLd(p, postUrl)} />
+      <JsonLd data={breadcrumbLd([
+        { name: tn('home'), url: absolute(localePath(locale, '/')) },
+        { name: tn('blog'), url: absolute(localePath(locale, '/blog')) },
+        { name: p.title, url: postUrl },
+      ])} />
       <PageHero image={p.cover} kicker={t('kicker')} title={p.title} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('blog'), href: '/blog' }, { label: p.title }]}>
         <p className="text-sm text-cream/75">
           {t('by', { author: p.author })} · {format.dateTime(new Date(p.date), { dateStyle: 'long' })} · {t('minutes', { n: p.readingMinutes })}
