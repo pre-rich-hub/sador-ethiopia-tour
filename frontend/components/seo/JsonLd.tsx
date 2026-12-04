@@ -26,10 +26,16 @@ export function blogPostingLd(post: { title: string; excerpt: string; author: st
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
-    image: img(post.cover),
+    image: absolute(img(post.cover)),
     datePublished: post.date,
     author: { '@type': 'Person', name: post.author },
-    publisher: { '@id': `${site.url}#organization` },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${site.url}#organization`,
+      name: site.name,
+      url: site.url,
+      logo: { '@type': 'ImageObject', url: absolute('/brand/sador-logo.png') },
+    },
     mainEntityOfPage: url,
   }
 }
@@ -75,6 +81,12 @@ export const tourLd = (tour: Tour, url: string) => ({
     itemListElement: tour.itinerary.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title })),
   },
   ...(tour.price && {
-    offers: { '@type': 'Offer', price: tour.price.fromUsd, priceCurrency: 'USD', url, availability: 'https://schema.org/InStock' },
+    offers: {
+      '@type': 'Offer',
+      price: tour.price.fromUsd,
+      priceCurrency: 'USD',
+      url,
+      offeredBy: { '@id': `${site.url}#organization` },
+    },
   }),
 })
