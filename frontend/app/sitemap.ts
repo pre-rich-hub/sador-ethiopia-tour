@@ -4,6 +4,8 @@ import { activities, getPlaces, getTours, posts } from '@/lib/content'
 import { regions } from '@/content/regions'
 import { absolute, localePath } from '@/lib/seo'
 
+const sitemapUrl = (path: string) => absolute(path).replace(/\/$/, '')
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/', '/tours', '/destinations', '/activities', '/unesco-world-heritage-sites', '/about-ethiopia',
@@ -15,10 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((p) => `/blog/${p.slug}`),
   ]
   return paths.map((path) => ({
-    url: absolute(localePath(routing.defaultLocale, path)),
+    url: sitemapUrl(localePath(routing.defaultLocale, path)),
     alternates: { languages: Object.fromEntries([
-      ...routing.locales.map((l) => [l, absolute(localePath(l, path))]),
-      ['x-default', absolute(localePath(routing.defaultLocale, path))],
+      ...routing.locales.map((l) => [l, sitemapUrl(localePath(l, path))]),
+      ['x-default', sitemapUrl(localePath(routing.defaultLocale, path))],
     ]) },
   }))
 }
