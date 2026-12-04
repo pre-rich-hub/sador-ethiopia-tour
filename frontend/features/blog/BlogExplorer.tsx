@@ -6,7 +6,6 @@ import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { blogCategories, type BlogCategory } from '@/lib/content/types'
 import { img } from '@/lib/images'
 import { cn } from '@/lib/cn'
-import { Reveal } from '@/components/ui/Reveal'
 import { ExploreButton } from '@/components/ui/ExploreButton'
 
 export interface BlogCard {
@@ -79,7 +78,7 @@ export function BlogExplorer({
               </div>
               <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((p, i) => (
-                  <Reveal key={p.slug} delay={(i % 3) * 70} className="h-full">
+                  <div key={p.slug} data-reveal="" style={{ transitionDelay: `${(i % 3) * 70}ms` }} className="reveal h-full">
                     <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
                         <Image src={img(p.cover)} alt="" fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
@@ -91,7 +90,7 @@ export function BlogExplorer({
                         <ExploreButton label={labels.readMore} />
                       </div>
                     </Link>
-                  </Reveal>
+                  </div>
                 ))}
               </div>
             </div>

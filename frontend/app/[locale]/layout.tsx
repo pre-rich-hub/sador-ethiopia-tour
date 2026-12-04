@@ -7,6 +7,7 @@ import { DocumentShell } from '@/components/layout/DocumentShell'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { FloatingActions } from '@/components/layout/FloatingActions'
+import { RevealObserver } from '@/components/ui/RevealObserver'
 import { site } from '@/content/site'
 import { img } from '@/lib/images'
 import { openGraph, twitterCard } from '@/lib/seo'
@@ -59,6 +60,7 @@ export default async function LocaleLayout({
         <main id="main">{children}</main>
         <Footer />
         <FloatingActions />
+        <RevealObserver />
       </NextIntlClientProvider>
     </DocumentShell>
   )
