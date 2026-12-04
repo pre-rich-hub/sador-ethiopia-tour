@@ -1,4 +1,3 @@
-import { Suspense } from 'react'
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
 import { blogCategories, getPosts, type BlogCategory } from '@/lib/content'
 import { alternates } from '@/lib/seo'
@@ -36,18 +35,16 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
     <>
       <PageHero image="meskel-square-aerial" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('blog') }]} />
       <section className="container-x py-16 sm:py-24">
-        <Suspense>
-          <BlogExplorer
-            posts={cards}
-            labels={{
-              all: t('all'),
-              empty: t('empty'),
-              readMore: tc('readMore'),
-              categories: byCategory((category) => t(`categories.${category}`)),
-              counts: byCategory((category) => t('count', { n: posts.filter((post) => post.category === category).length })),
-            }}
-          />
-        </Suspense>
+        <BlogExplorer
+          posts={cards}
+          labels={{
+            all: t('all'),
+            empty: t('empty'),
+            readMore: tc('readMore'),
+            categories: byCategory((category) => t(`categories.${category}`)),
+            counts: byCategory((category) => t('count', { n: posts.filter((post) => post.category === category).length })),
+          }}
+        />
       </section>
     </>
   )

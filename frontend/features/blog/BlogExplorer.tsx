@@ -1,8 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { useSearchParams } from 'next/navigation'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { blogCategories, type BlogCategory } from '@/lib/content/types'
 import { img } from '@/lib/images'
@@ -30,11 +29,14 @@ export function BlogExplorer({
   posts: BlogCard[]
   labels: { all: string; readMore: string; empty: string; categories: Record<BlogCategory, string>; counts: Record<BlogCategory, string> }
 }) {
-  const params = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
-  const initial = params.get('category') as BlogCategory | null
-  const [filter, setFilter] = useState<Filter>(initial && blogCategories.includes(initial) ? initial : 'all')
+  const [filter, setFilter] = useState<Filter>('all')
+
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get('category') as BlogCategory | null
+    if (initial && blogCategories.includes(initial)) setFilter(initial)
+  }, [])
 
   const pick = (f: Filter) => {
     setFilter(f)
