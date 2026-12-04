@@ -89,7 +89,7 @@ export function Header() {
       {/* 2xl: a slightly wider bar so the wordmark, menu and buttons all fit. */}
       <div className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-20 2xl:max-w-[1440px]!">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={site.name}>
-          <Image src="/brand/sador-emblem.png" alt="" width={47} height={42} priority className="h-11 w-auto lg:h-12" />
+          <Image src="/brand/sador-emblem.png" alt="" width={47} height={42} className="h-11 w-auto lg:h-12" />
           {/* Script wordmark: dark on the solid bar, light over the hero photo. */}
           {/* Between xl and 2xl the menu needs the room, so only the emblem shows. */}
           <span className="contents xl:hidden 2xl:contents">
@@ -100,6 +100,7 @@ export function Header() {
             width={613}
             height={200}
             priority
+            fetchPriority="high"
             sizes="128px"
             className={cn('h-9 w-auto lg:h-10', solid && 'dark:hidden')}
           />
