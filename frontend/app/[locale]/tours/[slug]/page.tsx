@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const tour = getTour(slug, locale)
   if (!tour) return {}
-  const description = searchDescription(tour.teaser)
+  const description = searchDescription([tour.teaser, ...tour.overview].join(' '))
   return {
     title: tour.title,
     description,

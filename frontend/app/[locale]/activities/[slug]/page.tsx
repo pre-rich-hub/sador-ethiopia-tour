@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const a = getActivity(slug, locale)
   if (!a) return {}
-  const description = searchDescription(a.body.join(' '))
+  const description = searchDescription([a.summary, ...a.body].join(' '))
   return { title: a.title, description, alternates: alternates(locale, `/activities/${slug}`), openGraph: openGraph(locale, { title: a.title, description, image: img(a.image) }), twitter: twitterCard({ title: a.title, description, image: img(a.image) }) }
 }
 
