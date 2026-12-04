@@ -100,10 +100,11 @@ export function Header() {
             width={613}
             height={200}
             priority
+            sizes="128px"
             className={cn('h-9 w-auto lg:h-10', solid && 'dark:hidden')}
           />
           {solid && (
-            <Image src="/brand/sador-wordmark-white.png" alt="" width={613} height={200} priority className="hidden h-9 w-auto lg:h-10 dark:block" />
+            <Image src="/brand/sador-wordmark-white.png" alt="" width={613} height={200} priority sizes="128px" className="hidden h-9 w-auto lg:h-10 dark:block" />
           )}
           </span>
         </Link>
