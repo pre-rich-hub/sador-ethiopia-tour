@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Briefcase, Bus, Car, Check, Crown, Gauge, Hotel, Info, Map, Mountain, PlaneLanding, Presentation, Users } from 'lucide-react'
 import { fleet, fleetCredits } from '@/content/fleet'
-import { alternates, socialMetadata } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'CarRental' })
   const title = t('metaTitle')
-  const description = t('lede')
+  const description = searchDescription(t('lede'))
   return { title, description, alternates: alternates(locale, '/car-rental'), ...socialMetadata(locale, '/car-rental', { title, description }) }
 }
 

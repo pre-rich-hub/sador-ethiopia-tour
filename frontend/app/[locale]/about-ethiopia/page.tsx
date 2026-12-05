@@ -49,7 +49,7 @@ export default async function AboutEthiopiaPage({ params }: { params: Promise<{ 
         <section key={s.id} className={cn('py-16 sm:py-24', i % 2 === 0 && 'bg-sand-deep/50')}>
           <div className={cn('container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-20', i % 2 && 'lg:[&>*:first-child]:order-2')}>
             <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] sm:aspect-[4/3] lg:aspect-[4/5]">
-              <Image src={img(s.image)} alt="" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+              <Image src={img(s.image)} alt={s.title} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
             </Reveal>
             <Reveal>
               <h2 className="text-4xl leading-tight sm:text-5xl">{s.title}</h2>

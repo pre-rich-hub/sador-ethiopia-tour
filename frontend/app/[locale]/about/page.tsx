@@ -169,7 +169,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="relative overflow-hidden bg-night text-cream">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[22rem]">
-            <Image src={img('family-reunion')} alt="" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            <Image src={img('family-reunion')} alt={t('heritageTitle')} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <Reveal className="px-5 py-20 sm:px-12 sm:py-24 lg:px-16">
             <p className="kicker text-cream/70">{t('heritageKicker')}</p>

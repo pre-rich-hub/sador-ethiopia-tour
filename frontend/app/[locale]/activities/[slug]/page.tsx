@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const a = getActivity(slug, locale)
   if (!a) return {}
-  const description = searchDescription([a.summary, ...a.body].join(' '))
+  const description = searchDescription(a.body.join(' '))
   return { title: a.title, description, alternates: alternates(locale, `/activities/${slug}`), ...socialMetadata(locale, `/activities/${slug}`, { title: a.title, description, image: { url: img(a.image), alt: a.title } }) }
 }
 
@@ -82,7 +82,7 @@ export default async function ActivityPage({ params }: Props) {
                 <li key={s.slug}>
                   <Link href={`/activities/${s.slug}`} className="group grid grid-cols-[76px_1fr] items-center gap-4">
                     <div className="relative aspect-square overflow-hidden rounded-xl">
-                      <Image src={img(s.image)} alt="" fill sizes="76px" className="object-cover" />
+                      <Image src={img(s.image)} alt={s.title} fill sizes="76px" className="object-cover" />
                     </div>
                     <span className="font-serif text-lg leading-tight group-hover:text-ink/70">{s.title}</span>
                   </Link>

@@ -24,13 +24,14 @@ export function alternates(locale: string, path: string) {
       ...routing.locales.map((l) => [l, localePath(l, path)]),
       ['x-default', localePath(routing.defaultLocale, path)],
     ]),
+    types: { 'application/rss+xml': '/feed.xml' },
   }
 }
 
 export const absolute = (path: string) => new URL(path, site.url).toString()
 
 /** Keep metadata summaries concise while preserving the full page copy. */
-export function searchDescription(text: string, maxLength = 170) {
+export function searchDescription(text: string, maxLength = 160) {
   const clean = text.replace(/\s+/g, ' ').trim()
   const sentenceEnd = clean.search(/(?<=[.!?])\s/)
   const sentence = sentenceEnd >= 90 ? clean.slice(0, sentenceEnd) : clean

@@ -41,7 +41,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
           <p className="kicker text-muted">{t('expectKicker')}</p>
           <p className="mt-5 text-lg leading-relaxed text-muted">{c.expect}</p>
           <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[2rem]">
-            <Image src={img('family-group')} alt="" fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
+            <Image src={img('family-group')} alt={t('expectKicker')} fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
           </div>
         </Reveal>
       </section>

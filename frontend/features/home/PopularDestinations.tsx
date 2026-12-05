@@ -36,7 +36,7 @@ export function PopularDestinations() {
               <Link href={`/destinations/${p.region}/${p.place}`} className="absolute inset-0 flex flex-col justify-end p-5 text-cream md:p-6">
                 <Image
                   src={img(`popular/${p.key}`)}
-                  alt=""
+                  alt={t(`names.${p.key}`)}
                   fill
                   sizes="(max-width:768px) 100vw, (max-width:1024px) 50vw, 25vw"
                   className="-z-20 object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"

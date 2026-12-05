@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { getTour, getTours } from '@/lib/content'
 import { site } from '@/content/site'
-import { alternates, socialMetadata } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { EnquiryForm } from '@/features/enquiry/EnquiryForm'
@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Contact' })
   const title = t('metaTitle')
-  const description = t('lede')
+  const description = searchDescription(t('lede'))
   return { title, description, alternates: alternates(locale, '/contact'), ...socialMetadata(locale, '/contact', { title, description }) }
 }
 

@@ -102,7 +102,7 @@ export default async function PlacePage({ params }: Props) {
               <li key={m.slug}>
                 <Link href={`/destinations/${r.slug}/${m.slug}`} className="group grid grid-cols-[84px_1fr] items-center gap-4">
                   <div className="relative aspect-square overflow-hidden rounded-xl">
-                    <Image src={img(m.image)} alt="" fill sizes="84px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <Image src={img(m.image)} alt={m.title} fill sizes="84px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
                   </div>
                   <span className="font-serif text-lg leading-tight group-hover:text-ink/70">{m.title}</span>
                 </Link>

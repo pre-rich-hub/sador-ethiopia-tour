@@ -81,7 +81,7 @@ export function BlogExplorer({
                   <div key={p.slug} data-reveal="" style={{ transitionDelay: `${(i % 3) * 70}ms` }} className="reveal h-full">
                     <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
-                        <Image src={img(p.cover)} alt="" fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                        <Image src={img(p.cover)} alt={p.title} fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                       </div>
                       <p className="mt-5 text-xs text-muted">{p.meta}</p>
                       <h3 className="mt-2 font-serif text-2xl leading-tight group-hover:text-ink/70">{p.title}</h3>

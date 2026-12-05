@@ -27,7 +27,7 @@ export function FestivalsBand() {
             <Reveal key={f.key} delay={i * 80}>
               <Link href={f.href} className="group block">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem]">
-                  <Image src={img(f.image)} alt="" fill sizes="(max-width:640px) 100vw, 25vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                  <Image src={img(f.image)} alt={t(`items.${f.key}.name`)} fill sizes="(max-width:640px) 100vw, 25vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-night via-night/20 to-transparent" />
                   <div className="absolute left-1/2 top-5 -translate-x-1/2 rounded-full bg-sun px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-night">
                     {t(`items.${f.key}.when`)}

@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getActivities, activityGroups } from '@/lib/content'
 import { img } from '@/lib/images'
-import { absolute, alternates, localePath, socialMetadata } from '@/lib/seo'
+import { absolute, alternates, localePath, searchDescription, socialMetadata } from '@/lib/seo'
 import { JsonLd, itemListLd } from '@/components/seo/JsonLd'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Activities' })
   const title = t('metaTitle')
-  const description = t('lede')
+  const description = searchDescription(t('lede'))
   return { title, description, alternates: alternates(locale, '/activities'), ...socialMetadata(locale, '/activities', { title, description }) }
 }
 
@@ -55,7 +55,7 @@ export default async function ActivitiesPage({ params }: { params: Promise<{ loc
                 {list.map((a, i) => (
                   <Reveal key={a.slug} delay={(i % 3) * 70}>
                     <Link href={`/activities/${a.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[2rem] text-cream">
-                      <Image src={img(a.image)} alt="" fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+                      <Image src={img(a.image)} alt={a.title} fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                       <div className="absolute inset-0 bg-gradient-to-t from-night via-night/25 to-transparent" />
                       <div className="absolute inset-x-6 bottom-6">
                         <h3 className="font-serif text-3xl leading-tight">{a.title}</h3>

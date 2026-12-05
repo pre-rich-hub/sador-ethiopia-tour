@@ -39,7 +39,11 @@ export default async function PostPage({ params }: Props) {
   const t = await getTranslations('Blog')
   const tn = await getTranslations('Nav')
   const format = await getFormatter()
-  const others = getPosts(locale).filter((x) => x.slug !== p.slug).slice(0, 3)
+  // Same-category posts first: keeps the "more from the journal" links relevant.
+  const others = getPosts(locale)
+    .filter((x) => x.slug !== p.slug)
+    .sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category))
+    .slice(0, 3)
   const postUrl = absolute(localePath(locale, `/blog/${slug}`))
 
   return (
@@ -60,7 +64,7 @@ export default async function PostPage({ params }: Props) {
           {p.blocks.map((b, i) =>
             b.type === 'img' ? (
               <figure key={i} className="relative my-10 aspect-[3/2] overflow-hidden rounded-[1.75rem] sm:aspect-[21/9]">
-                <Image src={img(b.src)} alt="" fill sizes="(max-width:1320px) 100vw, 1320px" className="object-cover" />
+                <Image src={img(b.src)} alt={p.title} fill sizes="(max-width:1320px) 100vw, 1320px" className="object-cover" />
               </figure>
             ) : b.type === 'h' ? (
               <h2 key={i}>{b.text}</h2>
@@ -84,7 +88,7 @@ export default async function PostPage({ params }: Props) {
             {others.map((o) => (
               <Link key={o.slug} href={`/blog/${o.slug}`} className="group">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-                  <Image src={img(o.cover)} alt="" fill sizes="33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={img(o.cover)} alt={o.title} fill sizes="33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <h3 className="mt-4 font-serif text-xl leading-snug group-hover:text-ink/70">{o.title}</h3>
               </Link>
