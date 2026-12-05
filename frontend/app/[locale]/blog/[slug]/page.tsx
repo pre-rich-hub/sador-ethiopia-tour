@@ -88,7 +88,7 @@ export default async function PostPage({ params }: Props) {
             {others.map((o) => (
               <Link key={o.slug} href={`/blog/${o.slug}`} className="group">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem]">
-                  <Image src={img(o.cover)} alt={o.title} fill sizes="33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={img(o.cover)} alt={o.title} fill sizes="(max-width:640px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <h3 className="mt-4 font-serif text-xl leading-snug group-hover:text-ink/70">{o.title}</h3>
               </Link>

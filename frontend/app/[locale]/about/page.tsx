@@ -53,10 +53,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <Image src={img('travellers-dinner')} alt={t('img1')} fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-[2rem]">
-            <Image src={img('family-group')} alt="" fill sizes="25vw" className="object-cover" />
+            <Image src={img('family-group')} alt="" fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-[2rem]">
-            <Image src={img('travellers-lalibela')} alt="" fill sizes="25vw" className="object-cover" />
+            <Image src={img('travellers-lalibela')} alt="" fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover" />
           </div>
         </Reveal>
       </section>

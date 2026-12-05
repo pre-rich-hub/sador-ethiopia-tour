@@ -24,7 +24,17 @@ export function Footer() {
 
   return (
     // Deep green with the illustrated Ethiopian skyline from the original Sador site along the bottom.
-    <footer style={{ backgroundImage: `url(${img('footer-skyline')})` }} className="relative overflow-hidden bg-[#032d23] bg-[length:auto_230px] bg-bottom sm:bg-[length:100%_auto] bg-no-repeat text-cream">
+    <footer className="relative overflow-hidden bg-[#032d23] text-cream">
+      {/* Lazy responsive image instead of a CSS background: it defers until the
+          footer is near the viewport and gets AVIF/WebP from the optimizer. */}
+      <Image
+        src={img('footer-skyline')}
+        alt=""
+        width={0}
+        height={0}
+        sizes="100vw"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[230px] w-full object-cover object-bottom"
+      />
       <SunArc className="absolute -right-24 top-40 w-[520px] opacity-[0.07]" />
       <div className="relative border-b border-cream/10">
         <div className="container-x grid items-center gap-8 py-12 lg:grid-cols-[auto_1fr_auto] lg:gap-16">
