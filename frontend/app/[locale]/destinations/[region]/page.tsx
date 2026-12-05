@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { regions } from '@/content/regions'
 import { getRegion, placesInRegion, toursInRegion } from '@/lib/content'
 import { routing } from '@/i18n/routing'
-import { absolute, alternates, localePath, openGraph, searchDescription, twitterCard } from '@/lib/seo'
+import { absolute, alternates, localePath, searchDescription, socialMetadata } from '@/lib/seo'
 import { img } from '@/lib/images'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -11,7 +11,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { PlaceCard } from '@/features/destinations/PlaceCard'
 import { TourCard } from '@/features/tours/TourCard'
 import { PlanCta } from '@/components/sections/PlanCta'
-import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd, JsonLd, touristDestinationLd } from '@/components/seo/JsonLd'
 
 
 export function generateStaticParams() {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'Regions' })
   const title = t(`${r.slug}.name`)
   const description = searchDescription(r.intro[0])
-  return { title, description, alternates: alternates(locale, `/destinations/${r.slug}`), openGraph: openGraph(locale, { title, description, image: img(r.image) }), twitter: twitterCard({ title, description, image: img(r.image) }) }
+  return { title, description, alternates: alternates(locale, `/destinations/${r.slug}`), ...socialMetadata(locale, `/destinations/${r.slug}`, { title, description, image: { url: img(r.image), alt: title } }) }
 }
 
 export default async function RegionPage({ params }: Props) {
@@ -51,6 +51,7 @@ export default async function RegionPage({ params }: Props) {
         { name: tn('destinations'), url: absolute(localePath(locale, '/destinations')) },
         { name: regionTitle, url: regionUrl },
       ])} />
+      <JsonLd data={touristDestinationLd({ name: regionTitle, description: r.intro[0], image: r.image, url: regionUrl })} />
       <PageHero
         image={r.image}
         kicker={tr(`${r.slug}.tagline`)}

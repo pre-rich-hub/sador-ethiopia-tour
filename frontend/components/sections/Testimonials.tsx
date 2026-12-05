@@ -1,9 +1,6 @@
-'use client'
-
-import { useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { useTranslations } from 'next-intl'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
 import { faStar } from '@fortawesome/free-solid-svg-icons'
 import { testimonials, type Testimonial } from '@/content/testimonials'
 import { tripadvisor } from '@/content/tripadvisor'
@@ -11,6 +8,7 @@ import { google } from '@/content/google'
 import { GoogleMark, TripadvisorMark } from '@/components/ui/SocialIcons'
 import { img } from '@/lib/images'
 import { cn } from '@/lib/cn'
+import { ReviewScrollButtons } from './ReviewScrollButtons'
 
 const avatarColours = ['bg-[#7e57c2]', 'bg-acacia', 'bg-clay', 'bg-[#2f6f8f]', 'bg-sun-deep']
 // Small destination photos placed between the review cards.
@@ -29,9 +27,21 @@ function Stars({ label, className }: { label: string; className?: string }) {
   )
 }
 
-function ReviewCard({ review: r, index, fallback }: { review: Testimonial; index: number; fallback?: string }) {
-  const t = useTranslations('Home.reviews')
-  const [open, setOpen] = useState(false)
+function ReviewCard({
+  review,
+  index,
+  fallback,
+  readMore,
+  readLess,
+  originalReview,
+}: {
+  review: Testimonial
+  index: number
+  fallback?: string
+  readMore: string
+  readLess: string
+  originalReview: string
+}) {
   return (
     <article className="flex h-full flex-col">
       <header className="flex items-center gap-3.5">
@@ -41,32 +51,31 @@ function ReviewCard({ review: r, index, fallback }: { review: Testimonial; index
             avatarColours[index % avatarColours.length],
           )}
         >
-          {r.name[0]}
+          {review.name[0]}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-lg font-semibold">{r.name}</p>
+          <p className="truncate text-lg font-semibold">{review.name}</p>
           <p className="truncate text-[0.95rem] text-muted">
-            {[r.country, r.trip].filter(Boolean).join(' · ') || fallback}
+            {[review.country, review.trip].filter(Boolean).join(' · ') || fallback}
           </p>
         </div>
       </header>
-      <blockquote lang={r.lang} className={cn('mt-5 text-[1.1rem] leading-[1.6] text-ink/90', !open && 'line-clamp-4')}>{r.quote}</blockquote>
-      <p className="mt-2 text-xs text-muted">{t('originalReview')}</p>
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="mt-auto w-fit pt-6 text-[0.95rem] font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
-      >
-        {open ? t('readLess') : t('readMore')}
-      </button>
+      <details className="review-disclosure mt-5">
+        <summary className="cursor-pointer list-none text-[1.1rem] leading-[1.6] text-ink/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun">
+          <blockquote lang={review.lang} className="review-preview line-clamp-4">{review.quote}</blockquote>
+          <span className="review-more mt-6 inline-block text-[0.95rem] font-medium text-muted underline-offset-4 hover:text-ink hover:underline">{readMore}</span>
+          <span className="review-less mt-6 text-[0.95rem] font-medium text-muted underline-offset-4 hover:text-ink hover:underline">{readLess}</span>
+        </summary>
+        <blockquote lang={review.lang} className="review-full text-[1.1rem] leading-[1.6] text-ink/90">{review.quote}</blockquote>
+      </details>
+      <p className="mt-2 text-xs text-muted">{originalReview}</p>
     </article>
   )
 }
 
 type Source = 'tripadvisor' | 'google'
 
-/** Both review sites, stacked: each row has its own score on the left and its reviews on the right. */
+/** Both review sites, stacked: each row has its own score on the left and reviews on the right. */
 export function Testimonials() {
   return (
     <section className="border-t border-line bg-paper py-20 sm:py-28">
@@ -78,28 +87,20 @@ export function Testimonials() {
   )
 }
 
-function ReviewRow({ source }: { source: Source }) {
-  const t = useTranslations('Home.reviews')
-  const track = useRef<HTMLUListElement>(null)
-  const scroll = (dir: 1 | -1) => {
-    const el = track.current
-    if (!el) return
-    const slide = el.querySelector('li')
-    el.scrollBy({ left: dir * (slide ? slide.getBoundingClientRect().width + 32 : el.clientWidth * 0.8), behavior: 'smooth' })
-  }
-
+async function ReviewRow({ source }: { source: Source }) {
+  const t = await getTranslations('Home.reviews')
   const isGoogle = source === 'google'
   const url = isGoogle ? google.url : tripadvisor.url
   const reviews = isGoogle ? google.reviews : testimonials
-  const link = (c: React.ReactNode) => (
+  const listId = `${source}-reviews`
+  const link = (children: ReactNode) => (
     <a href={url} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4 hover:text-sun-deep">
-      {c}
+      {children}
     </a>
   )
 
   return (
     <div className="grid gap-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
-      {/* Overall score on this review site */}
       <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">{t('kicker')}</p>
         <p className="mt-5 font-sans text-4xl font-black uppercase tracking-tight sm:text-[2.6rem]">{t('excellent')}</p>
@@ -126,41 +127,29 @@ function ReviewRow({ source }: { source: Source }) {
         </a>
       </div>
 
-      {/* Review carousel */}
       <div className="relative min-w-0">
-        <ul
-          ref={track}
-          className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0"
-        >
-          {reviews.map((r, i) => (
-            <li key={r.name} className="flex w-[82vw] shrink-0 snap-start gap-8 sm:w-auto">
+        <ul id={listId} className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0">
+          {reviews.map((review, i) => (
+            <li key={review.name} className="flex w-[82vw] shrink-0 snap-start gap-8 sm:w-auto">
               {i > 0 && (
                 <div className="relative mt-[7.5rem] hidden size-[7.5rem] shrink-0 overflow-hidden rounded-xl sm:block">
                   <Image src={img(photos[(i - 1 + (isGoogle ? 3 : 0)) % photos.length])} alt="" fill sizes="120px" className="object-cover" />
                 </div>
               )}
               <div className="w-full sm:w-[17rem] lg:w-[16.5rem] xl:w-[17.5rem]">
-                <ReviewCard review={r} index={i + (isGoogle ? 2 : 0)} fallback={isGoogle ? t('googleReview') : undefined} />
+                <ReviewCard
+                  review={review}
+                  index={i + (isGoogle ? 2 : 0)}
+                  fallback={isGoogle ? t('googleReview') : undefined}
+                  readMore={t('readMore')}
+                  readLess={t('readLess')}
+                  originalReview={t('originalReview')}
+                />
               </div>
             </li>
           ))}
         </ul>
-        <button
-          type="button"
-          onClick={() => scroll(-1)}
-          aria-label={t('prev')}
-          className="absolute -left-5 top-[9.5rem] hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink shadow-md ring-1 ring-line hover:bg-sand sm:grid"
-        >
-          <ChevronLeft className="size-5" />
-        </button>
-        <button
-          type="button"
-          onClick={() => scroll(1)}
-          aria-label={t('next')}
-          className="absolute -right-5 top-[9.5rem] hidden size-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink shadow-md ring-1 ring-line hover:bg-sand sm:grid"
-        >
-          <ChevronRight className="size-5" />
-        </button>
+        <ReviewScrollButtons listId={listId} previousLabel={t('prev')} nextLabel={t('next')} />
       </div>
     </div>
   )

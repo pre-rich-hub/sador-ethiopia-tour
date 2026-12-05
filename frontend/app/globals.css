@@ -232,6 +232,22 @@
   transform: none;
 }
 
+.review-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.review-disclosure .review-full,
+.review-disclosure .review-less {
+  display: none;
+}
+.review-disclosure[open] .review-preview,
+.review-disclosure[open] .review-more {
+  display: none;
+}
+.review-disclosure[open] .review-full,
+.review-disclosure[open] .review-less {
+  display: block;
+}
+
 .field {
   width: 100%;
   border-radius: 0.9rem;

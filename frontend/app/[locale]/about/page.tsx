@@ -4,7 +4,7 @@ import { ArrowUpRight, MapPin } from 'lucide-react'
 import { getAbout } from '@/lib/content'
 import { img } from '@/lib/images'
 import { site } from '@/content/site'
-import { alternates, searchDescription } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -15,7 +15,9 @@ import { PlanCta } from '@/components/sections/PlanCta'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'About' })
-  return { title: t('metaTitle'), description: searchDescription(getAbout(locale).intro[0]), alternates: alternates(locale, '/about') }
+  const title = t('metaTitle')
+  const description = searchDescription(getAbout(locale).intro[0])
+  return { title, description, alternates: alternates(locale, '/about'), ...socialMetadata(locale, '/about', { title, description }) }
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -51,10 +53,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <Image src={img('travellers-dinner')} alt={t('img1')} fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-[2rem]">
-            <Image src={img('family-group')} alt="" fill sizes="25vw" className="object-cover" />
+            <Image src={img('family-group')} alt="" fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover" />
           </div>
           <div className="relative aspect-square overflow-hidden rounded-[2rem]">
-            <Image src={img('travellers-lalibela')} alt="" fill sizes="25vw" className="object-cover" />
+            <Image src={img('travellers-lalibela')} alt="" fill sizes="(max-width:1024px) 50vw, 25vw" className="object-cover" />
           </div>
         </Reveal>
       </section>
@@ -167,7 +169,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="relative overflow-hidden bg-night text-cream">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[22rem]">
-            <Image src={img('family-reunion')} alt="" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            <Image src={img('family-reunion')} alt={t('heritageTitle')} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <Reveal className="px-5 py-20 sm:px-12 sm:py-24 lg:px-16">
             <p className="kicker text-cream/70">{t('heritageKicker')}</p>

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { activities, getActivities, getActivity, getTours } from '@/lib/content'
 import { routing } from '@/i18n/routing'
-import { absolute, alternates, localePath, openGraph, searchDescription, twitterCard } from '@/lib/seo'
+import { absolute, alternates, localePath, searchDescription, socialMetadata } from '@/lib/seo'
 import { img } from '@/lib/images'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
@@ -11,7 +11,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { TourCard } from '@/features/tours/TourCard'
 import { PlanCta } from '@/components/sections/PlanCta'
-import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd, JsonLd, touristAttractionLd } from '@/components/seo/JsonLd'
 
 
 export function generateStaticParams() {
@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const a = getActivity(slug, locale)
   if (!a) return {}
-  const description = searchDescription(a.summary)
-  return { title: a.title, description, alternates: alternates(locale, `/activities/${slug}`), openGraph: openGraph(locale, { title: a.title, description, image: img(a.image) }), twitter: twitterCard({ title: a.title, description, image: img(a.image) }) }
+  const description = searchDescription(a.body.join(' '))
+  return { title: a.title, description, alternates: alternates(locale, `/activities/${slug}`), ...socialMetadata(locale, `/activities/${slug}`, { title: a.title, description, image: { url: img(a.image), alt: a.title } }) }
 }
 
 const TOUR_MATCH: Record<string, string[]> = {
@@ -61,6 +61,7 @@ export default async function ActivityPage({ params }: Props) {
         { name: tn('exp.activities'), url: absolute(localePath(locale, '/activities')) },
         { name: a.title, url: activityUrl },
       ])} />
+      <JsonLd data={touristAttractionLd({ name: a.title, description: a.summary, image: a.image, url: activityUrl })} />
       <PageHero
         image={a.image}
         kicker={t(`groups.${a.category}`)}
@@ -81,7 +82,7 @@ export default async function ActivityPage({ params }: Props) {
                 <li key={s.slug}>
                   <Link href={`/activities/${s.slug}`} className="group grid grid-cols-[76px_1fr] items-center gap-4">
                     <div className="relative aspect-square overflow-hidden rounded-xl">
-                      <Image src={img(s.image)} alt="" fill sizes="76px" className="object-cover" />
+                      <Image src={img(s.image)} alt={s.title} fill sizes="76px" className="object-cover" />
                     </div>
                     <span className="font-serif text-lg leading-tight group-hover:text-ink/70">{s.title}</span>
                   </Link>

@@ -40,7 +40,7 @@ export async function KeepExploring({ place, inRegion, regions, countByRegion }:
                   href={`/destinations/${p.region}/${p.slug}`}
                   className="group relative isolate flex h-60 flex-col justify-end overflow-hidden rounded-[1.75rem] p-7 text-cream sm:h-72"
                 >
-                  <Image src={img(p.image)} alt="" fill sizes="(max-width:768px) 100vw, 50vw" className="-z-20 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
+                  <Image src={img(p.image)} alt={p.title} fill sizes="(max-width:768px) 100vw, 50vw" className="-z-20 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
                   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/90 via-night/40 to-transparent" />
                   <span className={cn('inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-cream/75', n === 1 && 'md:flex-row-reverse md:self-end')}>
                     <Icon className="size-4" />
@@ -67,7 +67,7 @@ export async function KeepExploring({ place, inRegion, regions, countByRegion }:
               href={`/destinations/${r.slug}`}
               className="group relative isolate flex aspect-[3/4] w-[46vw] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-2xl p-4 text-cream sm:w-auto"
             >
-              <Image src={img(r.image)} alt="" fill sizes="(max-width:640px) 46vw, (max-width:1024px) 33vw, 16vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src={img(r.image)} alt={tr(`${r.slug}.name`)} fill sizes="(max-width:640px) 46vw, (max-width:1024px) 33vw, 16vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/85 via-night/20 to-transparent" />
               <span className="font-serif text-lg leading-tight">{tr(`${r.slug}.short`)}</span>
               <span className="mt-0.5 text-xs text-cream/70">{t('placeCount', { count: countByRegion[r.slug] ?? 0 })}</span>

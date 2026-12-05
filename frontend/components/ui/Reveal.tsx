@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react'
+import type { ElementType, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 export function Reveal({
@@ -14,30 +14,11 @@ export function Reveal({
   delay?: number
   as?: ElementType
 }) {
-  const ref = useRef<HTMLElement | null>(null)
-  const [shown, setShown] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true)
-          io.disconnect()
-        }
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
   return (
     <Tag
-      ref={ref}
+      data-reveal=""
       style={{ transitionDelay: `${delay}ms` }}
-      className={cn('reveal', shown && 'is-visible', className)}
+      className={cn('reveal', className)}
     >
       {children}
     </Tag>
