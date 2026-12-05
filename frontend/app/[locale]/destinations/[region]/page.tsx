@@ -11,7 +11,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { PlaceCard } from '@/features/destinations/PlaceCard'
 import { TourCard } from '@/features/tours/TourCard'
 import { PlanCta } from '@/components/sections/PlanCta'
-import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd, JsonLd, touristDestinationLd } from '@/components/seo/JsonLd'
 
 
 export function generateStaticParams() {
@@ -51,6 +51,7 @@ export default async function RegionPage({ params }: Props) {
         { name: tn('destinations'), url: absolute(localePath(locale, '/destinations')) },
         { name: regionTitle, url: regionUrl },
       ])} />
+      <JsonLd data={touristDestinationLd({ name: regionTitle, description: r.intro[0], image: r.image, url: regionUrl })} />
       <PageHero
         image={r.image}
         kicker={tr(`${r.slug}.tagline`)}

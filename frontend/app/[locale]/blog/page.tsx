@@ -1,6 +1,7 @@
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
 import { blogCategories, getPosts, type BlogCategory } from '@/lib/content'
-import { alternates, socialMetadata } from '@/lib/seo'
+import { absolute, alternates, localePath, socialMetadata } from '@/lib/seo'
+import { JsonLd, itemListLd } from '@/components/seo/JsonLd'
 import { PageHero } from '@/components/ui/PageHero'
 import { BlogExplorer, type BlogCard } from '@/features/blog/BlogExplorer'
 
@@ -35,6 +36,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
 
   return (
     <>
+      <JsonLd data={itemListLd(t('title'), posts.map((post) => ({ name: post.title, url: absolute(localePath(locale, `/blog/${post.slug}`)) })))} />
       <PageHero image="meskel-square-aerial" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('blog') }]} />
       <section className="container-x py-16 sm:py-24">
         <BlogExplorer

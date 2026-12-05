@@ -44,7 +44,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={blogPostingLd(p, postUrl)} />
+      <JsonLd data={blogPostingLd(p, postUrl, locale)} />
       <JsonLd data={breadcrumbLd([
         { name: tn('home'), url: absolute(localePath(locale, '/')) },
         { name: tn('blog'), url: absolute(localePath(locale, '/blog')) },

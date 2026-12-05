@@ -11,7 +11,7 @@ import { WhySador } from '@/features/home/WhySador'
 import { Testimonials } from '@/components/sections/Testimonials'
 import { PlanCta } from '@/components/sections/PlanCta'
 import { SectionHeader, Accent } from '@/components/ui/SectionHeader'
-import { JsonLd, organizationLd } from '@/components/seo/JsonLd'
+import { JsonLd, siteLd } from '@/components/seo/JsonLd'
 import { alternates, socialMetadata } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -43,7 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <JsonLd data={organizationLd()} />
+      <JsonLd data={siteLd()} />
       <HeroSlideshow />
       <Intro />
       <FeaturedTours />

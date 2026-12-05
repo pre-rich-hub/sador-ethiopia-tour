@@ -11,7 +11,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { TourCard } from '@/features/tours/TourCard'
 import { PlanCta } from '@/components/sections/PlanCta'
-import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd, JsonLd, touristAttractionLd } from '@/components/seo/JsonLd'
 
 
 export function generateStaticParams() {
@@ -61,6 +61,7 @@ export default async function ActivityPage({ params }: Props) {
         { name: tn('exp.activities'), url: absolute(localePath(locale, '/activities')) },
         { name: a.title, url: activityUrl },
       ])} />
+      <JsonLd data={touristAttractionLd({ name: a.title, description: a.summary, image: a.image, url: activityUrl })} />
       <PageHero
         image={a.image}
         kicker={t(`groups.${a.category}`)}

@@ -13,7 +13,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink'
 import { TourCard } from '@/features/tours/TourCard'
 import { GallerySection } from '@/features/gallery/GallerySection'
 import { KeepExploring } from '@/features/destinations/KeepExploring'
-import { breadcrumbLd, JsonLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd, JsonLd, touristAttractionLd } from '@/components/seo/JsonLd'
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => getPlaces(locale).map((p) => ({ locale, region: p.region, place: p.slug })))
@@ -62,6 +62,14 @@ export default async function PlacePage({ params }: Props) {
         { name: tr(`${r.slug}.short`), url: absolute(localePath(locale, `/destinations/${region}`)) },
         { name: p.title, url: placeUrl },
       ])} />
+      <JsonLd data={touristAttractionLd({
+        name: p.title,
+        description: p.summary,
+        image: p.image,
+        url: placeUrl,
+        region: tr(`${r.slug}.name`),
+        containedIn: { name: tr(`${r.slug}.name`), url: absolute(localePath(locale, `/destinations/${region}`)) },
+      })} />
       <PageHero
         image={p.image}
         kicker={tr(`${r.slug}.name`)}
