@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getRegions, placesInRegion, toursInRegion } from '@/lib/content'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { alternates, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -13,7 +13,9 @@ import { cn } from '@/lib/cn'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Destinations' })
-  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternates(locale, '/destinations') }
+  const title = t('metaTitle')
+  const description = t('metaDescription')
+  return { title, description, alternates: alternates(locale, '/destinations'), ...socialMetadata(locale, '/destinations', { title, description }) }
 }
 
 export default async function DestinationsPage({ params }: { params: Promise<{ locale: string }> }) {

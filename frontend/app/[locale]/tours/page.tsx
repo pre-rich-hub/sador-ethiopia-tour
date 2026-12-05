@@ -5,12 +5,14 @@ import { PageHero } from '@/components/ui/PageHero'
 import { TourExplorer } from '@/features/tours/TourExplorer'
 import { PlanCta } from '@/components/sections/PlanCta'
 
-import { alternates } from '@/lib/seo'
+import { alternates, socialMetadata } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Tours' })
-  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternates(locale, '/tours') }
+  const title = t('metaTitle')
+  const description = t('metaDescription')
+  return { title, description, alternates: alternates(locale, '/tours'), ...socialMetadata(locale, '/tours', { title, description }) }
 }
 
 export default async function ToursPage({ params }: { params: Promise<{ locale: string }> }) {

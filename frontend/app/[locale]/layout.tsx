@@ -9,8 +9,7 @@ import { Footer } from '@/components/layout/Footer'
 import { FloatingActions } from '@/components/layout/FloatingActions'
 import { RevealObserver } from '@/components/ui/RevealObserver'
 import { site } from '@/content/site'
-import { img } from '@/lib/images'
-import { openGraph, twitterCard } from '@/lib/seo'
+import { defaultOgImage, openGraph, twitterCard } from '@/lib/seo'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -22,8 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { default: t('title'), template: `%s · ${site.name}` },
     description: t('description'),
-    openGraph: openGraph(locale, { image: img('lalibela-bete-giorgis-pilgrims') }),
-    twitter: twitterCard({ description: t('description'), image: img('lalibela-bete-giorgis-pilgrims') }),
+    openGraph: openGraph(locale, { image: defaultOgImage }),
+    twitter: twitterCard({ description: t('description'), image: defaultOgImage }),
   }
 }
 

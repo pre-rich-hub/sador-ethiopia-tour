@@ -12,12 +12,19 @@ import { Testimonials } from '@/components/sections/Testimonials'
 import { PlanCta } from '@/components/sections/PlanCta'
 import { SectionHeader, Accent } from '@/components/ui/SectionHeader'
 import { JsonLd, organizationLd } from '@/components/seo/JsonLd'
-import { alternates } from '@/lib/seo'
+import { alternates, socialMetadata } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Meta' })
-  return { title: { absolute: t('title') }, description: t('description'), alternates: alternates(locale, '/') }
+  const title = t('title')
+  const description = t('description')
+  return {
+    title: { absolute: title },
+    description,
+    alternates: alternates(locale, '/'),
+    ...socialMetadata(locale, '/', { title, description }),
+  }
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {

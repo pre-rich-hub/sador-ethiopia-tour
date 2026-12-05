@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getActivities, activityGroups } from '@/lib/content'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { alternates, socialMetadata } from '@/lib/seo'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -13,7 +13,9 @@ import { PlanCta } from '@/components/sections/PlanCta'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Activities' })
-  return { title: t('metaTitle'), description: t('lede'), alternates: alternates(locale, '/activities') }
+  const title = t('metaTitle')
+  const description = t('lede')
+  return { title, description, alternates: alternates(locale, '/activities'), ...socialMetadata(locale, '/activities', { title, description }) }
 }
 
 export default async function ActivitiesPage({ params }: { params: Promise<{ locale: string }> }) {

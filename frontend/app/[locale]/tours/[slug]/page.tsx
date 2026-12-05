@@ -4,7 +4,7 @@ import { Check, Info, X } from 'lucide-react'
 import { getTour, getTours, relatedTours } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { img } from '@/lib/images'
-import { alternates, absolute, localePath, openGraph, searchDescription, twitterCard } from '@/lib/seo'
+import { alternates, absolute, localePath, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -30,8 +30,7 @@ export async function generateMetadata({ params }: Props) {
     title: tour.title,
     description,
     alternates: alternates(locale, `/tours/${slug}`),
-    openGraph: openGraph(locale, { title: tour.title, description, image: img(tour.image) }),
-    twitter: twitterCard({ title: tour.title, description, image: img(tour.image) }),
+    ...socialMetadata(locale, `/tours/${slug}`, { title: tour.title, description, image: { url: img(tour.image), alt: tour.title } }),
   }
 }
 

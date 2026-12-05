@@ -4,7 +4,7 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { getPost, getPosts, posts } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { img } from '@/lib/images'
-import { alternates, openGraph, searchDescription, twitterCard } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
 import { PlanCta } from '@/components/sections/PlanCta'
@@ -27,8 +27,7 @@ export async function generateMetadata({ params }: Props) {
     title: p.title,
     description,
     alternates: alternates(locale, `/blog/${slug}`),
-    openGraph: openGraph(locale, { title: p.title, description, type: 'article', publishedTime: p.date, authors: [p.author], image: img(p.cover) }),
-    twitter: twitterCard({ title: p.title, description, image: img(p.cover) }),
+    ...socialMetadata(locale, `/blog/${slug}`, { title: p.title, description, type: 'article', publishedTime: p.date, authors: [p.author], image: { url: img(p.cover), alt: p.title } }),
   }
 }
 

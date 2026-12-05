@@ -4,7 +4,7 @@ import { ArrowUpRight, MapPin } from 'lucide-react'
 import { getAbout } from '@/lib/content'
 import { img } from '@/lib/images'
 import { site } from '@/content/site'
-import { alternates, searchDescription } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -15,7 +15,9 @@ import { PlanCta } from '@/components/sections/PlanCta'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'About' })
-  return { title: t('metaTitle'), description: searchDescription(getAbout(locale).intro[0]), alternates: alternates(locale, '/about') }
+  const title = t('metaTitle')
+  const description = searchDescription(getAbout(locale).intro[0])
+  return { title, description, alternates: alternates(locale, '/about'), ...socialMetadata(locale, '/about', { title, description }) }
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

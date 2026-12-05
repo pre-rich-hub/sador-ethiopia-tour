@@ -1,13 +1,15 @@
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server'
 import { blogCategories, getPosts, type BlogCategory } from '@/lib/content'
-import { alternates } from '@/lib/seo'
+import { alternates, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { BlogExplorer, type BlogCard } from '@/features/blog/BlogExplorer'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Blog' })
-  return { title: t('metaTitle'), description: t('lede'), alternates: alternates(locale, '/blog') }
+  const title = t('metaTitle')
+  const description = t('lede')
+  return { title, description, alternates: alternates(locale, '/blog'), ...socialMetadata(locale, '/blog', { title, description }) }
 }
 
 export default async function BlogIndex({ params }: { params: Promise<{ locale: string }> }) {
