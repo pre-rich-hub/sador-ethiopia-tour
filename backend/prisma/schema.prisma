@@ -56,6 +56,20 @@ model Tour {
   teaser        String?  @db.Text
   highlights    String?  @db.Text
   places        String?  @db.Text
+  // --- content mirror (additive, nullable) ---
+  image          String?
+  photos         Json?
+  regions        Json?
+  notes          Json?
+  price          Json?
+  itinerarySteps Json?  @map("itinerary_steps")
+  overviewList   Json?  @map("overview_list")
+  highlightsList Json?  @map("highlights_list")
+  includedList   Json?  @map("included_list")
+  excludedList   Json?  @map("excluded_list")
+  departure      String?
+  daysNumber     Float? @map("days_number")
+  groupLabel     String? @map("group_label")
   createdAt     DateTime @default(now()) @map("created_at")
   updatedAt     DateTime @updatedAt @map("updated_at")
 
@@ -83,6 +97,11 @@ model Destination {
   duration        String?
   altitude        String?
   highlights      String?  @db.Text
+  // --- content mirror (additive, nullable) ---
+  group           String?
+  photos          Json?
+  summary         String?  @db.Text
+  body            Json?
   tours           Tour[]
   tourLinks       TourDestinationJunction[]
 
@@ -196,6 +215,9 @@ model Blog {
   updatedOn   DateTime?     @map("updated_on")
   categoryId  Int?
   category    BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  // --- content mirror (additive, nullable) ---
+  blocks         Json?
+  readingMinutes Int?   @map("reading_minutes")
   createdAt   DateTime      @default(now()) @map("created_at")
 
   @@map("blog")
@@ -229,6 +251,10 @@ model Testimonial {
   rating       Int?
   title        String?
   reviewDate   String? @map("review_date")
+  // --- content mirror (additive, nullable) ---
+  country      String?
+  lang         String?
+  trip         String?
 
   @@map("testimonials")
 }
@@ -245,10 +271,68 @@ model LayoverPackage {
   includes  String   @db.Text
   bestFor   String   @map("best_for")
   sortOrder Int      @default(0) @map("sort_order")
+  // --- content mirror (additive, nullable) ---
+  itineraryJson Json?  @map("itinerary_json")
+  customize     String? @db.Text
+  tagline       String? @db.Text
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("layover_packages")
+}
+
+// ---------------------------------------------------------------------------
+// CONTENT MIRROR — richer content mirrored from the frontend sources
+// ---------------------------------------------------------------------------
+
+model Region {
+  id         Int     @id @default(autoincrement())
+  slug       String  @unique @db.VarChar(255)
+  name       String
+  short      String
+  tagline    String  @db.Text
+  intro      Json
+  image      String
+  tourRegion String  @map("tour_region")
+
+  @@map("regions")
+}
+
+model Activity {
+  id       Int    @id @default(autoincrement())
+  slug     String @unique @db.VarChar(255)
+  category String
+  title    String
+  summary  String @db.Text
+  body     Json
+  image    String
+
+  @@map("activities")
+}
+
+model UnescoSite {
+  id        Int     @id @default(autoincrement())
+  slug      String  @unique @db.VarChar(255)
+  title     String
+  inscribed Int
+  summary   String  @db.Text
+  body      Json
+  image     String
+  place     String?
+
+  @@map("unesco_sites")
+}
+
+model Vehicle {
+  id     Int     @id @default(autoincrement())
+  key    String  @unique @db.VarChar(255)
+  seats  Int
+  bags   Int
+  drive  String
+  studio Boolean
+  photos Json
+
+  @@map("vehicles")
 }
 
 // ---------------------------------------------------------------------------
