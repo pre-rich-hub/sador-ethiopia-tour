@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getAboutEthiopia } from '@/lib/content'
+import { getEditedPage } from '@/features/site/server/pages'
 import { img } from '@/lib/images'
 import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
@@ -22,7 +23,7 @@ export default async function AboutEthiopiaPage({ params }: { params: Promise<{ 
   setRequestLocale(locale)
   const t = await getTranslations('AboutEthiopia')
   const tn = await getTranslations('Nav')
-  const c = getAboutEthiopia(locale)
+  const c = (await getEditedPage('aboutEthiopia')) ?? getAboutEthiopia(locale)
   return (
     <>
       <PageHero image="blue-nile-falls-wide" kicker={t('kicker')} title={t('title')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.aboutEthiopia') }]} />

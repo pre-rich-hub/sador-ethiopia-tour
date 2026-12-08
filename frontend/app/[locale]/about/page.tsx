@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import { getAbout } from '@/lib/content'
+import { getEditedPage } from '@/features/site/server/pages'
 import { img } from '@/lib/images'
 import { site } from '@/content/site'
 import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
@@ -25,7 +26,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale)
   const t = await getTranslations('About')
   const tn = await getTranslations('Nav')
-  const c = getAbout(locale)
+  const c = (await getEditedPage('about')) ?? getAbout(locale)
   return (
     <>
       <PageHero image="travellers-family" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.aboutUs') }]} />
