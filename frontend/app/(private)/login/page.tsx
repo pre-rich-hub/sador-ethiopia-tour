@@ -1,14 +1,18 @@
-import { LoginForm } from '@/components/admin/LoginForm'
+import type { Metadata } from 'next'
+import { Suspense } from 'react'
+import { LoginForm } from '@/features/auth/components/login-form'
 
-export default function AdminLoginPage() {
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Admin Login · Sador Ethiopia Tours',
+  robots: { index: false, follow: false },
+}
+
+export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-sand px-5 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-line bg-paper p-8 sm:p-10">
-        <span className="kicker text-clay">Sador admin</span>
-        <h1 className="mt-3 font-serif text-3xl text-ink">Welcome back</h1>
-        <p className="mb-8 mt-2 text-sm text-muted">Sign in to manage tours, bookings and site content.</p>
-        <LoginForm />
-      </div>
-    </main>
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   )
 }

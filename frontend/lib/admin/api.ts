@@ -20,9 +20,9 @@ async function clearSessionAndRedirect() {
   try {
     await fetch('/api/v1/auth/logout', { method: 'POST', credentials: 'same-origin' })
   } catch {
-    // The query flag lets /admin/login render even if the cookie remains.
+    // The query flag lets /login render even if the cookie remains.
   }
-  window.location.assign('/admin/login?session=expired')
+  window.location.assign('/login?session=expired')
 }
 
 export type ApiFetchOptions = {
@@ -63,7 +63,7 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
       !redirecting &&
       path !== '/auth/login' &&
       path !== '/auth/logout' &&
-      window.location.pathname !== '/admin/login'
+      window.location.pathname !== '/login'
     ) {
       redirecting = true
       await clearSessionAndRedirect()
