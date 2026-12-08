@@ -108,12 +108,15 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
 
     let answer = ''
     let problem: string | null = null
+    // history is odd-length and starts with a user turn, so a plain slice can
+    // begin with an assistant turn once it exceeds 12. Drop that leading turn.
+    const recent = history.slice(-12)
+    if (recent[0]?.role === 'assistant') recent.shift()
     try {
       const res = await fetch('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // Keep the request small: the last 12 turns are plenty of context for a chat like this.
-        body: JSON.stringify({ messages: history.slice(-12), locale }),
+        body: JSON.stringify({ messages: recent, locale }),
         signal: abort.current.signal,
       })
       if (!res.ok || !res.body) {
