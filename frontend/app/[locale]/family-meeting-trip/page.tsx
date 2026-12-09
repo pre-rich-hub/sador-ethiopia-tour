@@ -30,7 +30,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
   return (
     <>
       <PageHero image="family-reunion" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('exp.family') }]}>
-        <ButtonLink href={{ pathname: '/contact', query: { type: 'family' } }}>{t('cta')}</ButtonLink>
+        <ButtonLink href={{ pathname: '/contact', query: { type: 'family' }, hash: 'plan' }}>{t('cta')}</ButtonLink>
       </PageHero>
       <section className="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <Reveal className="space-y-6 font-serif text-2xl leading-relaxed">

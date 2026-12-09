@@ -146,7 +146,7 @@ export function LayoverPicker({
                 </div>
 
                 <div className="mt-auto flex justify-end pt-7">
-                  <ButtonLink href={{ pathname: '/contact', query: { tour: 'layover' } }}>{labels.book}</ButtonLink>
+                  <ButtonLink href={{ pathname: '/contact', query: { tour: 'layover' }, hash: 'plan' }}>{labels.book}</ButtonLink>
                 </div>
               </div>
             </article>

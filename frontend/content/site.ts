@@ -13,7 +13,6 @@ export const site = {
   googleReviews: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x164b8528fd282481:0x5696770e9794fb51',
   whatsapp: 'https://wa.me/message/UNJ2HEGBZRPYB1',
   address: {
-    line1: 'Bole Sub-City, Woreda 13, House No. B09A',
     city: 'Addis Ababa',
     country: 'Ethiopia',
   },

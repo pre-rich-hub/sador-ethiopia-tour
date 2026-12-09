@@ -18,7 +18,7 @@ export function PlanCta({ image = 'gheralta-abuna-yemata' }: { image?: string })
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream/80">{t('body')}</p>
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink href="/contact">{t('primary')}</ButtonLink>
+            <ButtonLink href="/contact#plan">{t('primary')}</ButtonLink>
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass('glass')}>
               {t('whatsapp')}
             </a>

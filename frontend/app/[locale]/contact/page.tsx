@@ -33,7 +33,7 @@ export default async function ContactPage({
   return (
     <>
       <PageHero image="travellers-lalibela" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.contact') }]} />
-      <section className="container-x grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+      <section id="plan" className="container-x grid scroll-mt-16 gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <Reveal className="space-y-5">
           <div className="rounded-[2rem] bg-night p-8 text-cream">
             <p className="kicker text-cream/70">{t('reachUs')}</p>
@@ -72,8 +72,6 @@ export default async function ContactPage({
                 <div>
                   <p className="text-xs uppercase tracking-wider text-cream/55">{t('office')}</p>
                   <p className="text-lg">
-                    {site.address.line1}
-                    <br />
                     {site.address.city}, {new Intl.DisplayNames([locale], { type: 'region' }).of('ET')}
                   </p>
                 </div>

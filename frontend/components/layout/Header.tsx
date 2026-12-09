@@ -143,7 +143,7 @@ export function Header() {
           <ThemeToggle solid={solid} />
           <LanguageSwitcher solid={solid} />
           <Link
-            href="/contact"
+            href="/contact#plan"
             className="hidden whitespace-nowrap rounded-full bg-sun px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-night shadow-[0_8px_24px_-12px_rgba(223,133,80,0.55)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
             {t('plan')}
@@ -407,7 +407,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Link href="/car-rental" className="block border-b border-line py-4 font-serif text-2xl">
             {t('carRental')}
           </Link>
-          <Link href="/contact" className="mt-8 flex w-full items-center justify-center rounded-full bg-sun px-6 py-4 font-semibold text-night">
+          <Link href="/contact#plan" className="mt-8 flex w-full items-center justify-center rounded-full bg-sun px-6 py-4 font-semibold text-night">
             {t('plan')}
           </Link>
           <div className="mt-6 space-y-1 text-sm text-muted">
