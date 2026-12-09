@@ -16,7 +16,7 @@ type Move = 'in' | 'out' | 'left' | 'right' | 'up'
  * CSS object-position) so it plays like footage rather than a photo carousel.
  */
 const slides: { image: string; place: string; href: string; move: Move; pos?: string }[] = [
-  { image: 'lalibela-bete-giorgis-pilgrims', place: 'lalibela', href: '/destinations/historic-north/lalibela', move: 'out' },
+  { image: 'hero-lalibela-bete-giorgis', place: 'lalibela', href: '/destinations/historic-north/lalibela', move: 'out', pos: '50% 60%' },
   { image: 'hero-simien-valley', place: 'simien', href: '/destinations/historic-north/simien-mountains', move: 'right', pos: '50% 70%' },
   { image: 'hero-walia-ibex', place: 'walia', href: '/destinations/historic-north/simien-mountains', move: 'in', pos: '45% 35%' },
   { image: 'hero-danakil-dallol', place: 'dallol', href: '/destinations/afar/danakil-depression', move: 'up', pos: '50% 40%' },
