@@ -93,7 +93,7 @@ export function LayoverPicker({
             >
               {/* Photo side alternates so the long list keeps a rhythm. */}
               <div className={cn('relative min-h-[18rem] lg:min-h-full', i % 2 === 1 && 'lg:order-2')}>
-                <Image src={img(w.image)} alt="" fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
+                <Image src={img(w.image)} alt={w.label} fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-night/75 via-transparent to-transparent" />
                 <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-sun px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-night">
                   <Clock className="size-3.5" />

@@ -40,16 +40,19 @@ export function HeroSlideshow() {
   // Slides whose image has finished loading; a slide is only shown once it is ready.
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set())
   // Slides mounted so far (current, previous and the next one being preloaded).
-  const [mounted, setMounted] = useState<Set<number>>(() => new Set([0, 1]))
+  const [mounted, setMounted] = useState<Set<number>>(() => new Set([0]))
   const [due, setDue] = useState(false)
   const next = (i + 1) % slides.length
 
   const markLoaded = useCallback((n: number) => setLoaded((s) => (s.has(n) ? s : new Set(s).add(n))), [])
 
-  // Start preloading the slide after the next one as soon as a slide becomes current.
+  // Preload the next shot only after the current one has loaded, so extra
+  // full-screen photos never compete with the LCP image on first paint.
   useEffect(() => {
-    setMounted((s) => (s.has(next) ? s : new Set(s).add(next)))
-  }, [next])
+    if (!loaded.has(i)) return
+    const id = setTimeout(() => setMounted((s) => (s.has(next) ? s : new Set(s).add(next))), 800)
+    return () => clearTimeout(id)
+  }, [i, next, loaded])
 
   // Each shot's timer; it only marks the change as due.
   useEffect(() => {

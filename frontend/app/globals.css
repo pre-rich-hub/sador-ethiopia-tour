@@ -30,6 +30,18 @@
   --color-clay: var(--clay);
   --color-acacia: var(--acacia);
 
+  /* Aliases used by the ported admin shell/primitives. They map the
+     template's token names onto Sador's palette so its classes resolve
+     without rewriting every utility. Existing tokens above stay untouched. */
+  --color-primary: var(--sun);
+  --color-primary-foreground: var(--ink);
+  --color-accent: var(--sun);
+  --color-charcoal: var(--ink);
+  --color-card: var(--paper);
+  --color-border: var(--line);
+  --color-muted-foreground: var(--muted);
+  --color-destructive: #b42318;
+
   --animate-ken-burns: ken-burns 14s ease-out forwards;
   --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-marquee: marquee 70s linear infinite;
@@ -230,6 +242,22 @@
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+.review-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.review-disclosure .review-full,
+.review-disclosure .review-less {
+  display: none;
+}
+.review-disclosure[open] .review-preview,
+.review-disclosure[open] .review-more {
+  display: none;
+}
+.review-disclosure[open] .review-full,
+.review-disclosure[open] .review-less {
+  display: block;
 }
 
 .field {

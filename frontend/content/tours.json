@@ -770,7 +770,8 @@
    "/images/tours/day-trip-wenchi-crater-lake/13.jpg"
   ],
   "regions": [
-   "addis-ababa"
+   "addis-ababa",
+   "eco-villages"
   ],
   "featured": false
  },
@@ -1016,13 +1017,13 @@
  },
  {
   "slug": "3-days-lalibela",
-  "title": "3 Days Lalibela",
+  "title": "3-Day Lalibela Tour",
   "category": "historic-north",
   "days": 3,
   "duration": "3 days",
-  "teaser": "A short, focused journey to the eleven rock-hewn churches of Lalibela, with time for the mountain monastery of Asheten Mariam.",
+  "teaser": "See Lalibela’s eleven rock-hewn churches and explore sites beyond town on this three-day heritage trip.",
   "overview": [
-   "Lalibela, Ethiopia’s most treasured historical site, often called Africa’s Petra* Over three days, you will explore the incredible rock-hewn churches, marvel at their centuries-old craftsmanship, and witness the deeply spiritual traditions of Ethiopian Orthodox Christianity. From the famous Bete Giorgis to the hidden gems outside the town, Lalibela’s stunning architecture and serene landscapes offer a truly unforgettable experience. The tour concludes with a return flight to Addis Ababa, where you can enjoy some last-minute sightseeing or shopping before departure."
+   "Spend three days exploring Lalibela’s rock-hewn churches, a UNESCO World Heritage site, with an excursion to churches beyond the town. The itinerary starts and ends with flights between Addis Ababa and Lalibela; domestic flights are not included in the tour price."
   ],
   "highlights": [
    "Rock-hewn churches, 11 unique monolithic churches, a UNESCO World Heritage site.",
@@ -1776,19 +1777,19 @@
  },
  {
   "slug": "8-days-omo-valley",
-  "title": "8 Days Omo Valley",
+  "title": "8-Day Omo Valley Tour",
   "category": "cultural-south",
   "days": 8,
   "duration": "8 days",
   "teaser": "The Dorze, Konso, Hamar, Karo and Mursi — eight days among the peoples of Ethiopia’s far south.",
   "overview": [
-   "Ethiopia’s is rich diverse ethnographic attractions attributed to its nations, nationalities, and peoples of more than 83 languages and 200 dialects. One of the most important locations for these ethnographic tourism attractions is the lower Omo Valley of Southern Ethiopia which is home to an astonishing mix of small, contrasting ethnic groups such as Gnangatom, Karo, Dassench, Bodi, Mursi, Surma, Arbore, and Hamer – some of the most fascinating people and cultures. A trip through Ethiopia that focuses on the South of the country, inhabited by some of the most attractions of the country: the Dorze with their spectacular huts, the Konso, the Mursi warriors whose women wear the lip plate, the Karos with their body paints and the Hamers with their peculiar clothing and beautiful women who cover their bodies and hair with grease and reddish mud. An ethnic journey, designed to be able to contact the great human wealth that this part of Ethiopia."
+   "Travel south from Addis Ababa through Arba Minch and Konso to Jinka and Turmi. This eight-day route visits Dorze communities near Chencha, the Konso cultural landscape, Mago National Park, and communities in the Lower Omo Valley."
   ],
   "highlights": [
-   "Encounter the diverse tribes of the Omo Valley.",
-   "Experience the daily life of the Hamer, Mursi, Karo, and other indigenous communities.",
-   "Learn about their fascinating cultures.",
-   "Witness the vibrant and colorful weekly markets"
+   "Visit communities in the Lower Omo Valley with local guides.",
+   "Meet Hamar, Mursi, Karo and other communities during visits along the route.",
+   "Learn about local traditions and daily life during community visits.",
+   "Discover the landscapes and settlements of southern Ethiopia."
   ],
   "itinerary": [
    {
@@ -1911,14 +1912,14 @@
   "duration": "12 days",
   "teaser": "The living cultures of the south paired with the rock-hewn churches of Lalibela — two sides of Ethiopia in one journey.",
   "overview": [
-   "Ethiopia’s is rich diverse ethnographic attractions attributed to its nations, nationalities, and peoples of more than 83 languages and 200 dialects. One of the most important locations for these ethnographic tourism attractions is the lower Omo Valley of Southern Ethiopia which is home to an astonishing mix of small, contrasting ethnic groups such as Gnangatom, Karo, Dassench, Bodi, Mursi, Surma, Arbore, and Hamer – some of the most fascinating people and cultures.",
-   "A trip through Ethiopia that focuses on the South of the country, inhabited by some of the most attractions of the country: the Dorze with their spectacular huts, the Konso, the Mursi warriors whose women wear the lip plate, the Karos with their body paints and the Hamers with their peculiar clothing and beautiful women who cover their bodies and hair with grease and reddish mud. An ethnic journey, designed to be able to contact the great human wealth that this part of Ethiopia."
+   "This 12-day journey pairs the Lower Omo Valley with Lalibela’s rock-hewn churches. Travel via Arba Minch and Turmi to Jinka, with visits to communities along the route.",
+   "After returning to Addis Ababa, fly north to Lalibela for time at the church complex and an excursion to sites outside town. Domestic flights are not included in the tour price."
   ],
   "highlights": [
-   "Encounter the diverse tribes of the Omo Valley.",
-   "Experience the daily life of the Hamer, Mursi, Karo, and other indigenous communities.",
-   "Learn about their fascinating cultures.",
-   "Witness the vibrant and colorful weekly markets",
+   "Visit communities in the Lower Omo Valley with local guides.",
+   "Meet Hamar, Mursi, Karo and other communities during visits along the route.",
+   "Learn about local traditions and daily life during community visits.",
+   "Discover the landscapes and settlements of southern Ethiopia.",
    "Rock-hewn churches of Lalibela, a UNESCO World Heritage Site."
   ],
   "itinerary": [
@@ -2083,9 +2084,9 @@
    "Meet indigenous tribes – witness body art, rituals & traditional ceremonies.",
    "Visit remote villages, explore pastoral communities.",
    "Discover unique traditions – lip plates, beadwork & cultural festivals.",
-   "Encounter the diverse tribes of the Omo Valley.",
-   "Experience the daily life of the Hamer, Mursi, Karo, and other indigenous communities.",
-   "Learn about their fascinating cultures.",
+   "Visit communities in the Lower Omo Valley with local guides.",
+   "Meet Hamar, Mursi, Karo and other communities during visits along the route.",
+   "Learn about local traditions and daily life during community visits.",
    "Witness the vibrant and colorful weekly markets.",
    "Rock-hewn churches of Lalibela, a UNESCO World Heritage Site."
   ],
@@ -2444,13 +2445,14 @@
  },
  {
   "slug": "6-days-danakil-desert-expedition",
-  "title": "6 Days Danakil Desert Expedition",
+  "title": "6-Day Danakil Depression Expedition",
   "category": "desert",
   "days": 6,
   "duration": "6 days",
   "teaser": "Erta Ale’s lava lake, the salt caravans and sulphur springs of Dallol — one of the most extraordinary landscapes on earth.",
   "overview": [
-   "The Danakil Depression is the northernmost part of the Afar Depression that is also known as the Afar Triangle. The Afar Triangle is a geological depression that sits on what is known as the Afar Triple Junction which is part of the Great Rift Valley. The Afar Triple Junction is at the crossroads of three nations that include Eritrea to the north, Djibouti to the west and, to the south, the entire Afar Region in northern Ethiopia. Within the Danakil Depression are two active volcanoes. Mount Ayalu is the westernmost and older of the two volcanoes. It sits at the southern end of the Danakil Depression. The other active volcano is known as Erta Ale. It is amongst several crater lakes bubbling molten rock from the earth’s core. Within the Danakil Depression is Dallol, which is today the hottest place on earth that is inhabited by human beings. Average temperatures are as high as 35 degrees Celsius."
+   "Travel from Addis Ababa through Mekelle into Ethiopia’s Afar Region. This six-day expedition visits Lake Asale and the geothermal landscape of Dallol before continuing to Erta Ale.",
+   "The route combines long drives, remote desert stops, and walks over volcanic terrain. The itinerary includes time at the salt flats and a hike near Erta Ale’s crater."
   ],
   "highlights": [
    "Erta Ale, an active volcano.",
@@ -2559,15 +2561,16 @@
   "duration": "11 days",
   "teaser": "Ethiopian wolves and mountain nyala on the Sanetti Plateau, then south to the peoples of the Omo Valley.",
   "overview": [
-   "Ethiopia’s most important biodiversity hotspot, Bale Mountains National Park UNESCO world heritage sites supports a rich mosaic of high-altitude habitats including lush evergreen forest, stands of giant bamboo, pastel-shaded moorland, and sheltered river valleys swathed in fragrant juniper-hagenia woodland. The park is the most important stronghold to three endemic large mammal species – the charismatic Ethiopian wolf, handsome mountain nyala, and delightful Bale monkey – while its incredible avifauna is reflected by the African Birding Club having listed it as one of the continent’s top five birding hotspots. South Omo Valley a vast semi-arid region flanking the lower Omo River before it flows across the border into Kenya’s Lake Turkana – is home to some of the continent’s most staunchly traditional animist ethnic groups. In many respects, this remote region comes across as a kind of living museum, supporting around two dozen different tribes, some numbering tens of thousands, others a few hundred. Several of the tribes place great cultural emphasis on body ornamentation – ranging from the large clay lip plates worn by the Mursi women, to the more widespread customs of ritual scarification, body painting and henna-dyed hair."
+   "This itinerary begins in Bale Mountains National Park, with an excursion to the Sanetti Plateau and Harrena Forest. The route then descends to Arba Minch before continuing south through Konso to Turmi, Jinka, and the Lower Omo Valley.",
+   "Along the way, explore the changing landscapes from Ethiopia’s highlands to the south and visit communities in the Omo region. The final days include a visit near Jinka before a flight back to Addis Ababa."
   ],
   "highlights": [
    "Explore the diverse ecosystems of the Bale Mountains.",
    "Witness the rare and endangered Ethiopian wolf in its natural habitat.",
    "Enjoy breathtaking views of the Ethiopian highlands.",
-   "Encounter the diverse tribes of the Omo Valley.",
-   "Experience the daily life of the Hamer, Mursi, Karo, and other indigenous communities.",
-   "Learn about their fascinating cultures.",
+   "Visit communities in the Lower Omo Valley with local guides.",
+   "Meet Hamar, Mursi, Karo and other communities during visits along the route.",
+   "Learn about local traditions and daily life during community visits.",
    "Witness the vibrant and colorful weekly markets."
   ],
   "itinerary": [
@@ -3069,9 +3072,9 @@
   "duration": "15 days",
   "teaser": "Mountains, tribes and history: the Bale highlands, the Omo Valley and the Historic Route in one grand loop.",
   "overview": [
-   "Ethiopia’s most important biodiversity hotspot, Bale Mountains National Park UNESCO world heritage sites supports a rich mosaic of high-altitude habitats including lush evergreen forest, stands of giant bamboo, pastel-shaded moorland, and sheltered river valleys swathed in fragrant juniper-hagenia woodland. The park is the most important stronghold to three endemic large mammal species – the charismatic Ethiopian wolf, handsome mountain nyala, and delightful Bale monkey – while its incredible avifauna is reflected by the African Birding Club having listed it as one of the continent’s top five birding hotspots.",
-   "South Omo Valley a vast semi-arid region flanking the lower Omo River before it flows across the border into Kenya’s Lake Turkana – is home to some of the continent’s most staunchly traditional animist ethnic groups. In many respects, this remote region comes across as a kind of living museum, supporting around two dozen different tribes, some numbering tens of thousands, others a few hundred. Several of the tribes place great cultural emphasis on body ornamentation – ranging from the large clay lip plates worn by the Mursi women, to the more widespread customs of ritual scarification, body painting and henna-dyed hair.",
-   "Northern Ethiopia tour takes us to Bahir Dar located in the southern part of the lake Tana, the source of the blue Nile river. Gondar the Camelot of Africa which serves as a capital for more than 200 years. Lalibela, exceptionally fine examples of a long-established Ethiopian building tradition. Monolithic churches are to be found all over the north and the center of the country. Some of the oldest of such churches are to be found in Tigray, where some are believed to date from around the 6th or 7th centuries. King Lalibela is believed to have commissioned these structures with the purpose of creating a holy and symbolic place which considerably influenced Ethiopian religious beliefs."
+   "This itinerary begins in Bale Mountains National Park, with an excursion to the Sanetti Plateau and Harrena Forest. The route then descends to Arba Minch before continuing south through Konso to Turmi, Jinka, and the Lower Omo Valley.",
+   "Along the way, explore the changing landscapes from Ethiopia’s highlands to the south and visit communities in the Omo region. The final days include a visit near Jinka before a flight back to Addis Ababa.",
+   "The northern section continues through Bahir Dar and Gondar to Lalibela. Visit sites around Lake Tana, historic places in Gondar, and Lalibela’s rock-hewn churches before returning to Addis Ababa."
   ],
   "highlights": [
    "Addis Ababa sightseeing",
@@ -3622,10 +3625,9 @@
   "category": "festival",
   "days": 12,
   "duration": "12 days",
-  "teaser": "A small-group photography journey timed for the best light among the Hamar, Karo, Dassanech and Mursi, ending in Lalibela.",
+  "teaser": "A small-group photography journey through the Lower Omo Valley, ending among Lalibela’s rock-hewn churches.",
   "overview": [
-   "Ethiopia’s is rich diverse ethnographic attractions attributed to its nations, nationalities, and peoples of more than 83 languages and 200 dialects. One of the most important locations for these ethnographic tourism attractions is the lower Omo Valley of Southern Ethiopia which is home to an astonishing mix of small, contrasting ethnic groups such as Gnangatom, Karo, Dassench, Bodi, Mursi, Surma, Arbore, and Hamer – some of the most fascinating people and cultures.",
-   "A trip through Ethiopia that focuses on the South of the country, inhabited by some of the most attractions of the country: the Dorze with their spectacular huts, the Konso, the Mursi warriors whose women wear the lip plate, the Karos with their body paints and the Hamers with their peculiar clothing and beautiful women who cover their bodies and hair with grease and reddish mud. An ethnic journey, designed to be able to contact the great human wealth that this part of Ethiopia."
+   "A photography-focused version of the Omo Valley and Lalibela route, this 12-day journey travels via Arba Minch, Turmi and Jinka before flying north to explore Lalibela’s rock-hewn churches."
   ],
   "highlights": [
    "National Museum of Ethiopia: Explore Ethiopia’s history and see the “Lucy” fossil",
@@ -3807,7 +3809,7 @@
   "category": "festival",
   "days": 15,
   "duration": "15 days",
-  "teaser": "Our longest photographic expedition, reaching the remote Surma people of the south-west before flying north to Lalibela.",
+  "teaser": "A 15-day small-group photography journey from Mizan and Kibish through the Lower Omo Valley to Lalibela.",
   "overview": [
    "This itinerary offers a captivating blend of cultural immersion, historical exploration, and breathtaking landscapes, taking you deep into the heart of Ethiopia’s diverse traditions. From vibrant city tours and ancient relics to encounters with indigenous tribes known for their striking body art, elaborate ceremonies, and unique customs, each day unfolds with new discoveries. Travel by 4×4 through lush valleys and rugged terrain, witness traditional markets buzzing with life, and experience the warmth of local hospitality under starlit skies. The journey culminates with a celebratory farewell, savoring Ethiopia’s rich flavors and vibrant music—a perfect end to an unforgettable adventure."
   ],
@@ -3816,9 +3818,9 @@
    "Meet indigenous tribes – witness body art, rituals & traditional ceremonies.",
    "Visit remote villages, explore pastoral communities.",
    "Discover unique traditions – lip plates, beadwork & cultural festivals.",
-   "Encounter the diverse tribes of the Omo Valley.",
-   "Experience the daily life of the Hamer, Mursi, Karo, and other indigenous communities.",
-   "Learn about their fascinating cultures.",
+   "Visit communities in the Lower Omo Valley with local guides.",
+   "Meet Hamar, Mursi, Karo and other communities during visits along the route.",
+   "Learn about local traditions and daily life during community visits.",
    "Witness the vibrant and colorful weekly markets.",
    "Rock-hewn churches of Lalibela, a UNESCO World Heritage Site."
   ],

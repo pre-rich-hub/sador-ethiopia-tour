@@ -18,6 +18,7 @@ export const site = {
     country: 'Ethiopia',
   },
   youtube: 'https://www.youtube.com/@sadorethiopiatours',
+  xHandle: '@sadorethiopia',
   social: [
     { name: 'Facebook', href: 'https://www.facebook.com/sadorethiopiatours' },
     { name: 'Instagram', href: 'https://www.instagram.com/sadorethiopiatours' },

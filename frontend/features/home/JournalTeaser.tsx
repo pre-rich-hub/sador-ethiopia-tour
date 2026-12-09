@@ -19,7 +19,7 @@ export function JournalTeaser() {
         <Reveal>
           <Link href={`/blog/${lead.slug}`} className="group block">
             <div className="relative aspect-[16/11] overflow-hidden rounded-[2rem]">
-              <Image src={img(lead.cover)} alt="" fill sizes="(max-width:1024px) 100vw, 55vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
+              <Image src={img(lead.cover)} alt={lead.title} fill sizes="(max-width:1024px) 100vw, 55vw" className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
             </div>
             <p className="mt-5 text-sm text-muted">
               {format.dateTime(new Date(lead.date), { dateStyle: 'long' })} · {tb('minutes', { n: lead.readingMinutes })}
@@ -33,7 +33,7 @@ export function JournalTeaser() {
             <Reveal as="li" key={p.slug} delay={i * 70} className="py-5 first:pt-0">
               <Link href={`/blog/${p.slug}`} className="group grid grid-cols-[112px_1fr] items-center gap-5">
                 <div className="relative aspect-square overflow-hidden rounded-2xl">
-                  <Image src={img(p.cover)} alt="" fill sizes="112px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={img(p.cover)} alt={p.title} fill sizes="112px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
                 <div>
                   <p className="text-xs text-muted">{format.dateTime(new Date(p.date), { dateStyle: 'medium' })}</p>

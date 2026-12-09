@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Building2, Check, ChevronDown, Coffee, Mail, MessageCircle, Music, Plane, Shirt, ShoppingBasket, Store, UtensilsCrossed } from 'lucide-react'
 import { site } from '@/content/site'
-import { alternates } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { ButtonLink, buttonClass } from '@/components/ui/ButtonLink'
@@ -36,7 +36,9 @@ const PICKUP = [
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Layover' })
-  return { title: t('metaTitle'), description: t('lede'), alternates: alternates(locale, '/layover-tours') }
+  const title = t('metaTitle')
+  const description = searchDescription(t('lede'))
+  return { title, description, alternates: alternates(locale, '/layover-tours'), ...socialMetadata(locale, '/layover-tours', { title, description }) }
 }
 
 export default async function LayoverPage({ params }: { params: Promise<{ locale: string }> }) {

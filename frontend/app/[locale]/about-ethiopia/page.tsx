@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getAboutEthiopia } from '@/lib/content'
+import { getEditedPage } from '@/features/site/server/pages'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { PlanCta } from '@/components/sections/PlanCta'
@@ -12,7 +13,9 @@ import { cn } from '@/lib/cn'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'AboutEthiopia' })
-  return { title: t('metaTitle'), description: getAboutEthiopia(locale).intro[0], alternates: alternates(locale, '/about-ethiopia') }
+  const title = t('metaTitle')
+  const description = searchDescription(getAboutEthiopia(locale).intro[0])
+  return { title, description, alternates: alternates(locale, '/about-ethiopia'), ...socialMetadata(locale, '/about-ethiopia', { title, description }) }
 }
 
 export default async function AboutEthiopiaPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -20,7 +23,7 @@ export default async function AboutEthiopiaPage({ params }: { params: Promise<{ 
   setRequestLocale(locale)
   const t = await getTranslations('AboutEthiopia')
   const tn = await getTranslations('Nav')
-  const c = getAboutEthiopia(locale)
+  const c = (await getEditedPage('aboutEthiopia')) ?? getAboutEthiopia(locale)
   return (
     <>
       <PageHero image="blue-nile-falls-wide" kicker={t('kicker')} title={t('title')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.aboutEthiopia') }]} />
@@ -47,7 +50,7 @@ export default async function AboutEthiopiaPage({ params }: { params: Promise<{ 
         <section key={s.id} className={cn('py-16 sm:py-24', i % 2 === 0 && 'bg-sand-deep/50')}>
           <div className={cn('container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-20', i % 2 && 'lg:[&>*:first-child]:order-2')}>
             <Reveal className="relative aspect-[4/5] overflow-hidden rounded-[2.25rem] sm:aspect-[4/3] lg:aspect-[4/5]">
-              <Image src={img(s.image)} alt="" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+              <Image src={img(s.image)} alt={s.title} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
             </Reveal>
             <Reveal>
               <h2 className="text-4xl leading-tight sm:text-5xl">{s.title}</h2>

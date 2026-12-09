@@ -71,24 +71,6 @@ function Rich({ text }: { text: string }) {
   )
 }
 
-export function AssistantButton({ onOpen, open }: { onOpen: () => void; open: boolean }) {
-  const t = useTranslations('Assistant')
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-expanded={open}
-      aria-controls="assistant-panel"
-      aria-label={t('open')}
-      className="flex items-center gap-2 rounded-full bg-night py-3 pl-3 pr-4 text-sm font-semibold text-cream shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)] ring-1 ring-cream/15 transition-transform hover:-translate-y-0.5 sm:pr-4"
-    >
-      <span aria-hidden className="text-2xl leading-none">🌍</span>
-      <span className="sm:hidden">{t('short')}</span>
-      <span className="hidden sm:inline">{t('button')}</span>
-    </button>
-  )
-}
-
 export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useTranslations('Assistant')
   const locale = useLocale()
@@ -126,12 +108,15 @@ export function AssistantPanel({ open, onClose }: { open: boolean; onClose: () =
 
     let answer = ''
     let problem: string | null = null
+    // history is odd-length and starts with a user turn, so a plain slice can
+    // begin with an assistant turn once it exceeds 12. Drop that leading turn.
+    const recent = history.slice(-12)
+    if (recent[0]?.role === 'assistant') recent.shift()
     try {
       const res = await fetch('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // Keep the request small: the last 12 turns are plenty of context for a chat like this.
-        body: JSON.stringify({ messages: history.slice(-12), locale }),
+        body: JSON.stringify({ messages: recent, locale }),
         signal: abort.current.signal,
       })
       if (!res.ok || !res.body) {

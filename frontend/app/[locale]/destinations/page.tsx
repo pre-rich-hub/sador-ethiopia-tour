@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getRegions, placesInRegion, toursInRegion } from '@/lib/content'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { absolute, alternates, localePath, socialMetadata } from '@/lib/seo'
+import { JsonLd, itemListLd } from '@/components/seo/JsonLd'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -13,7 +14,9 @@ import { cn } from '@/lib/cn'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Destinations' })
-  return { title: t('metaTitle'), description: t('lede'), alternates: alternates(locale, '/destinations') }
+  const title = t('metaTitle')
+  const description = t('metaDescription')
+  return { title, description, alternates: alternates(locale, '/destinations'), ...socialMetadata(locale, '/destinations', { title, description }) }
 }
 
 export default async function DestinationsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,11 +25,13 @@ export default async function DestinationsPage({ params }: { params: Promise<{ l
   const t = await getTranslations('Destinations')
   const tr = await getTranslations('Regions')
   const tn = await getTranslations('Nav')
+  const regionsList = getRegions(locale)
   return (
     <>
+      <JsonLd data={itemListLd(t('title'), regionsList.map((r) => ({ name: tr(`${r.slug}.name`), url: absolute(localePath(locale, `/destinations/${r.slug}`)) })))} />
       <PageHero image="simien-escarpment" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('destinations') }]} />
       <div className="container-x space-y-24 py-20 sm:space-y-32 sm:py-28">
-        {getRegions(locale).map((r, i) => {
+        {regionsList.map((r, i) => {
           const places = placesInRegion(r.slug, locale)
           const nTours = toursInRegion(r.slug, locale).length
           return (

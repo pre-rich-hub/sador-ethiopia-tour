@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Sador Ethiopia Tours — Viajes privados y en grupos reducidos por Etiopía",
-    "description": "Viajes a medida por Etiopía con un operador local de Adís Abeba: Lalibela, Gondar, Axum, las montañas Simien, el valle del Omo, la depresión de Danakil y las grandes fiestas etíopes."
+    "title": "Operador local en Etiopía | Viajes a medida | Sador Ethiopia Tours",
+    "description": "Organiza tu viaje por Etiopía con nuestro equipo local en Adís Abeba. Descubre Lalibela, Gondar, Axum, los montes Simien, el valle del Omo y Danakil."
   },
   "Common": {
     "skip": "Ir al contenido",
@@ -180,7 +180,7 @@
   "Home": {
     "partners": "Socios de confianza",
     "hero": {
-      "title": "Make Memories",
+      "title": "Tours por Etiopía, a tu manera",
       "body": "Viajes privados y en grupos reducidos por Etiopía — desde las iglesias excavadas de Lalibela hasta los acantilados del Simien, los pueblos del valle del Omo y los lagos de lava de Danakil.",
       "ctaTours": "Descubre nuestros viajes",
       "ctaPlan": "Planifica un viaje a medida",
@@ -349,8 +349,8 @@
     "whatsapp": "Escríbenos por WhatsApp"
   },
   "Tours": {
-    "metaTitle": "Tours por Etiopía",
-    "metaDescription": "Treinta y un itinerarios por Etiopía: tours por Adís Abeba, excursiones, el Norte histórico, el valle del Omo, Harar, Danakil y salidas para las fiestas.",
+    "metaTitle": "Tours y circuitos por Etiopía",
+    "metaDescription": "Explora tours privados por Etiopía, desde excursiones hasta grandes rutas por Lalibela, Gondar, los montes Simien, el valle del Omo y Danakil.",
     "kicker": "Viajes",
     "title": "Tours por Etiopía",
     "lede": "Tours por la ciudad, escapadas y grandes viajes — cada uno es un punto de partida que adaptamos a tus fechas, tu ritmo y tus intereses.",
@@ -396,7 +396,8 @@
     "relatedTitle": "También te puede gustar"
   },
   "Destinations": {
-    "metaTitle": "Destinos en Etiopía",
+    "metaTitle": "Qué ver y visitar en Etiopía",
+    "metaDescription": "Descubre los sitios históricos, parques nacionales y regiones culturales de Etiopía. Elige destinos para diseñar tu próximo viaje.",
     "kicker": "Destinos",
     "title": "Adónde ir en Etiopía",
     "lede": "Siete regiones, cada una un mundo propio. Explora los lugares que conocemos y amamos — y deja que los unamos en un viaje.",
@@ -581,6 +582,7 @@
   },
   "Terms": {
     "title": "Términos y condiciones",
+    "metaDescription": "Consulta las condiciones de reserva, pago, cancelación y viaje de Sador Ethiopia Tours.",
     "contents": "Contenido",
     "questions": "¿Dudas sobre estas condiciones? Escríbenos a {email}."
   },

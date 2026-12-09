@@ -2,8 +2,9 @@ import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Check } from 'lucide-react'
 import { getFamilyTrip } from '@/lib/content'
+import { getEditedPage } from '@/features/site/server/pages'
 import { img } from '@/lib/images'
-import { alternates } from '@/lib/seo'
+import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { testimonials } from '@/content/testimonials'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -14,7 +15,9 @@ import { PlanCta } from '@/components/sections/PlanCta'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Family' })
-  return { title: t('metaTitle'), description: getFamilyTrip(locale).intro[0], alternates: alternates(locale, '/family-meeting-trip') }
+  const title = t('metaTitle')
+  const description = searchDescription(getFamilyTrip(locale).intro[0])
+  return { title, description, alternates: alternates(locale, '/family-meeting-trip'), ...socialMetadata(locale, '/family-meeting-trip', { title, description }) }
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -22,7 +25,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale)
   const t = await getTranslations('Family')
   const tn = await getTranslations('Nav')
-  const c = getFamilyTrip(locale)
+  const c = (await getEditedPage('familyTrip')) ?? getFamilyTrip(locale)
   const quotes = testimonials.filter((x) => ['Jessica P.', 'Vatter', 'Kelley'].includes(x.name))
   return (
     <>
@@ -39,7 +42,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
           <p className="kicker text-muted">{t('expectKicker')}</p>
           <p className="mt-5 text-lg leading-relaxed text-muted">{c.expect}</p>
           <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[2rem]">
-            <Image src={img('family-group')} alt="" fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
+            <Image src={img('family-group')} alt={t('expectKicker')} fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
           </div>
         </Reveal>
       </section>

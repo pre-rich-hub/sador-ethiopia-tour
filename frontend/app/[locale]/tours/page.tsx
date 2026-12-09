@@ -4,13 +4,16 @@ import { getTourCards } from '@/lib/content'
 import { PageHero } from '@/components/ui/PageHero'
 import { TourExplorer } from '@/features/tours/TourExplorer'
 import { PlanCta } from '@/components/sections/PlanCta'
+import { JsonLd, itemListLd } from '@/components/seo/JsonLd'
 
-import { alternates } from '@/lib/seo'
+import { absolute, alternates, localePath, socialMetadata } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Tours' })
-  return { title: t('metaTitle'), description: t('metaDescription'), alternates: alternates(locale, '/tours') }
+  const title = t('metaTitle')
+  const description = t('metaDescription')
+  return { title, description, alternates: alternates(locale, '/tours'), ...socialMetadata(locale, '/tours', { title, description }) }
 }
 
 export default async function ToursPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,8 +21,10 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale)
   const t = await getTranslations('Tours')
   const tn = await getTranslations('Nav')
+  const tours = getTourCards(locale)
   return (
     <>
+      <JsonLd data={itemListLd(t('title'), tours.map((tour) => ({ name: tour.title, url: absolute(localePath(locale, `/tours/${tour.slug}`)) })))} />
       <PageHero
         image="gheralta-cliffs"
         kicker={t('kicker')}
@@ -29,7 +34,7 @@ export default async function ToursPage({ params }: { params: Promise<{ locale: 
       />
       <section className="container-x py-14 sm:py-20">
         <Suspense>
-          <TourExplorer tours={getTourCards(locale)} />
+          <TourExplorer tours={tours} />
         </Suspense>
       </section>
       <PlanCta image="lalibela-bete-mariam" />

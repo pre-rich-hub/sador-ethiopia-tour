@@ -4,14 +4,14 @@ import { Check, Info, X } from 'lucide-react'
 import { getTour, getTours, relatedTours } from '@/lib/content'
 import { routing } from '@/i18n/routing'
 import { img } from '@/lib/images'
-import { alternates, absolute, localePath } from '@/lib/seo'
+import { alternates, absolute, localePath, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { Itinerary } from '@/features/tours/Itinerary'
 import { PriceCard } from '@/features/tours/PriceCard'
 import { TourCard } from '@/features/tours/TourCard'
-import { JsonLd, tourLd } from '@/components/seo/JsonLd'
+import { breadcrumbLd, JsonLd, tourLd } from '@/components/seo/JsonLd'
 import { GallerySection } from '@/features/gallery/GallerySection'
 
 
@@ -25,11 +25,12 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   const tour = getTour(slug, locale)
   if (!tour) return {}
+  const description = searchDescription([tour.teaser, ...tour.overview].join(' '))
   return {
     title: tour.title,
-    description: tour.teaser,
+    description,
     alternates: alternates(locale, `/tours/${slug}`),
-    openGraph: { title: tour.title, description: tour.teaser, images: [img(tour.image)] },
+    ...socialMetadata(locale, `/tours/${slug}`, { title: tour.title, description, image: { url: img(tour.image), alt: tour.title } }),
   }
 }
 
@@ -41,10 +42,16 @@ export default async function TourPage({ params }: Props) {
   const t = await getTranslations('Tours')
   const tn = await getTranslations('Nav')
   const tc = await getTranslations('Categories')
+  const tourUrl = absolute(localePath(locale, `/tours/${slug}`))
 
   return (
     <>
       <JsonLd data={tourLd(tour, absolute(localePath(locale, `/tours/${slug}`)))} />
+      <JsonLd data={breadcrumbLd([
+        { name: tn('home'), url: absolute(localePath(locale, '/')) },
+        { name: tn('tours'), url: absolute(localePath(locale, '/tours')) },
+        { name: tour.title, url: tourUrl },
+      ])} />
       <PageHero
         image={tour.image}
         kicker={`${tc(`${tour.category}.name`)} · ${tour.duration}`}
