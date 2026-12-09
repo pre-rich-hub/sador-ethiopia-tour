@@ -89,7 +89,7 @@ export default async function PlacePage({ params }: Props) {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap gap-3">
-            <ButtonLink href={{ pathname: '/contact', query: { place: p.title } }}>{t('planVisit')}</ButtonLink>
+            <ButtonLink href={{ pathname: '/contact', query: { place: p.title }, hash: 'plan' }}>{t('planVisit')}</ButtonLink>
             <ButtonLink href={`/destinations/${r.slug}`} variant="outline" arrow={false}>
               ← {tr(`${r.slug}.short`)}
             </ButtonLink>

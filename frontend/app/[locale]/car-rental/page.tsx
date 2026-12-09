@@ -36,7 +36,7 @@ export default async function CarRentalPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale)
   const t = await getTranslations('CarRental')
   const tn = await getTranslations('Nav')
-  const enquire = { pathname: '/contact', query: { tour: 'car-rental' } } as const
+  const enquire = { pathname: '/contact', query: { tour: 'car-rental' }, hash: 'plan' } as const
 
   return (
     <>

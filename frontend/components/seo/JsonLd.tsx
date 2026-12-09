@@ -41,7 +41,6 @@ function organization() {
     founder: { '@type': 'Person', name: site.founder },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: site.address.line1,
       addressLocality: site.address.city,
       addressCountry: 'ET',
     },

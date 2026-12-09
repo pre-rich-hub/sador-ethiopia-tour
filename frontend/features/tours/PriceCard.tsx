@@ -70,7 +70,7 @@ export function PriceCard({ tour }: { tour: Tour }) {
         </div>
       )}
 
-      <Link href={{ pathname: '/contact', query: { tour: tour.slug } }} className={buttonClass('sun', 'mt-6 w-full')}>
+      <Link href={{ pathname: '/contact', query: { tour: tour.slug }, hash: 'plan' }} className={buttonClass('sun', 'mt-6 w-full')}>
         {t('enquire')}
       </Link>
       <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClass('glass', 'mt-2 w-full')}>

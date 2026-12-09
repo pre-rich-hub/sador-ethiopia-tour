@@ -121,7 +121,7 @@ export function HeroSlideshow() {
           <Link href="/tours" className={buttonClass('sun')}>
             {t('ctaTours')}
           </Link>
-          <Link href="/contact" className={buttonClass('glass')}>
+          <Link href="/contact#plan" className={buttonClass('glass')}>
             {t('ctaPlan')}
           </Link>
         </div>

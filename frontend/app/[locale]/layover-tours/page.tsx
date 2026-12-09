@@ -67,7 +67,7 @@ export default async function LayoverPage({ params }: { params: Promise<{ locale
     <>
       <PageHero image="addis-skyline-aerial" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('layover') }]}>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href={{ pathname: '/contact', query: { tour: 'layover' } }}>{t('ctaPlan')}</ButtonLink>
+          <ButtonLink href={{ pathname: '/contact', query: { tour: 'layover' }, hash: 'plan' }}>{t('ctaPlan')}</ButtonLink>
           <a href="#experiences" className={buttonClass('glass')}>
             {t('ctaTimes')}
           </a>
@@ -165,7 +165,7 @@ export default async function LayoverPage({ params }: { params: Promise<{ locale
             <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">{t('bookTitle')}</h2>
             <p className="mt-5 leading-relaxed text-cream/75">{t('bookLede')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={{ pathname: '/contact', query: { tour: 'layover' } }}>{t('enquire')}</ButtonLink>
+              <ButtonLink href={{ pathname: '/contact', query: { tour: 'layover' }, hash: 'plan' }}>{t('enquire')}</ButtonLink>
               <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noopener noreferrer" className={buttonClass('glass')}>
                 <MessageCircle className="size-4" />
                 {t('whatsapp')}
