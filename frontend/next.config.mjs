@@ -11,6 +11,9 @@ const nextConfig = {
   turbopack: { root: __dirname },
   images: {
     formats: ['image/avif', 'image/webp'],
+    // One quality for every photo: Next rounds each image's default (75) to the
+    // closest allowed value, so this lightens all images with no per-image changes.
+    qualities: [60],
     deviceSizes: [640, 828, 1080, 1280, 1600, 1920],
     minimumCacheTTL: 2678400,
     remotePatterns: [
