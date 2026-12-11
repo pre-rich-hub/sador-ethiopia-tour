@@ -445,7 +445,7 @@
   "date": "2026-09-16",
   "author": "Sisay Tilahun",
   "category": "festivals",
-  "cover": "new-year-girls",
+  "cover": "blog-ethiopian-new-year-9085",
   "excerpt": "There is something special about arriving in Ethiopia in September. After months of rain, the countryside begins to change.",
   "blocks": [
    {
@@ -466,7 +466,7 @@
    },
    {
     "type": "img",
-    "src": "blog-ethiopian-new-year-cover"
+    "src": "simien-escarpment"
    },
    {
     "type": "p",
@@ -489,10 +489,6 @@
     "text": "This difference comes from historical calendar calculations connected to the date of the birth of Jesus Christ."
    },
    {
-    "type": "img",
-    "src": "blog-ethiopian-new-year-9085"
-   },
-   {
     "type": "p",
     "text": "The Ethiopian calendar has twelve months of thirty days each, followed by a short thirteenth month called Pagumen. Pagumen contains five days in an ordinary year and six days in a leap year."
    },
@@ -510,7 +506,7 @@
    },
    {
     "type": "img",
-    "src": "blog-ethiopian-new-year-9083"
+    "src": "axum-stelae-field"
    },
    {
     "type": "h",
@@ -599,6 +595,10 @@
    {
     "type": "h",
     "text": "Enkutatash in Addis Ababa"
+   },
+   {
+    "type": "img",
+    "src": "addis-skyline-aerial"
    },
    {
     "type": "p",
