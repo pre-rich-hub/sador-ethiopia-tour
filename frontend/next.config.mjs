@@ -10,7 +10,10 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts')
 const nextConfig = {
   turbopack: { root: __dirname },
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // Cloudinary resizes every image (see lib/image-loader.ts); Vercel's
+    // optimizer is never used, so its monthly transformation quota can't run out.
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
     // One quality for every photo: Next rounds each image's default (75) to the
     // closest allowed value, so this lightens all images with no per-image changes.
     qualities: [60],
