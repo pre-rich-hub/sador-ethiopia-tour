@@ -32,7 +32,7 @@ export default async function ContactPage({
 
   return (
     <>
-      <PageHero image="travellers-lalibela" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.contact') }]} />
+      <PageHero image="travellers-lalibela" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.contact') }]} compact />
       <section id="plan" className="container-x grid scroll-mt-16 gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <Reveal className="space-y-5">
           <div className="rounded-[2rem] bg-night p-8 text-cream">

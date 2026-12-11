@@ -11,10 +11,7 @@ import { img } from '@/lib/images'
 import { site } from '@/content/site'
 import { cn } from '@/lib/cn'
 import { ThemeToggle } from './ThemeToggle'
-import { navAbout as navAboutAll, navActivities, navDestinations, navItineraries } from './nav-data'
-
-/** The header's About menu leaves out Contact (it stays in the footer). */
-const navAbout = navAboutAll.filter((a) => a.key !== 'contact')
+import { navAbout, navActivities, navDestinations, navItineraries } from './nav-data'
 
 type Menu = 'destinations' | 'itineraries' | 'activities' | 'about' | null
 
