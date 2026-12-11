@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import { CheckCircle2, Send } from 'lucide-react'
 import { site } from '@/content/site'
@@ -11,11 +11,22 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 /**
  * Posts the enquiry to the public API, which stores it and emails the team.
  * WhatsApp stays as an alternative for anyone who prefers to chat.
+ *
+ * Links such as /contact?tour=<slug> preselect a tour. The query is read here in
+ * the browser, not by the page, so the contact page stays static: reading
+ * searchParams on the server would render it on every visit, which costs
+ * Vercel function time.
  */
-export function EnquiryForm({ tours, defaultTour }: { tours: { slug: string; title: string }[]; defaultTour?: string }) {
+export function EnquiryForm({ tours }: { tours: { slug: string; title: string }[] }) {
   const t = useTranslations('Enquiry')
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState('')
+  const tourSelect = useRef<HTMLSelectElement>(null)
+
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('tour')
+    if (wanted && tourSelect.current && tours.some((x) => x.slug === wanted)) tourSelect.current.value = wanted
+  }, [tours])
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     if (status === 'sending') return
@@ -100,7 +111,7 @@ export function EnquiryForm({ tours, defaultTour }: { tours: { slug: string; tit
         <Field label={t('country')} name="country" autoComplete="country-name" />
         <label className="sm:col-span-2">
           <span className="mb-2 block text-sm font-medium">{t('tour')}</span>
-          <select name="tour" defaultValue={defaultTour ?? ''} className="field">
+          <select ref={tourSelect} name="tour" defaultValue="" className="field">
             <option value="">{t('tailorMade')}</option>
             {tours.map((x) => (
               <option key={x.slug} value={x.slug}>

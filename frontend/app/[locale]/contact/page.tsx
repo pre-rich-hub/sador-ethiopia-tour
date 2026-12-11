@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
-import { getTour, getTours } from '@/lib/content'
+import { getTours } from '@/lib/content'
 import { site } from '@/content/site'
 import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
@@ -15,19 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title, description, alternates: alternates(locale, '/contact'), ...socialMetadata(locale, '/contact', { title, description }) }
 }
 
-export default async function ContactPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ locale: string }>
-  searchParams: Promise<{ tour?: string }>
-}) {
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const { tour } = await searchParams
   const t = await getTranslations('Contact')
   const tn = await getTranslations('Nav')
-  const selected = tour && (tour === 'car-rental' || tour === 'layover' || getTour(tour, locale)) ? tour : undefined
   const te = await getTranslations('Enquiry')
 
   return (
@@ -96,7 +88,6 @@ export default async function ContactPage({
           <p className="mb-8 mt-3 text-muted">{t('formLede')}</p>
           <EnquiryForm
             tours={[{ slug: 'layover', title: te('layover') }, { slug: 'car-rental', title: te('carRental') }, ...getTours(locale).map((x) => ({ slug: x.slug, title: x.title }))]}
-            defaultTour={selected}
           />
         </Reveal>
       </section>
