@@ -13,7 +13,6 @@ export type ResourceField = {
   help?: string
   options?: FieldOption[]
   optionsFrom?: { endpoint: string; value: string; label: string }
-  transform?: (value: unknown) => unknown
   removeImage?: boolean
 }
 
@@ -173,7 +172,7 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
         name: 'categoryId', label: 'Category', type: 'select', responseKey: 'category.id',
         optionsFrom: { endpoint: '/admin/blog-categories', value: 'id', label: 'name' },
       },
-      { name: 'isFeatured', label: 'Featured', type: 'checkbox', transform: (v) => (v ? 'true' : 'false') },
+      { name: 'isFeatured', label: 'Featured', type: 'checkbox' },
       { name: 'imageUrl', submit: 'blogImage', label: 'Image', type: 'image' },
     ],
     canCreate: true, canEdit: true, canDelete: true,
