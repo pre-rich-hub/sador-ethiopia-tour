@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { getTours } from '@/lib/content'
 import { site } from '@/content/site'
-import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
+import { alternates, searchDescription, pageImage, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { EnquiryForm } from '@/features/enquiry/EnquiryForm'
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'Contact' })
   const title = t('metaTitle')
   const description = searchDescription(t('lede'))
-  return { title, description, alternates: alternates(locale, '/contact'), ...socialMetadata(locale, '/contact', { title, description }) }
+  return { title, description, alternates: alternates(locale, '/contact'), ...socialMetadata(locale, '/contact', { title, description, image: pageImage('travellers-lalibela', title) }) }
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -24,7 +24,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <PageHero image="travellers-lalibela" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.contact') }]} compact />
+      <PageHero image="travellers-lalibela" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('aboutLinks.contact') }]} />
       <section id="plan" className="container-x grid scroll-mt-16 gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
         <Reveal className="space-y-5">
           <div className="rounded-[2rem] bg-night p-8 text-cream">

@@ -17,7 +17,6 @@ export function PageHero({
   crumbs,
   children,
   size = 'md',
-  compact = false,
 }: {
   image: string
   kicker?: string
@@ -26,12 +25,9 @@ export function PageHero({
   crumbs?: Crumb[]
   children?: ReactNode
   size?: 'md' | 'lg'
-  compact?: boolean
 }) {
   return (
-    <section
-      className={`relative isolate flex items-end overflow-hidden bg-night text-cream ${compact ? 'min-h-[58svh]' : 'min-h-[100svh]'}`}
-    >
+    <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-night text-cream">
       <Image
         src={img(image)}
         alt=""

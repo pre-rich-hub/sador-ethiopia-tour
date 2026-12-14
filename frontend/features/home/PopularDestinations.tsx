@@ -4,22 +4,27 @@ import { Link } from '@/i18n/navigation'
 import { img } from '@/lib/images'
 import { getPlace } from '@/lib/content'
 import { Reveal } from '@/components/ui/Reveal'
-import { ExploreButton } from '@/components/ui/ExploreButton'
+import { ArrowRight, Castle, Church, Coffee, Landmark, Mountain, MountainSnow, Trees, Users, type LucideIcon } from 'lucide-react'
 
-/** Mirrors the "Most popular destinations" grid on sadorethiopiatours.com, with its photos. */
-const POPULAR = [
-  { key: 'axum', region: 'historic-north', place: 'axum' },
-  { key: 'gondar', region: 'historic-north', place: 'gondar' },
-  { key: 'lalibela', region: 'historic-north', place: 'lalibela' },
-  { key: 'gheralta', region: 'historic-north', place: 'gheralta' },
-  { key: 'bale-mountains', region: 'eastern-ethiopia', place: 'bale-mountains' },
-  { key: 'semien-mountains', region: 'historic-north', place: 'simien-mountains' },
-  { key: 'omo-valley', region: 'cultural-south', place: 'omo-valley' },
-  { key: 'harar', region: 'eastern-ethiopia', place: 'harar' },
-] as const
+/**
+ * Mirrors the "Most popular destinations" grid on sadorethiopiatours.com, with its photos.
+ * `tint` is the darkened colour along the bottom of each photo, so the card's fade
+ * blends into its own picture instead of a flat black.
+ */
+const POPULAR: { key: string; region: string; place: string; icon: LucideIcon; tint: string }[] = [
+  { key: 'axum', region: 'historic-north', place: 'axum', icon: Landmark, tint: '#4d3818' },
+  { key: 'gondar', region: 'historic-north', place: 'gondar', icon: Castle, tint: '#454020' },
+  { key: 'lalibela', region: 'historic-north', place: 'lalibela', icon: Church, tint: '#3e2e27' },
+  { key: 'gheralta', region: 'historic-north', place: 'gheralta', icon: MountainSnow, tint: '#4c4219' },
+  { key: 'bale-mountains', region: 'eastern-ethiopia', place: 'bale-mountains', icon: Trees, tint: '#423c23' },
+  { key: 'semien-mountains', region: 'historic-north', place: 'simien-mountains', icon: Mountain, tint: '#474c19' },
+  { key: 'omo-valley', region: 'cultural-south', place: 'omo-valley', icon: Users, tint: '#27323e' },
+  { key: 'harar', region: 'eastern-ethiopia', place: 'harar', icon: Coffee, tint: '#2c3039' },
+]
 
 export function PopularDestinations() {
   const t = useTranslations('Home.popular')
+  const tr = useTranslations('Regions')
   const tc = useTranslations('Common')
   const locale = useLocale()
   return (
@@ -28,31 +33,52 @@ export function PopularDestinations() {
         <h2 className="text-balance text-[2.1rem] leading-[1.08] text-ink sm:text-5xl lg:text-[3.4rem]">{t('title')}</h2>
         <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted sm:text-lg">{t('lede')}</p>
       </Reveal>
-      <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {POPULAR.map((p, i) => {
           const summary = getPlace(p.region, p.place, locale)?.summary
+          const Icon = p.icon
           return (
-            <Reveal key={p.key} delay={(i % 4) * 60} className="group relative aspect-[5/4] overflow-hidden rounded-[1.5rem] md:aspect-square md:rounded-[1.75rem]">
-              <Link href={`/destinations/${p.region}/${p.place}`} className="absolute inset-0 flex flex-col justify-end p-5 text-cream md:p-6">
+            <Reveal
+              key={p.key}
+              delay={(i % 4) * 60}
+              className="group relative isolate aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-night shadow-[0_24px_50px_-30px_rgba(29,24,19,0.7)] sm:aspect-[3/4] lg:aspect-[2/3]"
+            >
+              <Link href={`/destinations/${p.region}/${p.place}`} className="absolute inset-0 flex flex-col justify-between p-4 text-cream sm:p-5">
                 <Image
                   src={img(`popular/${p.key}`)}
-                  alt={t(`names.${p.key}`)}
+                  alt=""
                   fill
-                  sizes="(max-width:768px) 100vw, (max-width:1024px) 50vw, 25vw"
+                  sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
                   className="-z-20 object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
                 />
-                {/* Light gradient at rest; it deepens on hover (and always on phones and touch screens) so the summary stays readable. */}
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night/80 via-night/15 to-transparent transition-colors duration-500 group-hover:via-night/60 group-hover:from-night/95 max-md:via-night/55 max-md:from-night/95 [@media(hover:none)]:via-night/55 [@media(hover:none)]:from-night/95" />
-                <h3 className="font-serif text-2xl leading-tight">{t(`names.${p.key}`)}</h3>
-                {/* The summary slides open under the name on hover; phones and touch screens show it all the time. */}
-                {summary && (
-                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-hover:grid-rows-[1fr] max-md:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr]">
-                    <p className="line-clamp-4 overflow-hidden text-sm leading-relaxed text-cream/85 opacity-0 transition-opacity duration-500 group-hover:opacity-100 max-md:opacity-100 [@media(hover:none)]:opacity-100">
-                      <span className="block pt-2">{summary}</span>
-                    </p>
-                  </div>
-                )}
-                <ExploreButton label={tc('exploreMore')} tone="glass" className="mt-4 self-start py-1.5 pl-5 pr-1.5 text-sm" />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 -z-10"
+                  style={{
+                    background: `linear-gradient(to top, ${p.tint} 0%, ${p.tint}eb 24%, ${p.tint}00 62%), linear-gradient(to bottom, rgba(29,24,19,0.35), transparent 22%)`,
+                  }}
+                />
+
+                <div className="flex items-start justify-between gap-3">
+                  <span className="grid size-9 place-items-center rounded-full border border-cream/30 bg-night/25 backdrop-blur-md">
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  <span className="rounded-full border border-cream/30 bg-night/30 px-2.5 py-1 text-[11px] font-semibold leading-none backdrop-blur-md">
+                    {tr(`${p.region}.short`)}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-serif text-[2rem] leading-[1.05] sm:text-[2.2rem]">{t(`names.${p.key}`)}</h3>
+                  {summary && <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-cream/85">{summary}</p>}
+                  {/* On hover (or keyboard focus) the round arrow stretches into a full-width bar and "Explore more" slides in. */}
+                  <span className="mt-5 flex h-9 w-9 items-center justify-center rounded-full bg-cream text-night transition-[width,background-color] duration-500 ease-out group-hover:w-full group-hover:bg-sun group-has-[:focus-visible]:w-full group-has-[:focus-visible]:bg-sun">
+                    <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold opacity-0 transition-[max-width,opacity,margin] duration-500 ease-out group-hover:mr-2 group-hover:max-w-48 group-hover:opacity-100 group-has-[:focus-visible]:mr-2 group-has-[:focus-visible]:max-w-48 group-has-[:focus-visible]:opacity-100">
+                      {tc('exploreMore')}
+                    </span>
+                    <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
+                  </span>
+                </div>
               </Link>
             </Reveal>
           )

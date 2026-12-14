@@ -22,3 +22,9 @@ export function cloudinaryImage(source: string) {
 
 /** URL for a curated root photo referenced by its content key. */
 export const img = (key: string) => cloudinaryImage(`/images/${key}.jpg`)
+
+/** 1200x630 crop of a curated photo, the size link previews expect. */
+export function socialImg(key: string) {
+  const url = img(key)
+  return url.startsWith(cloudinaryBase) ? url.replace(sourceTransform, 'c_fill,g_auto,w_1200,h_630,q_auto/') : url
+}

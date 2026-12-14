@@ -4,7 +4,7 @@ import { Check } from 'lucide-react'
 import { getFamilyTrip } from '@/lib/content'
 import { getEditedPage } from '@/features/site/server/pages'
 import { img } from '@/lib/images'
-import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
+import { alternates, searchDescription, pageImage, socialMetadata } from '@/lib/seo'
 import { testimonials } from '@/content/testimonials'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'Family' })
   const title = t('metaTitle')
   const description = searchDescription(getFamilyTrip(locale).intro[0])
-  return { title, description, alternates: alternates(locale, '/family-meeting-trip'), ...socialMetadata(locale, '/family-meeting-trip', { title, description }) }
+  return { title, description, alternates: alternates(locale, '/family-meeting-trip'), ...socialMetadata(locale, '/family-meeting-trip', { title, description, image: pageImage('family-reunion', title) }) }
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ locale: string }> }) {

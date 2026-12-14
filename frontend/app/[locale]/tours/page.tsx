@@ -6,14 +6,14 @@ import { TourExplorer } from '@/features/tours/TourExplorer'
 import { PlanCta } from '@/components/sections/PlanCta'
 import { JsonLd, itemListLd } from '@/components/seo/JsonLd'
 
-import { absolute, alternates, localePath, socialMetadata } from '@/lib/seo'
+import { absolute, alternates, localePath, pageImage, socialMetadata } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'Tours' })
   const title = t('metaTitle')
   const description = t('metaDescription')
-  return { title, description, alternates: alternates(locale, '/tours'), ...socialMetadata(locale, '/tours', { title, description }) }
+  return { title, description, alternates: alternates(locale, '/tours'), ...socialMetadata(locale, '/tours', { title, description, image: pageImage('gheralta-cliffs', title) }) }
 }
 
 export default async function ToursPage({ params }: { params: Promise<{ locale: string }> }) {

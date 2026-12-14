@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getTerms } from '@/lib/content'
 import { getEditedPage } from '@/features/site/server/pages'
 import { site } from '@/content/site'
-import { alternates, socialMetadata } from '@/lib/seo'
+import { alternates, pageImage, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'Terms' })
   const title = t('title')
   const description = t('metaDescription')
-  return { title, description, alternates: alternates(locale, '/terms'), ...socialMetadata(locale, '/terms', { title, description }) }
+  return { title, description, alternates: alternates(locale, '/terms'), ...socialMetadata(locale, '/terms', { title, description, image: pageImage('gondar-castle', title) }) }
 }
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
