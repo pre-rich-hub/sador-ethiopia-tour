@@ -29,14 +29,14 @@ export function WhySador() {
   const t = useTranslations('Home.why')
   return (
     <section className="relative isolate overflow-hidden py-24 text-cream sm:py-32">
-      {/* Full-bleed HD backdrop, softly blurred so the cards stay the focus */}
+      {/* Full-bleed HD backdrop, only lightly blurred so the photo still reads behind the cards */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image
           src={img('dallol-sulphur-sunset')}
           alt=""
           fill
           sizes="100vw"
-          className="scale-110 object-cover blur-[3px]"
+          className="scale-105 object-cover blur-[1px]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-night/75 via-night/45 to-night/80" />
       </div>
