@@ -15,7 +15,6 @@ const cards = [
   ['destinations', 'Destinations', '/admin/destinations'],
   ['bookings', 'Bookings', '/admin/bookings'],
   ['contacts', 'Contacts', '/admin/contacts'],
-  ['testimonials', 'Testimonials', '/admin/testimonials'],
   ['subscribers', 'Subscribers', '/admin/subscribers'],
   ['galleryImages', 'Gallery images', '/admin/gallery'],
   ['blogPosts', 'Blog posts', '/admin/blog'],

@@ -35,13 +35,6 @@ export type ResourceConfig = {
   empty: string
 }
 
-const platforms: FieldOption[] = [
-  { value: '', label: 'None' },
-  { value: 'Tripadvisor', label: 'Tripadvisor' },
-  { value: 'SafariBookings', label: 'SafariBookings' },
-  { value: 'Google', label: 'Google' },
-]
-
 export const resourceConfigs: Record<string, ResourceConfig> = {
   destinations: {
     key: 'destinations',
@@ -84,31 +77,6 @@ export const resourceConfigs: Record<string, ResourceConfig> = {
     fields: [{ name: 'categoryName', label: 'Name', type: 'text', required: true }],
     canCreate: true, canEdit: true, canDelete: true,
     empty: 'No tour categories yet.',
-  },
-  testimonials: {
-    key: 'testimonials',
-    title: 'Testimonials',
-    singular: 'testimonial',
-    endpoint: '/admin/testimonials',
-    columns: [
-      { key: 'reviewerName', label: 'Reviewer' },
-      { key: 'platform', label: 'Platform' },
-      { key: 'rating', label: 'Rating', kind: 'number' },
-      { key: 'title', label: 'Title' },
-      { key: 'message', label: 'Message' },
-    ],
-    fields: [
-      { name: 'reviewerName', label: 'Reviewer', type: 'text', required: true },
-      { name: 'message', label: 'Message', type: 'textarea', required: true },
-      { name: 'profession', label: 'Profession', type: 'text' },
-      { name: 'platform', label: 'Platform', type: 'select', options: platforms },
-      { name: 'rating', label: 'Rating (1-5)', type: 'number' },
-      { name: 'title', label: 'Review title', type: 'text' },
-      { name: 'reviewDate', label: 'Review date', type: 'text', placeholder: 'March 2026' },
-      { name: 'imageUrl', label: 'Avatar URL', type: 'url', help: 'Must start with https://' },
-    ],
-    canCreate: true, canEdit: true, canDelete: true,
-    empty: 'No testimonials yet.',
   },
   subscribers: {
     key: 'subscribers',
