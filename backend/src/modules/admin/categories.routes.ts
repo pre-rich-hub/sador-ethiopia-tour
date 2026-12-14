@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "../../config/database.js";
 import { asyncHandler } from "../../utils/async-handler.js";
 import { ok } from "../../utils/api-response.js";
+import { HttpError } from "../../middleware/error.middleware.js";
 import { mapCategory } from "../../utils/mappers.js";
 import { slugify } from "../../utils/slug.js";
 
@@ -27,6 +28,23 @@ categoriesRouter.get(
       "Categories fetched successfully",
       categories.map(mapCategory),
     );
+  }),
+);
+
+categoriesRouter.get(
+  "/categories/:id",
+  asyncHandler(async (req, res) => {
+    const id = idParam.parse(req.params.id);
+    const category = await prisma.tourCategory.findUnique({
+      where: { id },
+      include: { _count: { select: { tours: true } } },
+    });
+    if (!category) throw new HttpError(404, "Category not found");
+    // The edit form's field is `categoryName`; the list mapper calls it `name`.
+    return ok(res, "Category fetched successfully", {
+      ...mapCategory(category),
+      categoryName: category.categoryName,
+    });
   }),
 );
 

@@ -146,6 +146,24 @@ blogRouter.get(
   }),
 );
 
+blogRouter.get(
+  "/blog-categories/:id",
+  asyncHandler(async (req, res) => {
+    const id = idParam.parse(req.params.id);
+    const cat = await prisma.blogCategory.findUnique({
+      where: { id },
+      include: { _count: { select: { posts: true } } },
+    });
+    if (!cat) throw new HttpError(404, "Blog category not found");
+    return ok(res, "Blog category fetched successfully", {
+      id: cat.id,
+      name: cat.name,
+      slug: cat.slug,
+      postCount: cat._count.posts,
+    });
+  }),
+);
+
 blogRouter.post(
   "/blog-categories",
   asyncHandler(async (req, res) => {

@@ -57,6 +57,10 @@ describe("parseCategoryIds", () => {
     expect(parseCategoryIds("[1,2.5,-4]")).toEqual([1, -4]);
   });
 
+  it("parses a single id, as sent by a form with one box checked", () => {
+    expect(parseCategoryIds("12")).toEqual([12]);
+  });
+
   it("falls back to a comma split for non-JSON strings", () => {
     expect(parseCategoryIds("1, 2 , 3")).toEqual([1, 2, 3]);
   });

@@ -2,6 +2,7 @@
 
 import { ImagePlus } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { adminImageSrc } from '@/lib/admin/format'
 
 export function ImageField({
   name,
@@ -41,7 +42,7 @@ export function ImageField({
         </label>
         {value && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={value} alt="Current" className="size-16 rounded-xl border border-line object-cover" />
+          <img src={adminImageSrc(value)} alt="Current" className="size-16 rounded-xl border border-line object-cover" />
         )}
         <span className={cn('text-xs', error ? 'text-clay' : 'text-muted')}>
           {error ?? 'JPG, PNG, WebP or AVIF, up to 4 MB'}

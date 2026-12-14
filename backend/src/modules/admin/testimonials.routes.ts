@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "../../config/database.js";
 import { asyncHandler } from "../../utils/async-handler.js";
 import { ok } from "../../utils/api-response.js";
+import { HttpError } from "../../middleware/error.middleware.js";
 import { mapTestimonial } from "../../utils/mappers.js";
 
 export const testimonialsRouter: RouterType = Router();
@@ -40,6 +41,16 @@ testimonialsRouter.get(
       "Testimonials fetched successfully",
       testimonials.map(mapTestimonial),
     );
+  }),
+);
+
+testimonialsRouter.get(
+  "/testimonials/:id",
+  asyncHandler(async (req, res) => {
+    const id = idParam.parse(req.params.id);
+    const testimonial = await prisma.testimonial.findUnique({ where: { id } });
+    if (!testimonial) throw new HttpError(404, "Testimonial not found");
+    return ok(res, "Testimonial fetched successfully", mapTestimonial(testimonial));
   }),
 );
 

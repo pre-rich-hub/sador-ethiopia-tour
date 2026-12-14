@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-react'
 import { apiFetch, errorMessage } from '@/lib/admin/api'
 import type { GalleryImage, Tour } from '@/lib/admin/types'
+import { adminImageSrc } from '@/lib/admin/format'
 import { AdminButton, adminButtonClass } from './AdminButton'
 import { Card } from './Card'
 import { ConfirmDialog } from './ConfirmDialog'
@@ -166,7 +167,7 @@ export function GalleryManager() {
                 {group.images.map((image, index) => (
                   <li key={image.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-sand/40 p-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image.imageUrl} alt="" className="size-16 rounded-xl border border-line object-cover" />
+                    <img src={adminImageSrc(image.imageUrl)} alt="" className="size-16 rounded-xl border border-line object-cover" />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-ink">{image.caption || 'No caption'}</p>
                       <p className="text-xs text-muted">{image.location || 'No location'} · #{image.id}</p>

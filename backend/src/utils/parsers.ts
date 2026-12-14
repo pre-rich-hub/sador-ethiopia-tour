@@ -53,6 +53,9 @@ export function parseCategoryIds(value: unknown): number[] {
     try {
       const parsed = JSON.parse(value);
       if (Array.isArray(parsed)) return parsed.map(Number).filter(Number.isInteger);
+      // A form with one checked box sends a single value such as "12", which
+      // JSON.parse reads as a number rather than a list.
+      if (Number.isInteger(parsed)) return [parsed];
     } catch {
       return value.split(",").map(Number).filter(Number.isInteger);
     }

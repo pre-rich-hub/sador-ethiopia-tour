@@ -35,5 +35,4 @@ export const navActivities = [
 export const navAbout = [
   { key: 'aboutUs', href: '/about' },
   { key: 'aboutEthiopia', href: '/about-ethiopia' },
-  { key: 'contact', href: '/contact#plan' },
 ] as const

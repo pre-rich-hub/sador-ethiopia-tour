@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { asText, formatDate, getCell } from '@/lib/admin/format'
+import { adminImageSrc, asText, formatDate, getCell } from '@/lib/admin/format'
 import { cn } from '@/lib/cn'
 import type { ResourceColumn } from '@/lib/admin/resources'
 
@@ -54,7 +54,7 @@ function Cell<T>({ column, row }: { column: ResourceColumn; row: T }) {
   if (column.kind === 'image') {
     return typeof value === 'string' && value ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={value} alt="" className="size-12 rounded-xl border border-line object-cover" />
+      <img src={adminImageSrc(value)} alt="" className="size-12 rounded-xl border border-line object-cover" />
     ) : (
       <span className="text-muted">—</span>
     )
