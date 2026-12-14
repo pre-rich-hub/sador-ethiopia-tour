@@ -1,15 +1,20 @@
 import { routing } from '@/i18n/routing'
 import { site } from '@/content/site'
-import { img } from '@/lib/images'
+import { socialImg } from '@/lib/images'
 
 const ogLocales: Record<string, string> = { en: 'en_US', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', es: 'es_ES' }
 
-export type SocialImage = string | { url: string; alt?: string }
+export type SocialImage = string | { url: string; alt?: string; width?: number; height?: number }
 
 /** Social card used when a page has no more specific image. */
-export const defaultOgImage: SocialImage = {
-  url: img('lalibela-bete-giorgis-pilgrims'),
-  alt: 'Pilgrims at the rock-hewn churches of Lalibela, Ethiopia',
+export const defaultOgImage: SocialImage = pageImage(
+  'lalibela-bete-giorgis-pilgrims',
+  'Pilgrims at the rock-hewn churches of Lalibela, Ethiopia',
+)
+
+/** Link-preview card built from a page's own photo. */
+export function pageImage(key: string, alt: string): SocialImage {
+  return { url: socialImg(key), alt, width: 1200, height: 630 }
 }
 
 export function localePath(locale: string, path: string) {

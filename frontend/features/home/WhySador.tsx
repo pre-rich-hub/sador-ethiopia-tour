@@ -32,7 +32,7 @@ export function WhySador() {
       {/* Full-bleed HD backdrop, softly blurred so the cards stay the focus */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image
-          src={img('simien-escarpment')}
+          src={img('dallol-sulphur-sunset')}
           alt=""
           fill
           sizes="100vw"

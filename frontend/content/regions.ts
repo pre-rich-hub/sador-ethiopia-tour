@@ -28,7 +28,7 @@ export const regions: Region[] = [
       'Ethiopia’s Historic Route is one of the great journeys of Africa. In Axum stand the carved obelisks of a kingdom that traded with Rome and is said to guard the Ark of the Covenant. Gondar’s 17th-century castles earned it the name “Camelot of Africa”, and in Lalibela eleven medieval churches were hewn down into the red volcanic rock.',
       'Between them lie the island monasteries of Lake Tana, the thundering Blue Nile Falls, the cliff-top churches of Gheralta, the ancient mosque at Negash — and the jagged escarpments of the Simien Mountains, home of the gelada baboon.',
     ],
-    image: 'lalibela-bete-giorgis',
+    image: 'lalibela-bete-giorgis-above',
     tourRegion: 'historic-north',
   },
   {

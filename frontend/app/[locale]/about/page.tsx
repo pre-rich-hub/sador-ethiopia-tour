@@ -5,7 +5,7 @@ import { getAbout } from '@/lib/content'
 import { getEditedPage } from '@/features/site/server/pages'
 import { img } from '@/lib/images'
 import { site } from '@/content/site'
-import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
+import { alternates, searchDescription, pageImage, socialMetadata } from '@/lib/seo'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
 import { ButtonLink } from '@/components/ui/ButtonLink'
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'About' })
   const title = t('metaTitle')
   const description = searchDescription(getAbout(locale).intro[0])
-  return { title, description, alternates: alternates(locale, '/about'), ...socialMetadata(locale, '/about', { title, description }) }
+  return { title, description, alternates: alternates(locale, '/about'), ...socialMetadata(locale, '/about', { title, description, image: pageImage('travellers-family', title) }) }
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

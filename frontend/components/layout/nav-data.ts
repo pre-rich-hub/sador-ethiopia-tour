@@ -5,7 +5,7 @@
 
 export const navDestinations = [
   { key: 'addis-ababa', image: 'addis-skyline-aerial' },
-  { key: 'historic-north', image: 'lalibela-bete-giorgis' },
+  { key: 'historic-north', image: 'lalibela-bete-giorgis-above' },
   { key: 'cultural-south', image: 'omo-hamar-women' },
   { key: 'eastern-ethiopia', image: 'harar-gate' },
   { key: 'afar', image: 'danakil-erta-ale' },

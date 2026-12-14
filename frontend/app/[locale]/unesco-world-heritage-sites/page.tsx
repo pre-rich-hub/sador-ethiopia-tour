@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { getPlaces, getUnescoSites } from '@/lib/content'
 import { img } from '@/lib/images'
-import { alternates, searchDescription, socialMetadata } from '@/lib/seo'
+import { alternates, searchDescription, pageImage, socialMetadata } from '@/lib/seo'
 import { Link } from '@/i18n/navigation'
 import { PageHero } from '@/components/ui/PageHero'
 import { Reveal } from '@/components/ui/Reveal'
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'Unesco' })
   const title = t('metaTitle')
   const description = searchDescription(t('lede'))
-  return { title, description, alternates: alternates(locale, '/unesco-world-heritage-sites'), ...socialMetadata(locale, '/unesco-world-heritage-sites', { title, description }) }
+  return { title, description, alternates: alternates(locale, '/unesco-world-heritage-sites'), ...socialMetadata(locale, '/unesco-world-heritage-sites', { title, description, image: pageImage('axum-obelisk', title) }) }
 }
 
 export default async function UnescoPage({ params }: { params: Promise<{ locale: string }> }) {
