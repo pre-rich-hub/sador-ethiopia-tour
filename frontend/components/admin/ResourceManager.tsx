@@ -146,8 +146,7 @@ function buildPayload(
     }
     const raw = values[field.name] ?? ''
     if (field.required && String(raw).trim() === '') throw new Error(`${field.label} is required`)
-    const value = field.transform ? field.transform(raw) : raw
-    entries.push([field.submit ?? field.name, String(value ?? '')])
+    entries.push([field.submit ?? field.name, String(raw ?? '')])
   }
 
   if (entries.some(([, value]) => value instanceof File)) {
