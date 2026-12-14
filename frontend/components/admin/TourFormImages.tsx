@@ -2,6 +2,7 @@
 
 import { ImagePlus } from 'lucide-react'
 import type { Tour } from '@/lib/admin/types'
+import { adminImageSrc } from '@/lib/admin/format'
 import { Card } from './Card'
 import { ImageField } from './ImageField'
 
@@ -65,7 +66,7 @@ export function TourFormImages({
                 )}
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image.imageUrl} alt="" className="size-16 rounded-xl object-cover" />
+              <img src={adminImageSrc(image.imageUrl)} alt="" className="size-16 rounded-xl object-cover" />
             </label>
           ))}
         </div>

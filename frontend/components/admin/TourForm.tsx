@@ -69,6 +69,10 @@ export function TourForm({ id }: { id?: string }) {
       notify('Add at least one tour image before saving.', 'error')
       return
     }
+    if (selectedDestinations.length === 0) {
+      notify('Choose at least one destination before saving.', 'error')
+      return
+    }
 
     setSaving(true)
     const form = new FormData()

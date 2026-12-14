@@ -38,7 +38,10 @@ function toCount(value: unknown): number {
 function parseTourDestinationIds(body: Record<string, unknown>): number[] {
   const destinationIds = [...new Set(parseCategoryIds(body.tourDestinations).filter((id) => id > 0))];
   if (destinationIds.length > 0) return destinationIds;
-  return [tourDestinationSchema.parse(body.tourDestination)];
+  // Without this, a tour with no destination fails with a bare "Expected number, received nan".
+  const single = tourDestinationSchema.safeParse(body.tourDestination);
+  if (!single.success) throw new HttpError(422, "Choose at least one destination for this tour");
+  return [single.data];
 }
 
 async function uniqueTourSlug(title: string, excludeId?: number): Promise<string> {
