@@ -59,7 +59,7 @@
       "activities": "Aktivitäten",
       "festivals": "Feste & Veranstaltungen",
       "unesco": "UNESCO-Welterbestätten",
-      "family": "Familienzusammenführungsreisen"
+      "family": "Reisen zum äthiopischen Kulturerbe"
     },
     "aboutLinks": {
       "aboutUs": "Über Sador",
@@ -473,7 +473,7 @@
     "title": "Ihr Tor zur Entdeckung Äthiopiens",
     "lede": "Entdecken Sie Äthiopien. Erleben Sie seine Menschen. Schaffen Sie Erinnerungen fürs Leben.",
     "ctaTours": "Unsere Reisen entdecken",
-    "ctaFamily": "Familienbegegnungsreisen",
+    "ctaFamily": "Reisen zum äthiopischen Kulturerbe",
     "img1": "Sador-Reisende bei einem äthiopischen Essen",
     "whoKicker": "Wer wir sind",
     "storyKicker": "Unsere Geschichte",
@@ -500,15 +500,15 @@
     "makeMemories": "Make memories."
   },
   "Family": {
-    "metaTitle": "Familienzusammenführungsreisen",
+    "metaTitle": "Reisen zum äthiopischen Kulturerbe",
     "kicker": "Die Reise nach Hause",
-    "title": "Familienzusammenführungsreisen nach Äthiopien",
+    "title": "Reisen zum äthiopischen Kulturerbe",
     "lede": "Einfühlsame, rundum begleitete Reisen für Adoptierte und Adoptivfamilien, die ihre leibliche Familie in Äthiopien wiedersehen.",
     "cta": "Ihr Wiedersehen planen",
     "expectKicker": "Was Sie erwartet",
     "whyKicker": "Warum wir",
     "whyTitle": "Eine Reise der Liebe, Heilung und Entdeckung",
-    "includedTitle": "Was eine Familienzusammenführungsreise umfasst",
+    "includedTitle": "Was Ihre Reise umfasst",
     "storiesKicker": "Familien, die wir begleitet haben",
     "storiesTitle": "Geschichten vom Nachhausekommen",
     "originalReview": "Originalbewertung"

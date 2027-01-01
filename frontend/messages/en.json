@@ -59,7 +59,7 @@
       "activities": "Activities",
       "festivals": "Festivals & events",
       "unesco": "UNESCO World Heritage Sites",
-      "family": "Family meeting trips"
+      "family": "Ethiopian Heritage Tours"
     },
     "aboutLinks": {
       "aboutUs": "About Sador",
@@ -473,7 +473,7 @@
     "title": "Your gateway to discovering Ethiopia",
     "lede": "Discover Ethiopia. Experience its people. Make memories that last a lifetime.",
     "ctaTours": "Explore our journeys",
-    "ctaFamily": "Family meeting trips",
+    "ctaFamily": "Ethiopian Heritage Tours",
     "img1": "Sador travellers sharing an Ethiopian meal",
     "whoKicker": "Who we are",
     "storyKicker": "Our story",
@@ -500,15 +500,15 @@
     "makeMemories": "Make memories."
   },
   "Family": {
-    "metaTitle": "Family meeting trips",
+    "metaTitle": "Ethiopian Heritage Tours",
     "kicker": "The journey home",
-    "title": "Family meeting trips to Ethiopia",
+    "title": "Ethiopian Heritage Tours",
     "lede": "Sensitive, fully supported journeys for adoptees and adoptive families reuniting with birth family in Ethiopia.",
     "cta": "Start planning your reunion",
     "expectKicker": "What to expect",
     "whyKicker": "Why choose us",
     "whyTitle": "A journey of love, healing and discovery",
-    "includedTitle": "What a family meeting trip includes",
+    "includedTitle": "What your heritage tour includes",
     "storiesKicker": "Families we’ve travelled with",
     "storiesTitle": "Stories of coming home",
     "originalReview": "Original review"

@@ -44,7 +44,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <p className="mt-8 border-l-2 border-sun pl-5 font-serif text-xl italic leading-relaxed">{c.belief}</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href="/tours">{t('ctaTours')}</ButtonLink>
-            <ButtonLink href="/family-meeting-trip" variant="outline">
+            <ButtonLink href="/ethiopian-heritage-tours" variant="outline">
               {t('ctaFamily')}
             </ButtonLink>
           </div>
@@ -170,7 +170,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <section className="relative overflow-hidden bg-night text-cream">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[22rem]">
-            <Image src={img('family-reunion')} alt={t('heritageTitle')} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            <Image src={img('sador/heritage-visit')} alt={t('heritageTitle')} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <Reveal className="px-5 py-20 sm:px-12 sm:py-24 lg:px-16">
             <p className="kicker text-cream/70">{t('heritageKicker')}</p>
@@ -182,7 +182,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               ))}
             </div>
             <div className="mt-10">
-              <ButtonLink href="/family-meeting-trip">{t('ctaFamily')}</ButtonLink>
+              <ButtonLink href="/ethiopian-heritage-tours">{t('ctaFamily')}</ButtonLink>
             </div>
           </Reveal>
         </div>

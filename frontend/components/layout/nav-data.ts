@@ -14,7 +14,7 @@ export const navDestinations = [
 ].map((d) => ({ ...d, href: `/destinations/${d.key}` }))
 
 export const navItineraries = [
-  { key: 'city', href: '/tours?style=city', image: 'addis-night' },
+  { key: 'city', href: '/tours?style=city', image: 'addis-trinity' },
   { key: 'short', href: '/tours?style=short', image: 'entoto-park' },
   { key: 'historic-north', href: '/tours?style=historic-north', image: 'gondar-fasil-castle' },
   { key: 'cultural-south', href: '/tours?style=cultural-south', image: 'omo-mursi-women' },
@@ -26,7 +26,7 @@ export const navItineraries = [
 
 export const navActivities = [
   { key: 'cultural-experience', href: '/activities#cultural-experience', image: 'travellers-dinner' },
-  { key: 'events-and-festivals', href: '/activities#events-and-festivals', image: 'timket-procession' },
+  { key: 'events-and-festivals', href: '/activities#events-and-festivals', image: 'sador/timket-gondar' },
   { key: 'nature-activities', href: '/activities#nature-activities', image: 'bale-nyala' },
   { key: 'outdoor-activities', href: '/activities#outdoor-activities', image: 'rafting' },
   { key: 'educational-tours', href: '/activities/educational-tours', image: 'addis-national-museum' },

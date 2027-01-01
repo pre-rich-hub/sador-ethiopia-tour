@@ -29,7 +29,7 @@ export const testimonials: Testimonial[] = [
     name: 'Jessica P.',
     country: 'USA',
     lang: 'en',
-    trip: 'Family meeting trip',
+    trip: 'Ethiopian Heritage Tours',
     quote:
       'My daughter and I travelled to Ethiopia so she could see the country of her birth and meet the family who hadn’t seen her in sixteen years. Sisay navigated the whole trip with ease and understanding — he translated for us and spent hours in her family’s homes. We are beyond thankful for this unforgettable trip.',
   },

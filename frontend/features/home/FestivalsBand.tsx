@@ -8,8 +8,8 @@ import { SunArc } from '@/components/ui/SunArc'
 import { ExploreButton } from '@/components/ui/ExploreButton'
 
 const festivals = [
-  { key: 'genna', image: 'genna-lalibela-pilgrims', href: '/tours/genna-ethiopian-christmas-lalibela' },
-  { key: 'timket', image: 'timket-procession', href: '/tours/timket-festival-gondar' },
+  { key: 'genna', image: 'sador/genna-lalibela', href: '/tours/genna-ethiopian-christmas-lalibela' },
+  { key: 'timket', image: 'sador/timket-gondar', href: '/tours/timket-festival-gondar' },
   { key: 'ashenda', image: 'ashenda-group', href: '/activities/ashenda' },
   { key: 'meskel', image: 'meskel-damera', href: '/activities/meskel' },
 ] as const

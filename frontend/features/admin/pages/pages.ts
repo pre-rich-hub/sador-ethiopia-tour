@@ -7,7 +7,7 @@ export const adminPages = [
   { key: 'terms', label: 'Terms & conditions', route: '/terms', original: terms },
   { key: 'about', label: 'About us', route: '/about', original: about },
   { key: 'aboutEthiopia', label: 'About Ethiopia', route: '/about-ethiopia', original: aboutEthiopia },
-  { key: 'familyTrip', label: 'Family meeting trip', route: '/family-meeting-trip', original: familyTrip },
+  { key: 'familyTrip', label: 'Ethiopian Heritage Tours', route: '/ethiopian-heritage-tours', original: familyTrip },
 ] as const
 
 export type AdminPageKey = (typeof adminPages)[number]['key']

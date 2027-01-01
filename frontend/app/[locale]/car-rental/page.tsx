@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'CarRental' })
   const title = t('metaTitle')
   const description = searchDescription(t('lede'))
-  return { title, description, alternates: alternates(locale, '/car-rental'), ...socialMetadata(locale, '/car-rental', { title, description, image: pageImage('hadar-dig', title) }) }
+  return { title, description, alternates: alternates(locale, '/car-rental'), ...socialMetadata(locale, '/car-rental', { title, description, image: pageImage('sador/rental-fleet', title) }) }
 }
 
 export default async function CarRentalPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -40,7 +40,7 @@ export default async function CarRentalPage({ params }: { params: Promise<{ loca
 
   return (
     <>
-      <PageHero image="hadar-dig" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('carRental') }]}>
+      <PageHero image="sador/rental-fleet" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('carRental') }]}>
         <ButtonLink href={enquire}>{t('enquire')}</ButtonLink>
       </PageHero>
 
