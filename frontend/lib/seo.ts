@@ -14,7 +14,10 @@ export const defaultOgImage: SocialImage = pageImage(
 
 /** Link-preview card built from a page's own photo. */
 export function pageImage(key: string, alt: string): SocialImage {
-  return { url: socialImg(key), alt, width: 1200, height: 630 }
+  const url = socialImg(key)
+  // Local photos retain their original aspect ratio instead of a Cloudinary crop.
+  if (url.startsWith('/')) return { url, alt }
+  return { url, alt, width: 1200, height: 630 }
 }
 
 export function localePath(locale: string, path: string) {

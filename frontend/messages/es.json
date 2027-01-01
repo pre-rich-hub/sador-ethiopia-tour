@@ -59,7 +59,7 @@
       "activities": "Actividades",
       "festivals": "Fiestas y eventos",
       "unesco": "Patrimonio Mundial de la UNESCO",
-      "family": "Viajes de reencuentro familiar"
+      "family": "Viajes al patrimonio etíope"
     },
     "aboutLinks": {
       "aboutUs": "Sobre Sador",
@@ -473,7 +473,7 @@
     "title": "Su puerta para descubrir Etiopía",
     "lede": "Descubra Etiopía. Conozca a su gente. Cree recuerdos para toda la vida.",
     "ctaTours": "Explore nuestros viajes",
-    "ctaFamily": "Viajes de reencuentro familiar",
+    "ctaFamily": "Viajes al patrimonio etíope",
     "img1": "Viajeros de Sador compartiendo una comida etíope",
     "whoKicker": "Quiénes somos",
     "storyKicker": "Nuestra historia",
@@ -500,15 +500,15 @@
     "makeMemories": "Make memories."
   },
   "Family": {
-    "metaTitle": "Viajes de reencuentro familiar",
+    "metaTitle": "Viajes al patrimonio etíope",
     "kicker": "El viaje a casa",
-    "title": "Viajes de reencuentro familiar a Etiopía",
+    "title": "Viajes al patrimonio etíope",
     "lede": "Viajes sensibles y totalmente acompañados para personas adoptadas y familias adoptivas que se reencuentran con su familia biológica en Etiopía.",
     "cta": "Planifica tu reencuentro",
     "expectKicker": "Qué esperar",
     "whyKicker": "Por qué elegirnos",
     "whyTitle": "Un viaje de amor, sanación y descubrimiento",
-    "includedTitle": "Qué incluye un viaje de reencuentro",
+    "includedTitle": "Qué incluye tu viaje",
     "storiesKicker": "Familias con las que hemos viajado",
     "storiesTitle": "Historias de volver a casa",
     "originalReview": "Reseña original"

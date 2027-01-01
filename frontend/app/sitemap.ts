@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latestPost = posts.reduce((latest, p) => (p.date > latest ? p.date : latest), '')
   const entries: SitemapEntry[] = [
     { path: '/' }, { path: '/tours' }, { path: '/destinations' }, { path: '/activities' },
-    { path: '/unesco-world-heritage-sites' }, { path: '/about-ethiopia' }, { path: '/family-meeting-trip' },
+    { path: '/unesco-world-heritage-sites' }, { path: '/about-ethiopia' }, { path: '/ethiopian-heritage-tours' },
     { path: '/about' }, { path: '/contact' }, { path: '/blog', lastModified: latestPost || undefined },
     { path: '/terms' }, { path: '/car-rental' }, { path: '/layover-tours' },
     ...getTours('en').map((t) => ({ path: `/tours/${t.slug}` })),

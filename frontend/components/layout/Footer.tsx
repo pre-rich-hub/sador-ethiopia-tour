@@ -102,7 +102,7 @@ export function Footer() {
           <FooterLink href="/contact#plan">{tn('aboutLinks.contact')}</FooterLink>
           <FooterLink href="/activities">{tn('exp.activities')}</FooterLink>
           <FooterLink href="/unesco-world-heritage-sites">{tn('exp.unesco')}</FooterLink>
-          <FooterLink href="/family-meeting-trip">{tn('exp.family')}</FooterLink>
+          <FooterLink href="/ethiopian-heritage-tours">{tn('exp.family')}</FooterLink>
           <FooterLink href="/terms">{t('terms')}</FooterLink>
         </FooterCol>
         </div>

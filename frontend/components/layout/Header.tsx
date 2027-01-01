@@ -84,8 +84,8 @@ export function Header() {
       onMouseLeave={leave}
     >
       {/* 2xl: a slightly wider bar so the wordmark, menu and buttons all fit. */}
-      <div className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-20 2xl:max-w-[1440px]!">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label={site.name}>
+      <div className="container-x flex h-[72px] items-center justify-between gap-2 sm:gap-6 lg:h-20 xl:max-w-[1440px]! xl:max-2xl:gap-3 xl:max-2xl:px-6!">
+        <Link href="/" className="flex shrink-0 items-center gap-2 max-[360px]:gap-1 max-[360px]:[&>img]:h-6!" aria-label={site.name}>
           {/* Emblem: full colour on the light bar, cream over the hero photo and in the dark theme. */}
           <Image
             src={solid ? '/brand/sador-emblem.png' : '/brand/sador-emblem-white.png'}
@@ -99,8 +99,6 @@ export function Header() {
             <Image src="/brand/sador-emblem-white.png" alt="" width={472} height={408} priority className="hidden h-11 w-auto lg:h-12 dark:block" />
           )}
           {/* Script wordmark: dark on the solid bar, light over the hero photo. */}
-          {/* Between xl and 2xl the menu needs the room, so only the emblem shows. */}
-          <span className="contents xl:hidden 2xl:contents">
           {/* In the dark theme the solid bar is dark too, so the light wordmark is used throughout. */}
           <Image
             src={solid ? '/brand/sador-wordmark.png' : '/brand/sador-wordmark-white.png'}
@@ -110,15 +108,14 @@ export function Header() {
             priority
             fetchPriority="high"
             sizes="128px"
-            className={cn('h-9 w-auto lg:h-10', solid && 'dark:hidden')}
+            className={cn('h-8 w-auto sm:h-9 lg:h-10 xl:max-2xl:h-8', solid && 'dark:hidden')}
           />
           {solid && (
-            <Image src="/brand/sador-wordmark-white.png" alt="" width={613} height={200} priority sizes="128px" className="hidden h-9 w-auto lg:h-10 dark:block" />
+            <Image src="/brand/sador-wordmark-white.png" alt="" width={613} height={200} priority sizes="128px" className="hidden h-8 w-auto sm:h-9 lg:h-10 xl:max-2xl:h-8 dark:block" />
           )}
-          </span>
         </Link>
 
-        <nav className="hidden items-center gap-0.5 uppercase tracking-[0.03em] xl:flex" aria-label={t('main')}>
+        <nav className="hidden items-center gap-0.5 uppercase tracking-[0.03em] xl:flex xl:max-2xl:[&>a]:px-1 xl:max-2xl:[&>a]:text-xs" aria-label={t('main')}>
           {items.map((it) => (
             <Link
               key={it.key}
@@ -147,12 +144,12 @@ export function Header() {
           </Link>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1 xl:gap-2">
+        <div className="flex shrink-0 items-center gap-1 2xl:gap-2">
           <ThemeToggle solid={solid} />
           <LanguageSwitcher solid={solid} />
           <Link
             href="/contact#plan"
-            className="hidden whitespace-nowrap rounded-full bg-sun px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-night shadow-[0_8px_24px_-12px_rgba(223,133,80,0.55)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-sun px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-night shadow-[0_8px_24px_-12px_rgba(223,133,80,0.55)] transition-transform hover:-translate-y-0.5 sm:inline-flex xl:max-2xl:px-3 xl:max-2xl:text-xs"
           >
             {t('plan')}
           </Link>

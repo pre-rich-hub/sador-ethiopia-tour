@@ -59,7 +59,7 @@
       "activities": "Attività",
       "festivals": "Feste ed eventi",
       "unesco": "Siti UNESCO Patrimonio dell’Umanità",
-      "family": "Viaggi di ricongiungimento familiare"
+      "family": "Tour del patrimonio etiope"
     },
     "aboutLinks": {
       "aboutUs": "Chi è Sador",
@@ -473,7 +473,7 @@
     "title": "La vostra porta per scoprire l’Etiopia",
     "lede": "Scoprite l’Etiopia. Incontrate la sua gente. Create ricordi che durano tutta la vita.",
     "ctaTours": "Scoprite i nostri viaggi",
-    "ctaFamily": "Viaggi di ricongiungimento familiare",
+    "ctaFamily": "Tour del patrimonio etiope",
     "img1": "Viaggiatori Sador a tavola con un pasto etiope",
     "whoKicker": "Chi siamo",
     "storyKicker": "La nostra storia",
@@ -500,15 +500,15 @@
     "makeMemories": "Make memories."
   },
   "Family": {
-    "metaTitle": "Viaggi di ricongiungimento familiare",
+    "metaTitle": "Tour del patrimonio etiope",
     "kicker": "Il viaggio di ritorno",
-    "title": "Viaggi di ricongiungimento familiare in Etiopia",
+    "title": "Tour del patrimonio etiope",
     "lede": "Viaggi delicati e pienamente assistiti per persone adottate e famiglie adottive che ritrovano la famiglia biologica in Etiopia.",
     "cta": "Pianifica il tuo incontro",
     "expectKicker": "Cosa aspettarsi",
     "whyKicker": "Perché sceglierci",
     "whyTitle": "Un viaggio d’amore, guarigione e scoperta",
-    "includedTitle": "Cosa include un viaggio di ricongiungimento",
+    "includedTitle": "Cosa include il tour",
     "storiesKicker": "Famiglie che abbiamo accompagnato",
     "storiesTitle": "Storie di ritorno a casa",
     "originalReview": "Recensione originale"

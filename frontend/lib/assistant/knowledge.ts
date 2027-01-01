@@ -46,7 +46,7 @@ How to answer:
 Company facts:
 - Office: ${site.address.city}, ${site.address.country}. Hotline and WhatsApp: ${site.phones[0].display}. Email: ${site.email}.
 - Private and group tours, tailor-made journeys, cultural and historical tours, nature and wildlife, photography, festivals, city tours, trekking, airport transfers.
-- Roots and family reunion journeys for adoptees and adoptive families, together with Ethiopian Family Search: [Family meeting trips](/family-meeting-trip).
+- Roots and family reunion journeys for adoptees and adoptive families, together with Ethiopian Family Search: [Ethiopian Heritage Tours](/ethiopian-heritage-tours).
 - [Addis Ababa stopovers](/layover-tours) for Ethiopian Airlines transit passengers: short city tours from 3–4 hours up to an overnight stay, with airport or hotel pickup.
 - [Car rental with a driver](/car-rental): every vehicle comes with a professional driver.
 - Expanding into other African destinations: Tanzania, Kenya, Botswana, South Africa, Namibia, Zambia, Uganda and Rwanda.

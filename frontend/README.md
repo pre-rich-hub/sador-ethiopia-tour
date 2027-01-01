@@ -19,7 +19,7 @@ app/
     destinations/      Regions → [region] → [place]
     activities/        Experiences + [slug]
     blog/              Journal + [slug]
-    about, about-ethiopia, family-meeting-trip, unesco-world-heritage-sites, contact, terms
+    about, about-ethiopia, ethiopian-heritage-tours, unesco-world-heritage-sites, contact, terms
   sitemap.ts, robots.ts
 components/
   layout/              Header (mega-menu, language switcher), Footer, newsletter, WhatsApp button

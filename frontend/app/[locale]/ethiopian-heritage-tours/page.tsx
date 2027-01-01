@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'Family' })
   const title = t('metaTitle')
   const description = searchDescription(getFamilyTrip(locale).intro[0])
-  return { title, description, alternates: alternates(locale, '/family-meeting-trip'), ...socialMetadata(locale, '/family-meeting-trip', { title, description, image: pageImage('family-reunion', title) }) }
+  return { title, description, alternates: alternates(locale, '/ethiopian-heritage-tours'), ...socialMetadata(locale, '/ethiopian-heritage-tours', { title, description, image: pageImage('sador/heritage-visit', title) }) }
 }
 
 export default async function FamilyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -29,7 +29,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
   const quotes = testimonials.filter((x) => ['Jessica P.', 'Vatter', 'Kelley'].includes(x.name))
   return (
     <>
-      <PageHero image="family-reunion" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('exp.family') }]}>
+      <PageHero image="sador/heritage-visit" kicker={t('kicker')} title={t('title')} lede={t('lede')} crumbs={[{ label: tn('home'), href: '/' }, { label: tn('exp.family') }]}>
         <ButtonLink href={{ pathname: '/contact', query: { type: 'family' }, hash: 'plan' }}>{t('cta')}</ButtonLink>
       </PageHero>
       <section className="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
@@ -41,8 +41,8 @@ export default async function FamilyPage({ params }: { params: Promise<{ locale:
         <Reveal>
           <p className="kicker text-muted">{t('expectKicker')}</p>
           <p className="mt-5 text-lg leading-relaxed text-muted">{c.expect}</p>
-          <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[2rem]">
-            <Image src={img('family-group')} alt={t('expectKicker')} fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
+          <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-[2rem]">
+            <Image src={img('sador/heritage-family')} alt={t('expectKicker')} fill sizes="(max-width:1024px) 100vw, 45vw" className="object-cover" />
           </div>
         </Reveal>
       </section>

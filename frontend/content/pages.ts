@@ -27,7 +27,7 @@ export const aboutEthiopia = {
     {
       id: 'culture',
       title: 'Faith, festivals and a living past',
-      image: 'timket-procession',
+      image: 'sador/timket-gondar',
       body: [
         'Religious life is woven into everyday Ethiopia. The Ethiopian Orthodox Tewahedo Church, proud of its 4th-century origins, keeps traditions that feel close to the Old Testament — nowhere more vividly than during Timket, Meskel and Genna, when whole towns turn out in white.',
         'Islam reached Ethiopia during the lifetime of the Prophet Muhammad: his early followers found refuge here in the First Hijra, and the walled city of Harar is regarded by many as the fourth holy city of Islam. The country is also the spiritual homeland of the Rastafari movement.',
@@ -183,7 +183,7 @@ export const about = {
 
 export const familyTrip = {
   intro: [
-    'A family meeting trip is more than a holiday. After years of searching, it is your chance to reunite with your biological family, create new memories together, and discover the country you come from. We understand how much this moment means, and our role is to make the journey seamless, supportive and unforgettable.',
+    'A journey to your Ethiopian roots is more than a holiday. After years of searching, it is your chance to reunite with your biological family, create new memories together, and discover the country you come from. We understand how much this moment means, and our role is to make the journey seamless, supportive and unforgettable.',
     'Our founder, Sisay Tilahun, also founded Ethiopian Family Search, and has spent more than fifteen years helping international adoptees and adoptive parents connect with their roots.',
   ],
   expect:

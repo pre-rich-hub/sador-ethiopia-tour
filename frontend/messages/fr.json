@@ -59,7 +59,7 @@
       "activities": "Activités",
       "festivals": "Fêtes et événements",
       "unesco": "Patrimoine mondial de l’UNESCO",
-      "family": "Voyages de retrouvailles familiales"
+      "family": "Circuits du patrimoine éthiopien"
     },
     "aboutLinks": {
       "aboutUs": "À propos de Sador",
@@ -473,7 +473,7 @@
     "title": "Votre porte d’entrée vers l’Éthiopie",
     "lede": "Découvrez l’Éthiopie. Rencontrez ses habitants. Créez des souvenirs pour la vie.",
     "ctaTours": "Découvrir nos voyages",
-    "ctaFamily": "Voyages de retrouvailles familiales",
+    "ctaFamily": "Circuits du patrimoine éthiopien",
     "img1": "Des voyageurs Sador partageant un repas éthiopien",
     "whoKicker": "Qui nous sommes",
     "storyKicker": "Notre histoire",
@@ -500,15 +500,15 @@
     "makeMemories": "Make memories."
   },
   "Family": {
-    "metaTitle": "Voyages de retrouvailles familiales",
+    "metaTitle": "Circuits du patrimoine éthiopien",
     "kicker": "Le retour aux sources",
-    "title": "Voyages de retrouvailles familiales en Éthiopie",
+    "title": "Circuits du patrimoine éthiopien",
     "lede": "Des voyages délicats et entièrement accompagnés pour les personnes adoptées et les familles adoptives qui retrouvent leur famille biologique en Éthiopie.",
     "cta": "Préparer vos retrouvailles",
     "expectKicker": "À quoi s’attendre",
     "whyKicker": "Pourquoi nous choisir",
     "whyTitle": "Un voyage d’amour, de guérison et de découverte",
-    "includedTitle": "Ce que comprend un voyage de retrouvailles",
+    "includedTitle": "Ce que comprend votre circuit",
     "storiesKicker": "Les familles que nous avons accompagnées",
     "storiesTitle": "Histoires de retour",
     "originalReview": "Avis original"

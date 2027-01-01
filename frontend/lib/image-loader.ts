@@ -18,6 +18,10 @@ const UPLOAD = `${CLOUD}/upload/`
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.sadorethiopiatours.com').replace(/\/$/, '')
 
 export default function cloudinaryLoader({ src, width, quality }: { src: string; width: number; quality?: number }) {
+  // These files ship with the site. Keep branding and curated local exports
+  // available on previews and independent of Cloudinary's fetch quota.
+  if (src.startsWith('/brand/sador-') || src.startsWith('/images/sador/')) return src
+
   const transform = `f_auto,q_${quality ?? 'auto'},w_${width},c_limit`
 
   if (src.startsWith(UPLOAD)) {
